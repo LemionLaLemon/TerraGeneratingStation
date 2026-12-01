@@ -7,12 +7,15 @@ signal pressed
 signal released
 
 @export var breakerName: String = ""
+@export var signalName: String = ""
 @export var buttonColor: Color = "#2c2c2c":
 	set(v):
 		buttonColor = v
 		if is_node_ready():
 			_topMaterial().albedo_color = v
+@export var pressTrip: bool = false
 var breaker
+var fireSignal
 @onready var collideArea = $StaticBody3D
 @onready var sound = $Sound
 @onready var solid = $Top
@@ -39,6 +42,8 @@ func _ready():
 	breaker = Plant.get(breakerName)
 	if breaker == null:
 		push_error("Breaker na kaput")
+	
+	fireSignal = Plant.get(signalName)
 
 func _press(dx):
 	if tween:
@@ -51,9 +56,13 @@ func _on_input_event(camera, event, pos, normal, shape_idx):
 		held = true
 		sound.play()
 		_press(0.0025)
-		if breaker:
+		if breaker and not pressTrip:
 			breaker.close()
+		if breaker and pressTrip:
+			breaker.open()
 		pressed.emit()
+		if fireSignal:
+			fireSignal.emit()
 
 func _input(event):
 	if held and event is InputEventMouseButton and not event.pressed and event.button_index == MOUSE_BUTTON_LEFT:

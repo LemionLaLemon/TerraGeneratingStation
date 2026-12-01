@@ -62,14 +62,14 @@ size = Vector3(0.0804443, 0.332031, 0.164795)
 radius = 0.4
 height = 1.6
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xlvrw"]
+
 [sub_resource type="ViewportTexture" id="ViewportTexture_m7jmp"]
 viewport_path = NodePath("ControlRoom/BigPanelCenter/InCoreCamera/SubViewport")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_y2354"]
 resource_local_to_scene = true
 albedo_texture = SubResource("ViewportTexture_m7jmp")
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xlvrw"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_73fnb"]
 albedo_color = Color(0.920025, 0.920025, 7.70092e-07, 1)
@@ -294,6 +294,19 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40.1, 8.5, -45.4)
 
 [node name="BigPanelCenter" type="Node3D" parent="ControlRoom" unique_id=19727825]
 
+[node name="Label2" type="CSGBox3D" parent="ControlRoom/BigPanelCenter" unique_id=712963353]
+transform = Transform3D(4, 2.3445035e-07, -2.384184e-07, -1.1920919e-07, -2.3445035e-07, 4, 1.7484555e-07, -4, -1.7484557e-07, 0.75278854, 2.455387, 3.6079674)
+size = Vector3(0.114999995, 0.001, 0.015)
+material = SubResource("StandardMaterial3D_xlvrw")
+
+[node name="Label3D" type="Label3D" parent="ControlRoom/BigPanelCenter/Label2" unique_id=1703928588]
+transform = Transform3D(-0.032, 4.83187e-09, 2.11208e-16, 0, -1.39876e-09, 0.032, 4.83187e-09, 0.032, 1.39876e-09, 7.489411e-10, 0.0010400001, 0.0049599996)
+modulate = Color(0, 0, 0, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "RPS CHANNEL A TRIP RELAYS"
+font_size = 50
+vertical_alignment = 0
+
 [node name="InCoreCamera" type="CSGBox3D" parent="ControlRoom/BigPanelCenter" unique_id=1567402290]
 transform = Transform3D(0, 0, -1, 1, 0, 0, 0, -1, 0, -0.496727, 1.85056, 3.60988)
 size = Vector3(1.3, 0.03, 2)
@@ -331,6 +344,189 @@ condition = "TerraTokamak.getPressure() > 1.0e-4 and not TerraTokamak.plasmaH > 
 transform = Transform3D(-1, 0, -8.74228e-08, 8.74228e-08, -4.37114e-08, -1, -3.82137e-15, -1, 4.37114e-08, -0.5, 0.98, 3.61)
 label = "H MODE"
 condition = "TerraTokamak.plasmaH > 0.8"
+
+[node name="T_CenterLeft_singlepilotlamp2" parent="ControlRoom/BigPanelCenter" unique_id=1356593656 instance=ExtResource("20_wncyr")]
+transform = Transform3D(8.4703295e-22, 1.7484555e-07, -4, 4, -1.7484555e-07, -7.642741e-15, -1.7484555e-07, -4, -1.7484555e-07, 0.8913781, 2.304739, 3.6089845)
+condition = "K1.isClosed()"
+
+[node name="Label3" type="CSGBox3D" parent="ControlRoom/BigPanelCenter/T_CenterLeft_singlepilotlamp2" unique_id=662036091]
+transform = Transform3D(-2.98023e-08, -1.49012e-08, 1, 0, 1, 0, -1, -1.49012e-08, 5.96046e-08, 0.018, 0.00030587008, 4.014577e-11)
+size = Vector3(0.03, 0.001, 0.015)
+material = SubResource("StandardMaterial3D_xlvrw")
+
+[node name="Label3D" type="Label3D" parent="ControlRoom/BigPanelCenter/T_CenterLeft_singlepilotlamp2/Label3" unique_id=1616703552]
+transform = Transform3D(-0.032, 4.83187e-09, 2.11208e-16, 0, -1.39876e-09, 0.032, 4.83187e-09, 0.032, 1.39876e-09, 0.00016000099, 0.00104, 0.0064)
+modulate = Color(0, 0, 0, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "K1A"
+font_size = 56
+vertical_alignment = 0
+
+[node name="T_CenterLeft_singlepilotlamp5" parent="ControlRoom/BigPanelCenter" unique_id=1953466997 instance=ExtResource("20_wncyr")]
+transform = Transform3D(8.4703295e-22, 1.7484555e-07, -4, 4, -1.7484555e-07, -7.642741e-15, -1.7484555e-07, -4, -1.7484555e-07, 0.8913781, 2.144739, 3.6089845)
+condition = "K4.isClosed()"
+
+[node name="Label3" type="CSGBox3D" parent="ControlRoom/BigPanelCenter/T_CenterLeft_singlepilotlamp5" unique_id=1677800188]
+transform = Transform3D(-2.98023e-08, -1.49012e-08, 1, 0, 1, 0, -1, -1.49012e-08, 5.96046e-08, 0.018, 0.00030587008, 4.014577e-11)
+size = Vector3(0.03, 0.001, 0.015)
+material = SubResource("StandardMaterial3D_xlvrw")
+
+[node name="Label3D" type="Label3D" parent="ControlRoom/BigPanelCenter/T_CenterLeft_singlepilotlamp5/Label3" unique_id=1177221476]
+transform = Transform3D(-0.032, 4.83187e-09, 2.11208e-16, 0, -1.39876e-09, 0.032, 4.83187e-09, 0.032, 1.39876e-09, 0.00016000099, 0.00104, 0.0064)
+modulate = Color(0, 0, 0, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "K4A"
+font_size = 56
+vertical_alignment = 0
+
+[node name="T_CenterLeft_singlepilotlamp6" parent="ControlRoom/BigPanelCenter" unique_id=1021277881 instance=ExtResource("20_wncyr")]
+transform = Transform3D(8.4703295e-22, 1.7484555e-07, -4, 4, -1.7484555e-07, -7.642741e-15, -1.7484555e-07, -4, -1.7484555e-07, 0.6113777, 2.1447392, 3.608986)
+condition = "K13A.isClosed()"
+
+[node name="Label3" type="CSGBox3D" parent="ControlRoom/BigPanelCenter/T_CenterLeft_singlepilotlamp6" unique_id=1372464585]
+transform = Transform3D(-2.98023e-08, -1.49012e-08, 1, 0, 1, 0, -1, -1.49012e-08, 5.96046e-08, 0.018, 0.00030587008, 4.014577e-11)
+size = Vector3(0.03, 0.001, 0.015)
+material = SubResource("StandardMaterial3D_xlvrw")
+
+[node name="Label3D" type="Label3D" parent="ControlRoom/BigPanelCenter/T_CenterLeft_singlepilotlamp6/Label3" unique_id=703592837]
+transform = Transform3D(-0.032, 4.83187e-09, 2.11208e-16, 0, -1.39876e-09, 0.032, 4.83187e-09, 0.032, 1.39876e-09, 0.00016000099, 0.00104, 0.0064)
+modulate = Color(0, 0, 0, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "K13A"
+font_size = 56
+vertical_alignment = 0
+
+[node name="T_CenterLeft_singlepilotlamp3" parent="ControlRoom/BigPanelCenter" unique_id=68490880 instance=ExtResource("20_wncyr")]
+transform = Transform3D(8.4703295e-22, 1.7484555e-07, -4, 4, -1.7484555e-07, -7.642741e-15, -1.7484555e-07, -4, -1.7484555e-07, 0.7513781, 2.304739, 3.6089845)
+condition = "K2.isClosed()"
+
+[node name="Label3" type="CSGBox3D" parent="ControlRoom/BigPanelCenter/T_CenterLeft_singlepilotlamp3" unique_id=1732589149]
+transform = Transform3D(-2.98023e-08, -1.49012e-08, 1, 0, 1, 0, -1, -1.49012e-08, 5.96046e-08, 0.018, 0.00030587008, 4.014577e-11)
+size = Vector3(0.03, 0.001, 0.015)
+material = SubResource("StandardMaterial3D_xlvrw")
+
+[node name="Label3D" type="Label3D" parent="ControlRoom/BigPanelCenter/T_CenterLeft_singlepilotlamp3/Label3" unique_id=1037387163]
+transform = Transform3D(-0.032, 4.83187e-09, 2.11208e-16, 0, -1.39876e-09, 0.032, 4.83187e-09, 0.032, 1.39876e-09, 0.00016000099, 0.00104, 0.0064)
+modulate = Color(0, 0, 0, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "K2A"
+font_size = 56
+vertical_alignment = 0
+
+[node name="T_CenterLeft_singlepilotlamp4" parent="ControlRoom/BigPanelCenter" unique_id=1533758123 instance=ExtResource("20_wncyr")]
+transform = Transform3D(8.4703295e-22, 1.7484555e-07, -4, 4, -1.7484555e-07, -7.642741e-15, -1.7484555e-07, -4, -1.7484555e-07, 0.61137813, 2.304739, 3.6089845)
+condition = "K3.isClosed()"
+
+[node name="Label3" type="CSGBox3D" parent="ControlRoom/BigPanelCenter/T_CenterLeft_singlepilotlamp4" unique_id=1070110322]
+transform = Transform3D(-2.98023e-08, -1.49012e-08, 1, 0, 1, 0, -1, -1.49012e-08, 5.96046e-08, 0.018, 0.00030587008, 4.014577e-11)
+size = Vector3(0.03, 0.001, 0.015)
+material = SubResource("StandardMaterial3D_xlvrw")
+
+[node name="Label3D" type="Label3D" parent="ControlRoom/BigPanelCenter/T_CenterLeft_singlepilotlamp4/Label3" unique_id=1879702628]
+transform = Transform3D(-0.032, 4.83187e-09, 2.11208e-16, 0, -1.39876e-09, 0.032, 4.83187e-09, 0.032, 1.39876e-09, 0.00016000099, 0.00104, 0.0064)
+modulate = Color(0, 0, 0, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "K3A"
+font_size = 56
+vertical_alignment = 0
+
+[node name="Label3" type="CSGBox3D" parent="ControlRoom/BigPanelCenter" unique_id=493766589]
+transform = Transform3D(4, 2.3445035e-07, -2.384184e-07, -1.1920919e-07, -2.3445035e-07, 4, 1.7484555e-07, -4, -1.7484557e-07, 0.75278854, 2.075387, 3.6079674)
+size = Vector3(0.114999995, 0.001, 0.015)
+material = SubResource("StandardMaterial3D_xlvrw")
+
+[node name="Label3D" type="Label3D" parent="ControlRoom/BigPanelCenter/Label3" unique_id=1138618529]
+transform = Transform3D(-0.032, 4.83187e-09, 2.11208e-16, 0, -1.39876e-09, 0.032, 4.83187e-09, 0.032, 1.39876e-09, 7.489411e-10, 0.0010400001, 0.0049599996)
+modulate = Color(0, 0, 0, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "RPS CHANNEL B TRIP RELAYS"
+font_size = 50
+vertical_alignment = 0
+
+[node name="T_CenterLeft_singlepilotlamp7" parent="ControlRoom/BigPanelCenter" unique_id=1304800573 instance=ExtResource("20_wncyr")]
+transform = Transform3D(8.4703295e-22, 1.7484555e-07, -4, 4, -1.7484555e-07, -7.642741e-15, -1.7484555e-07, -4, -1.7484555e-07, 0.8913765, 1.9247389, 3.608986)
+condition = "K1.isClosed()"
+
+[node name="Label3" type="CSGBox3D" parent="ControlRoom/BigPanelCenter/T_CenterLeft_singlepilotlamp7" unique_id=404333543]
+transform = Transform3D(-2.98023e-08, -1.49012e-08, 1, 0, 1, 0, -1, -1.49012e-08, 5.96046e-08, 0.018, 0.00030587008, 4.014577e-11)
+size = Vector3(0.03, 0.001, 0.015)
+material = SubResource("StandardMaterial3D_xlvrw")
+
+[node name="Label3D" type="Label3D" parent="ControlRoom/BigPanelCenter/T_CenterLeft_singlepilotlamp7/Label3" unique_id=670375010]
+transform = Transform3D(-0.032, 4.83187e-09, 2.11208e-16, 0, -1.39876e-09, 0.032, 4.83187e-09, 0.032, 1.39876e-09, 0.00016000099, 0.00104, 0.0064)
+modulate = Color(0, 0, 0, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "K1B"
+font_size = 56
+vertical_alignment = 0
+
+[node name="T_CenterLeft_singlepilotlamp8" parent="ControlRoom/BigPanelCenter" unique_id=673692812 instance=ExtResource("20_wncyr")]
+transform = Transform3D(8.4703295e-22, 1.7484555e-07, -4, 4, -1.7484555e-07, -7.642741e-15, -1.7484555e-07, -4, -1.7484555e-07, 0.8913765, 1.764739, 3.608986)
+condition = "K4.isClosed()"
+
+[node name="Label3" type="CSGBox3D" parent="ControlRoom/BigPanelCenter/T_CenterLeft_singlepilotlamp8" unique_id=1938639841]
+transform = Transform3D(-2.98023e-08, -1.49012e-08, 1, 0, 1, 0, -1, -1.49012e-08, 5.96046e-08, 0.018, 0.00030587008, 4.014577e-11)
+size = Vector3(0.03, 0.001, 0.015)
+material = SubResource("StandardMaterial3D_xlvrw")
+
+[node name="Label3D" type="Label3D" parent="ControlRoom/BigPanelCenter/T_CenterLeft_singlepilotlamp8/Label3" unique_id=866937392]
+transform = Transform3D(-0.032, 4.83187e-09, 2.11208e-16, 0, -1.39876e-09, 0.032, 4.83187e-09, 0.032, 1.39876e-09, 0.00016000099, 0.00104, 0.0064)
+modulate = Color(0, 0, 0, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "K4B"
+font_size = 56
+vertical_alignment = 0
+
+[node name="T_CenterLeft_singlepilotlamp9" parent="ControlRoom/BigPanelCenter" unique_id=444538095 instance=ExtResource("20_wncyr")]
+transform = Transform3D(8.4703295e-22, 1.7484555e-07, -4, 4, -1.7484555e-07, -7.642741e-15, -1.7484555e-07, -4, -1.7484555e-07, 0.6113777, 1.764739, 3.608986)
+condition = "K13B.isClosed()"
+
+[node name="Label3" type="CSGBox3D" parent="ControlRoom/BigPanelCenter/T_CenterLeft_singlepilotlamp9" unique_id=410475032]
+transform = Transform3D(-2.98023e-08, -1.49012e-08, 1, 0, 1, 0, -1, -1.49012e-08, 5.96046e-08, 0.018, 0.00030587008, 4.014577e-11)
+size = Vector3(0.03, 0.001, 0.015)
+material = SubResource("StandardMaterial3D_xlvrw")
+
+[node name="Label3D" type="Label3D" parent="ControlRoom/BigPanelCenter/T_CenterLeft_singlepilotlamp9/Label3" unique_id=1504411197]
+transform = Transform3D(-0.032, 4.83187e-09, 2.11208e-16, 0, -1.39876e-09, 0.032, 4.83187e-09, 0.032, 1.39876e-09, 0.00016000099, 0.00104, 0.0064)
+modulate = Color(0, 0, 0, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "K13B"
+font_size = 56
+vertical_alignment = 0
+
+[node name="T_CenterLeft_singlepilotlamp10" parent="ControlRoom/BigPanelCenter" unique_id=401600721 instance=ExtResource("20_wncyr")]
+transform = Transform3D(8.4703295e-22, 1.7484555e-07, -4, 4, -1.7484555e-07, -7.642741e-15, -1.7484555e-07, -4, -1.7484555e-07, 0.7513771, 1.9247389, 3.608986)
+condition = "K2.isClosed()"
+
+[node name="Label3" type="CSGBox3D" parent="ControlRoom/BigPanelCenter/T_CenterLeft_singlepilotlamp10" unique_id=45907844]
+transform = Transform3D(-2.98023e-08, -1.49012e-08, 1, 0, 1, 0, -1, -1.49012e-08, 5.96046e-08, 0.018, 0.00030587008, 4.014577e-11)
+size = Vector3(0.03, 0.001, 0.015)
+material = SubResource("StandardMaterial3D_xlvrw")
+
+[node name="Label3D" type="Label3D" parent="ControlRoom/BigPanelCenter/T_CenterLeft_singlepilotlamp10/Label3" unique_id=59443443]
+transform = Transform3D(-0.032, 4.83187e-09, 2.11208e-16, 0, -1.39876e-09, 0.032, 4.83187e-09, 0.032, 1.39876e-09, 0.00016000099, 0.00104, 0.0064)
+modulate = Color(0, 0, 0, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "K2B"
+font_size = 56
+vertical_alignment = 0
+
+[node name="T_CenterLeft_singlepilotlamp11" parent="ControlRoom/BigPanelCenter" unique_id=1274747592 instance=ExtResource("20_wncyr")]
+transform = Transform3D(8.4703295e-22, 1.7484555e-07, -4, 4, -1.7484555e-07, -7.642741e-15, -1.7484555e-07, -4, -1.7484555e-07, 0.6113777, 1.9247389, 3.608986)
+condition = "K3.isClosed()"
+
+[node name="Label3" type="CSGBox3D" parent="ControlRoom/BigPanelCenter/T_CenterLeft_singlepilotlamp11" unique_id=1447943044]
+transform = Transform3D(-2.98023e-08, -1.49012e-08, 1, 0, 1, 0, -1, -1.49012e-08, 5.96046e-08, 0.018, 0.00030587008, 4.014577e-11)
+size = Vector3(0.03, 0.001, 0.015)
+material = SubResource("StandardMaterial3D_xlvrw")
+
+[node name="Label3D" type="Label3D" parent="ControlRoom/BigPanelCenter/T_CenterLeft_singlepilotlamp11/Label3" unique_id=1096347869]
+transform = Transform3D(-0.032, 4.83187e-09, 2.11208e-16, 0, -1.39876e-09, 0.032, 4.83187e-09, 0.032, 1.39876e-09, 0.00016000099, 0.00104, 0.0064)
+modulate = Color(0, 0, 0, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "K3B"
+font_size = 56
+vertical_alignment = 0
 
 [node name="Electrical" type="Node3D" parent="ControlRoom" unique_id=2115573144]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40.1, -8.5, 45.4)
@@ -2275,6 +2471,8 @@ unit = "TESLA"
 [node name="16mm_round_pushbutton" parent="ControlRoom/Magnets" unique_id=1476355106 instance=ExtResource("26_pou65")]
 transform = Transform3D(0.343916, -0.0818558, -0.935426, 0.231543, 0.972825, -7.45058e-09, 0.910005, -0.216591, 0.353523, 1.82869, 0.0914564, -0.739712)
 breakerName = "TFMagnetTripRelay"
+signalName = null
+pressTrip = null
 
 [node name="Label2" type="CSGBox3D" parent="ControlRoom/Magnets/16mm_round_pushbutton" unique_id=122184493]
 transform = Transform3D(-2.98023e-08, -1.49012e-08, 1, 0, 1, 0, -1, -1.49012e-08, 5.96046e-08, 0.0226555, -0.000577927, -0.000352859)
@@ -2299,6 +2497,8 @@ horizontal_alignment = 0
 [node name="16mm_round_pushbutton4" parent="ControlRoom/Magnets" unique_id=714803993 instance=ExtResource("26_pou65")]
 transform = Transform3D(0.343916, -0.0818558, -0.935426, 0.231543, 0.972825, -7.45058e-09, 0.910005, -0.216591, 0.353523, 1.55274, 0.0914564, -0.635426)
 breakerName = "VSMagnetTripRelay"
+signalName = null
+pressTrip = null
 
 [node name="Label2" type="CSGBox3D" parent="ControlRoom/Magnets/16mm_round_pushbutton4" unique_id=1211245304]
 transform = Transform3D(-2.98023e-08, -1.49012e-08, 1, 0, 1, 0, -1, -1.49012e-08, 5.96046e-08, 0.0226555, -0.000577927, -0.000352859)
@@ -2323,6 +2523,8 @@ horizontal_alignment = 0
 [node name="16mm_round_pushbutton2" parent="ControlRoom/Magnets" unique_id=317091370 instance=ExtResource("26_pou65")]
 transform = Transform3D(0.343916, -0.0818558, -0.935426, 0.231543, 0.972825, -7.45058e-09, 0.910005, -0.216591, 0.353523, 1.88372, 0.128503, -0.594112)
 breakerName = "EFMagnetTripRelay"
+signalName = null
+pressTrip = null
 
 [node name="Label2" type="CSGBox3D" parent="ControlRoom/Magnets/16mm_round_pushbutton2" unique_id=2066542544]
 transform = Transform3D(-2.98023e-08, -1.49012e-08, 1, 0, 1, 0, -1, -1.49012e-08, 5.96046e-08, 0.0226555, -0.000577927, -0.000352859)
@@ -2347,6 +2549,8 @@ horizontal_alignment = 0
 [node name="16mm_round_pushbutton3" parent="ControlRoom/Magnets" unique_id=446658246 instance=ExtResource("26_pou65")]
 transform = Transform3D(0.343916, -0.0818558, -0.935426, 0.231543, 0.972825, -7.45058e-09, 0.910005, -0.216591, 0.353523, 1.60777, 0.128503, -0.489822)
 breakerName = "CSMagnetTripRelay"
+signalName = null
+pressTrip = null
 
 [node name="Label2" type="CSGBox3D" parent="ControlRoom/Magnets/16mm_round_pushbutton3" unique_id=2027020044]
 transform = Transform3D(-2.98023e-08, -1.49012e-08, 1, 0, 1, 0, -1, -1.49012e-08, 5.96046e-08, 0.0226555, -0.000577927, -0.000352859)
@@ -2371,7 +2575,9 @@ horizontal_alignment = 0
 [node name="16mm_round_pushbutton5" parent="ControlRoom/Magnets" unique_id=1103834412 instance=ExtResource("26_pou65")]
 transform = Transform3D(0.343916, -0.0818558, -0.935426, 0.231543, 0.972825, -7.45058e-09, 0.910005, -0.216591, 0.353523, 1.54229, 0.128503, -0.465076)
 breakerName = "CSDischargeButton"
+signalName = null
 buttonColor = Color(1, 1, 1, 1)
+pressTrip = null
 
 [node name="Label2" type="CSGBox3D" parent="ControlRoom/Magnets/16mm_round_pushbutton5" unique_id=1783132134]
 transform = Transform3D(-2.98023e-08, -1.49012e-08, 1, 0, 1, 0, -1, -1.49012e-08, 5.96046e-08, 0.0226555, -0.000577927, -0.000352859)
@@ -2396,7 +2602,9 @@ horizontal_alignment = 0
 [node name="16mm_round_pushbutton6" parent="ControlRoom/Magnets" unique_id=1474188564 instance=ExtResource("26_pou65")]
 transform = Transform3D(0.343916, -0.0818558, -0.935426, 0.231543, 0.972825, -7.45058e-09, 0.910005, -0.216591, 0.353523, 1.55605, 0.137765, -0.428677)
 breakerName = "CSPrechargeButton"
+signalName = null
 buttonColor = Color(1, 1, 1, 1)
+pressTrip = null
 
 [node name="Label2" type="CSGBox3D" parent="ControlRoom/Magnets/16mm_round_pushbutton6" unique_id=549227431]
 transform = Transform3D(-2.98023e-08, -1.49012e-08, 1, 0, 1, 0, -1, -1.49012e-08, 5.96046e-08, 0.0226555, -0.000577927, -0.000352859)
@@ -2759,10 +2967,44 @@ breakerName = "BananaConveyorBreaker"
 [node name="T_CenterLeft_16mm_round_pushbutton" parent="ControlRoom/Templates" unique_id=999201569 instance=ExtResource("26_pou65")]
 transform = Transform3D(0, 0, -1, 0.246585, 0.969121, 0, 0.969121, -0.246585, 0, 0.130379, 0.145454, -0.0684967)
 breakerName = "TFMagnetTripRelay"
+signalName = null
+pressTrip = null
+
+[node name="T_CenterLeft_16mm_round_pushbutton2" parent="ControlRoom/Templates" unique_id=1554447329 instance=ExtResource("26_pou65")]
+transform = Transform3D(0, 0, -1, 0.246585, 0.969121, 0, 0.969121, -0.246585, 0, -0.279621, 0.09120531, -0.28170332)
+breakerName = "K13A"
+signalName = null
+buttonColor = Color(0.9999998, 0.26642674, 0.38052243, 1)
+pressTrip = true
+
+[node name="T_CenterLeft_16mm_round_pushbutton3" parent="ControlRoom/Templates" unique_id=1913951477 instance=ExtResource("26_pou65")]
+transform = Transform3D(0, 0, -1, 0.246585, 0.969121, 0, 0.969121, -0.246585, 0, -0.32962102, 0.09120531, -0.28170332)
+breakerName = "K13B"
+signalName = null
+buttonColor = Color(0.9999998, 0.26642674, 0.38052243, 1)
+pressTrip = true
+
+[node name="T_CenterLeft_16mm_round_pushbutton4" parent="ControlRoom/Templates" unique_id=1401400864 instance=ExtResource("26_pou65")]
+transform = Transform3D(0, 0, -1, 0.246585, 0.969121, 0, 0.969121, -0.246585, 0, -0.414621, 0.09120531, -0.28170332)
+breakerName = "K13A"
+signalName = "reset_a"
+
+[node name="T_CenterLeft_16mm_round_pushbutton5" parent="ControlRoom/Templates" unique_id=340488874 instance=ExtResource("26_pou65")]
+transform = Transform3D(0, 0, -1, 0.246585, 0.969121, 0, 0.969121, -0.246585, 0, -0.464621, 0.09120531, -0.28170332)
+breakerName = "K13B"
+signalName = "reset_b"
 
 [node name="T_CenterLeft_singlepilotlamp" parent="ControlRoom/Templates" unique_id=862843676 instance=ExtResource("20_wncyr")]
 transform = Transform3D(0, 0, -1, 0.246585, 0.969121, 0, 0.969121, -0.246585, 0, 0.131378, 0.154837, -0.0358009)
 condition = "TFMagnetTripRelay.isClosed()"
+
+[node name="T_CenterLeft_singlepilotlamp2" parent="ControlRoom/Templates" unique_id=2082629573 instance=ExtResource("20_wncyr")]
+transform = Transform3D(0, 0, -1, 0.246585, 0.969121, 0, 0.969121, -0.246585, 0, -0.413622, 0.09935537, -0.2538531)
+condition = "K13A.isClosed()"
+
+[node name="T_CenterLeft_singlepilotlamp3" parent="ControlRoom/Templates" unique_id=789984894 instance=ExtResource("20_wncyr")]
+transform = Transform3D(0, 0, -1, 0.246585, 0.969121, 0, 0.969121, -0.246585, 0, -0.46362197, 0.09935537, -0.2538531)
+condition = "K13B.isClosed()"
 
 [node name="T_CenterLeft_line" type="CSGBox3D" parent="ControlRoom/Templates" unique_id=344105696]
 transform = Transform3D(1, 0, 0, 0, 0.969121, 0.246585, 0, -0.246585, 0.969121, 0.105881, 0.155689, -0.0259285)
@@ -3080,22 +3322,36 @@ transform = Transform3D(-1, -8.74228e-08, 0, 3.41588e-08, -0.390731, -0.920505, 
 label = "PLASMA
 DISRUPTION
 "
-condition = "TerraTokamak.disrupting > 0.0"
-litColor = Color(0.901714, 0.181276, 0.246103, 1)
+condition = "K1.isOpen()"
+litColor = Color(0.9019608, 0.18039216, 0.24705882, 1)
 
 [node name="annunciator4" parent="ControlRoom/AnnunciatorCenter" unique_id=1266543448 instance=ExtResource("10_fy5k1")]
 transform = Transform3D(-1, -8.74228e-08, 0, 3.41588e-08, -0.390731, -0.920505, 8.04731e-08, -0.920505, 0.390731, 4.71265, -0.18125, 0.0892021)
+label = "RPS A
+TRIP"
+condition = "K14A.isOpen()"
+litColor = Color(0.9019608, 0.18039216, 0.24705882, 1)
+
+[node name="annunciator7" parent="ControlRoom/AnnunciatorCenter" unique_id=329513011 instance=ExtResource("10_fy5k1")]
+transform = Transform3D(-1, -8.74228e-08, 0, 3.41588e-08, -0.390731, -0.920505, 8.04731e-08, -0.920505, 0.390731, 2.2626498, -0.18124993, 0.08920229)
+label = "RPS B
+TRIP"
+condition = "K14B.isOpen()"
+litColor = Color(0.9019608, 0.18039216, 0.24705882, 1)
+
+[node name="annunciator6" parent="ControlRoom/AnnunciatorCenter" unique_id=1748028701 instance=ExtResource("10_fy5k1")]
+transform = Transform3D(-1, -8.74228e-08, 0, 3.41588e-08, -0.390731, -0.920505, 8.04731e-08, -0.920505, 0.390731, 4.71265, -0.4389914, 0.19860677)
 label = "PLASMA
 SHIFT
 "
-condition = "abs(TerraTokamak.plasmaShift) > 0.8 * TerraTokamak.gapIn"
+condition = "K4.isOpen()"
 litColor = Color(0.901961, 0.858824, 0.341176, 1)
 
 [node name="annunciator5" parent="ControlRoom/AnnunciatorCenter" unique_id=1682309296 instance=ExtResource("10_fy5k1")]
 transform = Transform3D(-1, -8.74228e-08, 0, 3.41588e-08, -0.390731, -0.920505, 8.04731e-08, -0.920505, 0.390731, 4.21265, -0.18125, 0.0892021)
 label = "PLASMA
 LOW DENSITY"
-condition = "TerraTokamak.plasmaCurrent > 0.0 and TerraTokamak.ne < 3.0e17"
+condition = "K3.isOpen()"
 litColor = Color(0.901961, 0.858824, 0.341176, 1)
 
 [node name="annunciator2" parent="ControlRoom/AnnunciatorCenter" unique_id=1286959155 instance=ExtResource("10_fy5k1")]
@@ -3103,7 +3359,7 @@ transform = Transform3D(-1, -8.74228e-08, 0, 3.41588e-08, -0.390731, -0.920505, 
 label = "SAFETY MARGIN
 Q95 LOW
 < 2.0"
-condition = "TerraTokamak.plasmaCurrent > 0.0 and TerraTokamak.plasmaQ95 < 2.5"
+condition = "K2.isOpen()"
 litColor = Color(0.901714, 0.181276, 0.246103, 1)
 
 [node name="Controls" parent="ControlRoom/AnnunciatorCenter" unique_id=1952960648 instance=ExtResource("11_5c1cw")]

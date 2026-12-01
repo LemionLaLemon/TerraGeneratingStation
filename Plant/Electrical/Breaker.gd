@@ -13,3 +13,6 @@ func open():
 	
 func isClosed():
 	return closed
+
+func isOpen():
+	return not closed

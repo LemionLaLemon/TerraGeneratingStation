@@ -1,4 +1,6 @@
 extends Node
+signal reset_a
+signal reset_b
 
 const AMBIENT_TEMPERATURE = 25 # DEG C
 
@@ -159,6 +161,17 @@ var ICMODE1 # Plasma Initial Condition
 var CSPrechargeButton
 var CSDischargeButton
 
+# Reactor Protection Systems
+var K1
+var K2
+var K3
+var K4
+var K13A
+var K13B
+var K14A
+var K14B
+var RPS
+
 # Interlock Variables
 var LastCSCurr: float = 0.0
 var CSRate: float = 0.0
@@ -197,6 +210,19 @@ func _ready():
 	
 	BananaBlenderBreaker = Breaker.new(BusA, null)
 	BananaConveyorBreaker = Breaker.new(BusA, null)
+	
+	# Reactor Protection System
+	K1 = Breaker.new(BusA, null, true)
+	K2 = Breaker.new(BusA, null, true)
+	K3 = Breaker.new(BusA, null, true)
+	K4 = Breaker.new(BusA, null, true)
+	K13A = Breaker.new(BusA, null, true)
+	K13B = Breaker.new(BusB, null, true)
+	K14A = Breaker.new(BusA, null, true)
+	K14B = Breaker.new(BusB, null, true)
+	RPS = ReactorProtectionSystem.new(K14A, K14B, K13A, K13B, K1, K2, K3, K4)
+	reset_a.connect(RPS.resetRPSA)
+	reset_b.connect(RPS.resetRPSB)
 	
 	# Blending stage
 	BananaHopper = GenericContainer.new(8, Units.CtoK(AMBIENT_TEMPERATURE), 34500 / Common.Info[Common.Materials.Banana].Density, {Common.Materials.Banana: 5000})
@@ -444,6 +470,7 @@ func _physics_process(dt):
 	if P_205Breaker.isClosed() and (tmpP > 50.0 or (P_205.rpm < 1.0 and tmpP > 15.0)):
 		P_205Breaker.open()
 	
+	RPS.step(dt)
 	BananaBlender.step(dt)
 	PulpStill.step(dt)
 	SeparatorGirdlerSeparator.step(dt)
@@ -453,3 +480,4 @@ func _physics_process(dt):
 	CSMagnet.step(dt)
 	VSMagnet.step(dt)
 	TerraTokamak.step(dt)
+	

@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://smvevpusnj06"]
+
+[ext_resource type="Script" uid="uid://rejowww2tg4r" path="res://sevensegmentdisplay.gd" id="1_ayarh"]
+
+[node name="Sevensegmentdisplay" type="Node3D" unique_id=1297855881]
+script = ExtResource("1_ayarh")

@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://bvulhe8hfgefk"]
+
+[ext_resource type="PackedScene" uid="uid://2btuer34413o" path="res://blender-models/sevensegmentmodule.blend" id="1_r0aci"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_r0aci"]
+albedo_color = Color(0.19776699, 2.0756386e-07, 4.813075e-08, 1)
+
+[node name="sevensegmentmodule" unique_id=1672172461 instance=ExtResource("1_r0aci")]
+
+[node name="a" parent="." index="0" unique_id=433672236]
+surface_material_override/0 = SubResource("StandardMaterial3D_r0aci")
+
+[node name="b" parent="." index="1" unique_id=732821564]
+surface_material_override/0 = SubResource("StandardMaterial3D_r0aci")
+
+[node name="c" parent="." index="2" unique_id=897306517]
+surface_material_override/0 = SubResource("StandardMaterial3D_r0aci")
+
+[node name="d" parent="." index="4" unique_id=1365347811]
+surface_material_override/0 = SubResource("StandardMaterial3D_r0aci")
+
+[node name="e" parent="." index="5" unique_id=398663946]
+surface_material_override/0 = SubResource("StandardMaterial3D_r0aci")
+
+[node name="f" parent="." index="6" unique_id=1469588361]
+surface_material_override/0 = SubResource("StandardMaterial3D_r0aci")
+
+[node name="g" parent="." index="7" unique_id=40119865]
+surface_material_override/0 = SubResource("StandardMaterial3D_r0aci")

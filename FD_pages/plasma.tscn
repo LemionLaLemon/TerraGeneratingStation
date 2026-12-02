@@ -105,7 +105,7 @@ offset_bottom = 111.0
 theme_override_colors/font_color = Color(1, 1, 0, 1)
 theme_override_fonts/font = ExtResource("2_hltfn")
 theme_override_font_sizes/font_size = 18
-text = "LOOP VOLTAGE"
+text = "LOOP VOLTAGE V"
 
 [node name="Label9" type="Label" parent="." unique_id=86268637]
 layout_mode = 0
@@ -116,7 +116,7 @@ offset_bottom = 89.0
 theme_override_colors/font_color = Color(1, 1, 0, 1)
 theme_override_fonts/font = ExtResource("2_hltfn")
 theme_override_font_sizes/font_size = 18
-text = "FUEL PRESSURE"
+text = "FUEL PRESSURE mPaA"
 
 [node name="PLASMAQ95" type="Label" parent="." unique_id=162462662]
 layout_mode = 0

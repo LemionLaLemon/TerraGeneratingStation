@@ -7,10 +7,11 @@ var position: float = 0.0
 var demand: float = NAN
 var commandOpen: bool = false 
 
-func _init(Supply, TravelTime = 5.0):
+func _init(Supply, TravelTime = 5.0, closeSupply = true):
 	supply = Supply
 	travelTime = TravelTime
-	supply.close()
+	if closeSupply:
+		supply.close()
 
 func step(dt):
 	if not supply.energized():

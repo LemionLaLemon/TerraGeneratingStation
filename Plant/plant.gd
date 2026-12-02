@@ -148,6 +148,14 @@ var NeutralBeamDBreaker
 var NeutralBeamCController
 var NeutralBeamDController
 
+# Gas Puffing
+var GasPuffingABreaker
+var GasPuffingBBreaker
+var GasPuffingAValve
+var GasPuffingBValve
+var GasPuffingAController
+var GasPuffingBController
+
 # Radwaste
 var EquipmentDrainCollectorTank
 
@@ -344,6 +352,26 @@ func _ready():
 	links.append(NeutralBeamDController)
 	TerraTokamak.beams.append(NeutralBeamC)
 	TerraTokamak.beams.append(NeutralBeamD)
+	
+	# Gas Puffing
+	GasPuffingABreaker = Breaker.new(BusA, null, false)
+	GasPuffingBBreaker = Breaker.new(BusB, null, false)
+	GasPuffingAValve = MotorOperatedValve.new(GasPuffingABreaker, 0.01, false) # piezoelectric valve
+	GasPuffingBValve = MotorOperatedValve.new(GasPuffingBBreaker, 0.01, false) # piezoelectric valve
+	GasPuffingAValve.close()
+	GasPuffingBValve.close()
+	var GasPuffingALink = Link.new(DeuteriumTank, TerraTokamak, 0.00025)
+	var GasPuffingBLink = Link.new(DeuteriumTank, TerraTokamak, 0.00025)
+	GasPuffingALink.gates.append(GasPuffingAValve)
+	GasPuffingBLink.gates.append(GasPuffingBValve)
+	links.append(GasPuffingALink)
+	links.append(GasPuffingBLink)
+	links.append(GasPuffingAValve)
+	links.append(GasPuffingBValve)
+	GasPuffingAController = PIDController.new(GasPuffingAValve, "demand", TerraTokamak, "pressureMPa", 1, 10.0, 0, 0)
+	GasPuffingBController = PIDController.new(GasPuffingBValve, "demand", TerraTokamak, "pressureMPa", 1, 10.0, 0, 0)
+	links.append(GasPuffingAController)
+	links.append(GasPuffingBController)
 	
 	# Roughing Pump Vacuums
 	P_200Breaker = Breaker.new(BusC, null, false)

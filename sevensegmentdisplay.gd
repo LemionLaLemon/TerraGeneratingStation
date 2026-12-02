@@ -13,7 +13,12 @@ var segmentData = {
 	"6": ["a", "c", "d", "e", "f", "g"],
 	"7": ["a", "b", "c"],
 	"8": ["a", "b", "c", "d", "e", "f", "g"],
-	"9": ["a", "b", "c", "d", "f", "g"]
+	"9": ["a", "b", "c", "d", "f", "g"],
+	"_": ["d"],
+	"L": ["d", "e", "f"],
+	"E": ["a", "d", "e", "f", "g"],
+	"r": ["e", "g"],
+	"o": ["c", "d", "e", "g"]
 }
 var litColor = Color("FF0000")
 var unlitColor = Color("320000")
@@ -48,6 +53,8 @@ func _process(delta: float) -> void:
 
 func setValue(value):
 	var displayValue = value.split(".")[0]
+	if displayValue.length() > modules.size():
+		displayValue = "0L_" # Ol. for Overload (looks the same on a 7 segment)
 	displayValue = displayValue.lpad(modules.size(), " ")
 	for module in range(displayValue.length() - 1, -1, -1):
 		if module >= modules.size():

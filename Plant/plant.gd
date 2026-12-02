@@ -309,8 +309,6 @@ func _ready():
 	EFPowerSupply = PowerSupply.new(CB_502, 300.0, 60000.0, 0.95)
 	EFDumpResistor = DumpResistor.new(0.1, 50.0, Units.CtoK(AMBIENT_TEMPERATURE))
 	EFMagnet = Magnet.new(EFPowerSupply, CB_503, EFDumpResistor, EFMagnetTripRelay, 4.0, 0.0001, 10000.0)
-	EFMagnetController = PIDController.new(EFMagnet, "setpoint", EFMagnet, "current", 10000, 0, 0, 0)
-	links.append(EFMagnetController)
 	
 	# Central Solenoid
 	CB_504 = Breaker.new(BusD, null, false)
@@ -338,6 +336,8 @@ func _ready():
 	links.append(CSMagnetController)
 	CSDischargeButton = Breaker.new(BusC, null, false)
 	CSPrechargeButton = Breaker.new(BusC, null, false)
+	EFMagnetController = PIDController.new(EFMagnet, "setpoint", TerraTokamak, "plasmaShift", 10000, -3000.0, 0, 0.0)
+	links.append(EFMagnetController)
 	
 	# Neutral Beams
 	NeutralBeamCBreaker = Breaker.new(BusC, null, false)

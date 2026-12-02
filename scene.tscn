@@ -3017,10 +3017,11 @@ horizontal_alignment = 0
 [node name="controller2" parent="ControlRoom/Magnets" unique_id=1444889623 instance=ExtResource("30_otx46")]
 transform = Transform3D(-0.935426, -0.0818558, -0.343916, -7.45058e-09, 0.972825, -0.231543, 0.353523, -0.216591, -0.910005, 1.838, 0.11803, -0.5453)
 controllerName = "EFMagnetController"
-maxValue = 10000.0
-majorStep = 1000.0
-minorDivisions = 2
-unit = "A  M  P  E  R  E"
+minValue = -2.0
+maxValue = 5.0
+majorStep = 1.0
+minorDivisions = 6
+unit = "METERS"
 
 [node name="Label2" type="CSGBox3D" parent="ControlRoom/Magnets/controller2" unique_id=658665254]
 transform = Transform3D(-1, -2.23517e-08, 2.98023e-08, -1.49012e-08, 1, -1.49012e-08, 5.96046e-08, 1.49012e-08, -1, 1.90735e-06, 0.0164413, -0.0649986)

@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://bhfm6e557rjvl" path="res://FD_pages/plasma.gd" id="1_hn2de"]
 [ext_resource type="FontFile" uid="uid://dh04hvxxdo5mk" path="res://external/VCR_OSD_MONO_1.001.ttf" id="2_hltfn"]
+[ext_resource type="Texture2D" uid="uid://c71tby446o44w" path="res://imported/arrow.png" id="3_hltfn"]
+[ext_resource type="Script" uid="uid://cv5x3plmqc05d" path="res://FD_pages/HMIBarArrow.gd" id="4_eob0n"]
 
 [node name="Plasma" type="Control" unique_id=1608082744]
 layout_mode = 3
@@ -40,45 +42,23 @@ theme_override_fonts/font = ExtResource("2_hltfn")
 theme_override_font_sizes/font_size = 24
 text = "VESSEL OVERVIEW"
 
-[node name="Label2" type="Label" parent="." unique_id=1066902833]
+[node name="Label13" type="Label" parent="." unique_id=328197128]
 layout_mode = 0
 offset_left = 16.0
-offset_top = 100.0
+offset_top = 137.0
 offset_right = 270.0
-offset_bottom = 132.0
+offset_bottom = 155.0
 theme_override_colors/font_color = Color(1, 1, 0, 1)
 theme_override_fonts/font = ExtResource("2_hltfn")
 theme_override_font_sizes/font_size = 18
 text = "CURRENT MA"
 
-[node name="Label5" type="Label" parent="." unique_id=432084033]
-layout_mode = 0
-offset_left = 16.0
-offset_top = 124.0
-offset_right = 270.0
-offset_bottom = 156.0
-theme_override_colors/font_color = Color(1, 1, 0, 1)
-theme_override_fonts/font = ExtResource("2_hltfn")
-theme_override_font_sizes/font_size = 18
-text = "Q95 SAFETY"
-
-[node name="Label6" type="Label" parent="." unique_id=954764724]
-layout_mode = 0
-offset_left = 16.0
-offset_top = 149.0
-offset_right = 270.0
-offset_bottom = 181.0
-theme_override_colors/font_color = Color(1, 1, 0, 1)
-theme_override_fonts/font = ExtResource("2_hltfn")
-theme_override_font_sizes/font_size = 18
-text = "SHIFT M"
-
 [node name="PLASMACURRENT" type="Label" parent="." unique_id=1066538680]
 layout_mode = 0
-offset_left = 189.0
-offset_top = 100.0
-offset_right = 397.0
-offset_bottom = 132.0
+offset_left = 176.0
+offset_top = 137.0
+offset_right = 384.0
+offset_bottom = 169.0
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_fonts/font = ExtResource("2_hltfn")
 theme_override_font_sizes/font_size = 18
@@ -87,14 +67,25 @@ text = "0.01"
 [node name="Label3" type="Label" parent="." unique_id=748358514]
 layout_mode = 0
 offset_left = 16.0
-offset_top = 170.0
+offset_top = 98.0
 offset_right = 224.0
-offset_bottom = 205.0
+offset_bottom = 133.0
 theme_override_colors/font_color = Color(1, 1, 0, 1)
 theme_override_fonts/font = ExtResource("2_hltfn")
 theme_override_font_sizes/font_size = 18
 text = "CORE TEMPERATURE
 keV"
+
+[node name="Label12" type="Label" parent="." unique_id=914111689]
+layout_mode = 0
+offset_left = 111.0
+offset_top = 286.0
+offset_right = 172.0
+offset_bottom = 321.0
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_fonts/font = ExtResource("2_hltfn")
+theme_override_font_sizes/font_size = 12
+text = "-3"
 
 [node name="Label7" type="Label" parent="." unique_id=1923458868]
 layout_mode = 0
@@ -120,10 +111,10 @@ text = "PRESSURE mPaA"
 
 [node name="PLASMAQ95" type="Label" parent="." unique_id=162462662]
 layout_mode = 0
-offset_left = 189.0
-offset_top = 123.0
-offset_right = 397.0
-offset_bottom = 155.0
+offset_left = 176.0
+offset_top = 187.0
+offset_right = 384.0
+offset_bottom = 219.0
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_fonts/font = ExtResource("2_hltfn")
 theme_override_font_sizes/font_size = 18
@@ -131,10 +122,10 @@ text = "0.0"
 
 [node name="PLASMASHIFT" type="Label" parent="." unique_id=1830158766]
 layout_mode = 0
-offset_left = 189.0
-offset_top = 147.0
-offset_right = 397.0
-offset_bottom = 179.0
+offset_left = 176.0
+offset_top = 237.0
+offset_right = 384.0
+offset_bottom = 269.0
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_fonts/font = ExtResource("2_hltfn")
 theme_override_font_sizes/font_size = 18
@@ -143,9 +134,20 @@ text = "0.0"
 [node name="PLASMATEMPERATURE" type="Label" parent="." unique_id=272570026]
 layout_mode = 0
 offset_left = 190.0
-offset_top = 170.0
+offset_top = 98.0
 offset_right = 398.0
-offset_bottom = 202.0
+offset_bottom = 130.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_hltfn")
+theme_override_font_sizes/font_size = 18
+text = "0.0"
+
+[node name="PLASMADENSITY" type="Label" parent="." unique_id=152615044]
+layout_mode = 0
+offset_left = 176.0
+offset_top = 287.0
+offset_right = 384.0
+offset_bottom = 319.0
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_fonts/font = ExtResource("2_hltfn")
 theme_override_font_sizes/font_size = 18
@@ -193,7 +195,7 @@ offset_bottom = 86.0
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_fonts/font = ExtResource("2_hltfn")
 theme_override_font_sizes/font_size = 18
-text = "0H 0M 0S"
+text = "00H 00M 00S"
 
 [node name="VESSELPRESSURE" type="Label" parent="." unique_id=2082242491]
 layout_mode = 0
@@ -216,3 +218,216 @@ theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_fonts/font = ExtResource("2_hltfn")
 theme_override_font_sizes/font_size = 18
 text = "0"
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=664934841]
+layout_mode = 0
+offset_left = 17.0
+offset_top = 172.0
+offset_right = 158.0
+offset_bottom = 182.0
+
+[node name="ColorRect4" type="ColorRect" parent="." unique_id=412599569]
+layout_mode = 0
+offset_left = 158.0
+offset_top = 172.0
+offset_right = 209.0
+offset_bottom = 182.0
+color = Color(0, 1, 0, 1)
+
+[node name="ColorRect5" type="ColorRect" parent="." unique_id=999612190]
+layout_mode = 0
+offset_left = 209.0
+offset_top = 172.0
+offset_right = 235.0
+offset_bottom = 182.0
+color = Color(1, 1, 0, 1)
+
+[node name="ColorRect6" type="ColorRect" parent="." unique_id=488945896]
+layout_mode = 0
+offset_left = 235.0
+offset_top = 172.0
+offset_right = 273.0
+offset_bottom = 182.0
+color = Color(1, 0, 0, 1)
+
+[node name="PlasmaCurrentBar" type="TextureRect" parent="." unique_id=1352914433]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 152.0
+offset_right = 28.0
+offset_bottom = 172.0
+texture = ExtResource("3_hltfn")
+script = ExtResource("4_eob0n")
+minX = 8.0
+maxX = 263.0
+maxValue = 20000000.0
+expression = "TerraTokamak.plasmaCurrent"
+
+[node name="PlasmaQ95Bar" type="TextureRect" parent="." unique_id=657479000]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 202.0
+offset_right = 28.0
+offset_bottom = 222.0
+texture = ExtResource("3_hltfn")
+script = ExtResource("4_eob0n")
+minX = 8.0
+maxX = 263.0
+maxValue = 8.0
+expression = "TerraTokamak.plasmaQ95"
+
+[node name="PlasmaShiftBar" type="TextureRect" parent="." unique_id=2140706384]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 252.0
+offset_right = 28.0
+offset_bottom = 272.0
+texture = ExtResource("3_hltfn")
+script = ExtResource("4_eob0n")
+minX = 8.0
+maxX = 263.0
+minValue = -2.0
+maxValue = 5.0
+expression = "TerraTokamak.plasmaShift"
+
+[node name="Label14" type="Label" parent="." unique_id=2094888184]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 187.0
+offset_right = 270.0
+offset_bottom = 205.0
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_fonts/font = ExtResource("2_hltfn")
+theme_override_font_sizes/font_size = 18
+text = "Q95 SAFETY"
+
+[node name="ColorRect7" type="ColorRect" parent="." unique_id=633768574]
+layout_mode = 0
+offset_left = 17.0
+offset_top = 222.0
+offset_right = 81.0
+offset_bottom = 232.0
+color = Color(1, 0, 0, 1)
+
+[node name="ColorRect8" type="ColorRect" parent="." unique_id=1921913275]
+layout_mode = 0
+offset_left = 81.0
+offset_top = 222.0
+offset_right = 113.0
+offset_bottom = 232.0
+color = Color(1, 1, 0, 1)
+
+[node name="ColorRect9" type="ColorRect" parent="." unique_id=646207488]
+layout_mode = 0
+offset_left = 113.0
+offset_top = 222.0
+offset_right = 273.0
+offset_bottom = 232.0
+color = Color(0, 1, 0, 1)
+
+[node name="Label16" type="Label" parent="." unique_id=398344097]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 287.0
+offset_right = 270.0
+offset_bottom = 305.0
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_fonts/font = ExtResource("2_hltfn")
+theme_override_font_sizes/font_size = 18
+text = "DENSITY m"
+
+[node name="ColorRect15" type="ColorRect" parent="." unique_id=469067671]
+layout_mode = 0
+offset_left = 17.0
+offset_top = 322.0
+offset_right = 38.0
+offset_bottom = 332.0
+color = Color(1, 1, 0, 1)
+
+[node name="ColorRect16" type="ColorRect" parent="." unique_id=944094672]
+layout_mode = 0
+offset_left = 38.0
+offset_top = 322.0
+offset_right = 119.0
+offset_bottom = 332.0
+color = Color(0, 1, 0, 1)
+
+[node name="ColorRect17" type="ColorRect" parent="." unique_id=1736256563]
+layout_mode = 0
+offset_left = 119.0
+offset_top = 322.0
+offset_right = 145.0
+offset_bottom = 332.0
+color = Color(1, 1, 0, 1)
+
+[node name="ColorRect18" type="ColorRect" parent="." unique_id=1190391598]
+layout_mode = 0
+offset_left = 145.0
+offset_top = 322.0
+offset_right = 273.0
+offset_bottom = 332.0
+color = Color(1, 0, 0, 1)
+
+[node name="Label15" type="Label" parent="." unique_id=1887672649]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 237.0
+offset_right = 270.0
+offset_bottom = 255.0
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_fonts/font = ExtResource("2_hltfn")
+theme_override_font_sizes/font_size = 18
+text = "SHIFT"
+
+[node name="ColorRect10" type="ColorRect" parent="." unique_id=918645476]
+layout_mode = 0
+offset_left = 17.0
+offset_top = 272.0
+offset_right = 40.0
+offset_bottom = 282.0
+color = Color(1, 0, 0, 1)
+
+[node name="ColorRect11" type="ColorRect" parent="." unique_id=160882542]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 272.0
+offset_right = 64.0
+offset_bottom = 282.0
+color = Color(1, 1, 0, 1)
+
+[node name="ColorRect12" type="ColorRect" parent="." unique_id=310806869]
+layout_mode = 0
+offset_left = 64.0
+offset_top = 272.0
+offset_right = 176.0
+offset_bottom = 282.0
+color = Color(0, 1, 0, 1)
+
+[node name="ColorRect13" type="ColorRect" parent="." unique_id=1139638898]
+layout_mode = 0
+offset_left = 176.0
+offset_top = 272.0
+offset_right = 262.0
+offset_bottom = 282.0
+color = Color(1, 1, 0, 1)
+
+[node name="ColorRect14" type="ColorRect" parent="." unique_id=1037710702]
+layout_mode = 0
+offset_left = 262.0
+offset_top = 272.0
+offset_right = 273.0
+offset_bottom = 282.0
+color = Color(1, 0, 0, 1)
+
+[node name="PlasmaDensityBar" type="TextureRect" parent="." unique_id=2139010224]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 302.0
+offset_right = 28.0
+offset_bottom = 322.0
+texture = ExtResource("3_hltfn")
+script = ExtResource("4_eob0n")
+minX = 8.0
+maxX = 263.0
+maxValue = 6e+19
+expression = "TerraTokamak.ne * float(TerraTokamak.plasmaCurrent > 0.0)"

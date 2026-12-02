@@ -152,7 +152,9 @@ func step(dt):
 			var pHeat = plasmaCurrent * plasmaCurrent * rp + pNBI
 			pOhm = plasmaCurrent * plasmaCurrent * rp
 			plasmaH += (smoothstep(0.8 * P_LH, 1.2 * P_LH, pHeat) - plasmaH) * (1.0 - exp(-dt / 1.0))
-			var tauE = TAU_E * (1.0 + plasmaH)
+			var pMW = max(pHeat / 1.0e6, 1.0)
+			var tauScale = 0.0562 * pow(plasmaCurrent / 1.0e6, 0.93) * pow(bt, 0.15) * pow(pMW, -0.69) * pow(ne / 1.0e19, 0.41) * pow(2.0, 0.19) * pow(rMaj, 1.97) * pow(plasmaMinor / rMaj, 0.58) * pow(plasmaElong, 0.78)
+			var tauE = tauScale * lerp(0.5, 1.0, plasmaH)
 			var tEq = pHeat * tauE / heatCap # (p_ohm + p_nbi)  * tau_e / heatcap
 			plasmaTemp += (clamp(tEq, 5.0, 20000.0) - plasmaTemp) * (1.0 - exp(-dt / tauE))
 			var bvReq = MU0 * plasmaCurrent / (4.0 * PI * rMaj) * (log(8.0 * rMaj / plasmaMinor) - 0.7)

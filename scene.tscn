@@ -150,6 +150,37 @@ unit_text = "mPaA"
 format = "%s"
 metadata/_custom_type_script = "uid://doddov2e23i40"
 
+[sub_resource type="Resource" id="Resource_iloo5"]
+script = ExtResource("13_akxrc")
+expression = "TerraTokamak.plasmaCurrent / 1e6"
+label_text = "CURRENT"
+paper_label_text = "PLASMA CURRENT"
+unit_text = "mA"
+metadata/_custom_type_script = "uid://doddov2e23i40"
+
+[sub_resource type="Resource" id="Resource_g4bmd"]
+script = ExtResource("13_akxrc")
+expression = "TerraTokamak.plasmaTemp/1000"
+label_text = "TEMPERATURE"
+paper_label_text = "PLASMA TEMPERATURE"
+unit_text = "keV"
+metadata/_custom_type_script = "uid://doddov2e23i40"
+
+[sub_resource type="Resource" id="Resource_x5hgh"]
+script = ExtResource("13_akxrc")
+expression = "TerraTokamak.plasmaQ95"
+label_text = "Q95"
+paper_label_text = "PLASMA Q95 SAFETY"
+metadata/_custom_type_script = "uid://doddov2e23i40"
+
+[sub_resource type="Resource" id="Resource_hyak3"]
+script = ExtResource("13_akxrc")
+expression = "TerraTokamak.vloop"
+label_text = "LOOP VOLTAGE"
+paper_label_text = "LOOP VOLTAGE"
+unit_text = "V"
+metadata/_custom_type_script = "uid://doddov2e23i40"
+
 [sub_resource type="Resource" id="Resource_8j1ou"]
 script = ExtResource("13_akxrc")
 expression = "TerraTokamak.getPressure()"
@@ -2115,6 +2146,12 @@ channels = Array[ExtResource("13_akxrc")]([SubResource("Resource_xpof7"), SubRes
 dx_ID = "VACU (GROUP 2)"
 chart_max = 150.0
 
+[node name="VAC_dx1001" parent="ControlRoom/Vacuums" unique_id=16273247 instance=ExtResource("12_5c1cw")]
+transform = Transform3D(-0.935425, 0.138185, -0.325399, -7.45058e-09, 0.920443, 0.390877, 0.353525, 0.365636, -0.861005, 1.2357917, 0.5268035, -0.034141574)
+channels = Array[ExtResource("13_akxrc")]([SubResource("Resource_iloo5"), SubResource("Resource_g4bmd"), SubResource("Resource_x5hgh"), SubResource("Resource_hyak3")])
+dx_ID = "PLAS (GROUP 3)"
+chart_max = 20.0
+
 [node name="VAC_dx10001" parent="ControlRoom/Vacuums" unique_id=1527393134 instance=ExtResource("12_5c1cw")]
 transform = Transform3D(-0.935425, 0.138185, -0.325399, -7.45058e-09, 0.920443, 0.390877, 0.353525, 0.365636, -0.861005, 2.14868, 0.22767, -0.51495)
 channels = Array[ExtResource("13_akxrc")]([SubResource("Resource_8j1ou"), SubResource("Resource_o3hm7")])
@@ -2613,6 +2650,27 @@ maxValue = 8.0
 majorStep = 1.0
 minorDivisions = 6
 unit = "TESLA"
+
+[node name="edgewisegauge17" parent="ControlRoom/Magnets" unique_id=1394620922 instance=ExtResource("18_8j1ou")]
+transform = Transform3D(-0.935425, -0.325399, -0.138185, 0, 0.390878, -0.920442, 0.353525, -0.861005, -0.365637, 1.2900181, 0.349763, -0.025177268)
+expression = "TerraTokamak.pThermal/1.0e6"
+maxValue = 660.0
+majorStep = 50.0
+minorDivisions = 6
+unit = "MEGAWATTS"
+
+[node name="Label4" type="CSGBox3D" parent="ControlRoom/Magnets/edgewisegauge17" unique_id=1066147975]
+transform = Transform3D(-0.9999999, 0, 8.742284e-08, 0, 0.9999999, 0, -8.742277e-08, 0, -1.0000007, 0.049999993, 0.094999984, 0.08500006)
+size = Vector3(0.145, 0.001, 0.015)
+material = SubResource("StandardMaterial3D_xlvrw")
+
+[node name="Label3D" type="Label3D" parent="ControlRoom/Magnets/edgewisegauge17/Label4" unique_id=157030644]
+transform = Transform3D(-0.032, 4.83187e-09, 2.11208e-16, 0, -1.39876e-09, 0.032, 4.83187e-09, 0.032, 1.39876e-09, 1.15965e-09, 0.00104, 0.00768)
+modulate = Color(0, 0, 0, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "PLASMA
+PARAMETERS"
+vertical_alignment = 0
 
 [node name="edgewisegauge8" parent="ControlRoom/Magnets" unique_id=2121416032 instance=ExtResource("18_8j1ou")]
 transform = Transform3D(-0.935425, -0.325399, -0.138185, 0, 0.390878, -0.920442, 0.353525, -0.861005, -0.365637, 1.95178, 0.271525, -0.310795)
@@ -3416,9 +3474,10 @@ horizontal_alignment = 0
 [node name="controller8" parent="ControlRoom/Neutral Beams" unique_id=751792108 instance=ExtResource("30_otx46")]
 transform = Transform3D(-0.935426, -0.0818558, -0.343916, -7.45058e-09, 0.972825, -0.231543, 0.353523, -0.216591, -0.910005, -38.854286, 8.6191845, -45.716267)
 controllerName = "GasPuffingBController"
-maxValue = 50.0
-majorStep = 5.0
+maxValue = 8.0
+majorStep = 1.0
 minorDivisions = 6
+unit = "m-3___x10^19"
 
 [node name="Label2" type="CSGBox3D" parent="ControlRoom/Neutral Beams/controller8" unique_id=1659610054]
 transform = Transform3D(-1, -2.23517e-08, 2.98023e-08, -1.49012e-08, 1, -1.49012e-08, 5.96046e-08, 1.49012e-08, -1, 1.90735e-06, 0.0164413, -0.0649986)
@@ -3443,9 +3502,10 @@ horizontal_alignment = 0
 [node name="controller7" parent="ControlRoom/Neutral Beams" unique_id=1661923701 instance=ExtResource("30_otx46")]
 transform = Transform3D(-0.935426, -0.0818558, -0.343916, -7.45058e-09, 0.972825, -0.231543, 0.353523, -0.216591, -0.910005, -38.713978, 8.619185, -45.7693)
 controllerName = "GasPuffingAController"
-maxValue = 50.0
-majorStep = 5.0
+maxValue = 8.0
+majorStep = 1.0
 minorDivisions = 6
+unit = "m-3___x10^19"
 
 [node name="Label2" type="CSGBox3D" parent="ControlRoom/Neutral Beams/controller7" unique_id=1619441187]
 transform = Transform3D(-1, -2.23517e-08, 2.98023e-08, -1.49012e-08, 1, -1.49012e-08, 5.96046e-08, 1.49012e-08, -1, 1.90735e-06, 0.0164413, -0.0649986)

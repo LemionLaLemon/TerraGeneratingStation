@@ -62,7 +62,7 @@ func step(dt):
 		relays["manualA"].open()
 		relays["manualB"].open()
 	
-	if abs(Plant.TerraTokamak.plasmaShift) > 0.8 * Plant.TerraTokamak.gapIn:
+	if (Plant.TerraTokamak.plasmaShift > 0.8 * Plant.TerraTokamak.gapIn) or Plant.TerraTokamak.plasmaShift < -0.8 * Plant.TerraTokamak.gapIn:
 		relays["plasmaShift"].open()
 		relays["RPSA"].open()
 		relays["RPSB"].open()

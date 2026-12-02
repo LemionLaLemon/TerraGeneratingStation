@@ -16,3 +16,5 @@ func refresh():
 	$PlasmaQ95Bar.update()
 	$PlasmaShiftBar.update()
 	$PlasmaDensityBar.update()
+	var Q = (Plant.TerraTokamak.pFus / (Plant.TerraTokamak.pOhm + Plant.TerraTokamak.pNBI)) 
+	$QVALUE.text = "%.2f" % Q if not is_nan(Q) else "NaN"

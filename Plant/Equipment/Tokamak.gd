@@ -28,7 +28,7 @@ var beams = []
 
 # Constants
 const MU0 = 4.0e-7 * PI
-const CS_PLASMA_M = 0.04
+const CS_PLASMA_M = 0.05
 const AVOGADRO = 6.02214076e23
 const BREAKDOWN_VLOOP = 1.0
 const BREAKDOWN_BT = 1.0
@@ -37,6 +37,7 @@ const BREAKDOWN_PRESSURE = 0.05
 const EV = 1.602176634e-19 
 const TAU_E = 1.0
 const TAU_P = 30.0
+const TAU_FUEL = 5.0
 const EF_FIELD_SCALE = 0.07
 const Q_MIN = 2.0
 const NE_MIN = 1.0e17
@@ -51,6 +52,12 @@ const ROT_REF_P = 20.0e6
 const TAU_ROT = 2.0
 const ELM_PERIOD = 1.5
 const ELM_LEN = 0.15
+const E_FUSION = 17.6e6 * EV
+const ALPHA_FRAC = 0.2
+const PROFILE_PEAK = 1.5
+
+# Primary Heat
+const BLANKET_M = 1.2
 
 # Plasma Variables
 var plasmaCurrent: float = 0.0
@@ -65,6 +72,8 @@ var gapOut: float
 var gapIn: float
 var plasmaQ95: float = 15.0
 var pNBI: float = 0.0
+var pFus: float = 0.0
+var pAlpha: float = 0.0
 var plasmaH: float = 0.0
 var plasmaRot: float = 0.0
 var elmClock: float = 0.0
@@ -77,8 +86,13 @@ var lastPulse: float = 0.0
 var lastReal: float = 0.0
 var lastElmShown: float = -10.0
 var elmShownStart: float = -10.0
+var iBS: float = 0.0
+
+# Primary Heat
+var pThermal: float = 0.0
 
 var ne: float = 0.0
+var neScaled: float = 0.0
 var vloop: float = 0.0
 var pOhm: float = 0.0
 
@@ -106,6 +120,12 @@ func _uniform(name, fallback):
 	var v = MaterialOverride.get_shader_parameter(name)
 	return fallback if v == null else v
 
+func _sigmaV(tKeV):
+	var t = clamp(tKeV, 0.2, 100.0)
+	var th = t / (1.0 - t * (1.51361e-2 + t * (4.60643e-3 + t * -1.0675e-4)) / (1.0 + t * (7.51886e-2 + t * (1.35e-2 + t * 1.366e-5))))
+	var xi = pow(34.3827 * 34.3827 / (4.0 * th), 1.0 / 3.0)
+	return 1.17302e-9 * th * sqrt(xi / (1124656.0 * t * t *t)) * exp(-3.0 * xi) * 1.0e-6
+
 func step(dt):
 	if dt <= 0.0:
 		return
@@ -123,13 +143,26 @@ func step(dt):
 	var purity = 0.0
 	if pTotal > 0.0:
 		purity = d2mol * Common.R * temperature / volume / pTotal
-	ne = 2.0 * d2mol * AVOGADRO / vol
+	var neTarget = 2.0 * d2mol * AVOGADRO / vol
+	if plasmaCurrent > 0.0:
+		ne += (neTarget - ne) * (1.0 - exp(-dt / TAU_FUEL))
+	else:
+		ne = neTarget
+	neScaled = ne / 1.0e19
 	pNBI = 0.0
 	for beam in beams:
 		var frac = beam.absorbedFraction(ne, 2.0 * plasmaMinor)
 		pNBI += beam.power * frac
 		add(Common.Materials.D2, beam.gasKgs * frac * dt)
 	var iCD = NBCD_GAMMA * pNBI / max(ne / 1.0e20, 0.01) / rMaj
+	var eps = plasmaMinor / rMaj
+	var bp = MU0 * plasmaCurrent / (2.0 * PI * plasmaMinor * sqrt((1.0 + plasmaElong * plasmaElong) / 2.0))
+	var fBS = 0.0
+	if bp > 0.0:
+		var betaP = 2.0 * MU0 * (2.0 * ne * plasmaTemp * EV) / (bp * bp)
+		fBS = min(0.5, 0.5 * sqrt(eps) * betaP)
+	iBS = fBS * plasmaCurrent
+	iCD += iBS
 
 	if vloop < BREAKDOWN_VLOOP:
 		lockout = false
@@ -149,11 +182,16 @@ func step(dt):
 			plasmaTemp = 0.0
 		else:
 			var heatCap = max(3.0 * ne * vol * EV, 1.0)
-			var pHeat = plasmaCurrent * plasmaCurrent * rp + pNBI
 			pOhm = plasmaCurrent * plasmaCurrent * rp
+			var tKeV = plasmaTemp / 1000.0
+			var nFuel = ne / 2.0
+			pFus = PROFILE_PEAK * nFuel * nFuel * _sigmaV(tKeV) * E_FUSION * vol
+			pAlpha = ALPHA_FRAC * pFus
+			var pBrem = 5.3e-37 * ne * ne * sqrt(tKeV) * vol
+			var pHeat = max(pOhm + pNBI + pAlpha - pBrem, 1.0)
 			plasmaH += (smoothstep(0.8 * P_LH, 1.2 * P_LH, pHeat) - plasmaH) * (1.0 - exp(-dt / 1.0))
 			var pMW = max(pHeat / 1.0e6, 1.0)
-			var tauScale = 0.0562 * pow(plasmaCurrent / 1.0e6, 0.93) * pow(bt, 0.15) * pow(pMW, -0.69) * pow(ne / 1.0e19, 0.41) * pow(2.0, 0.19) * pow(rMaj, 1.97) * pow(plasmaMinor / rMaj, 0.58) * pow(plasmaElong, 0.78)
+			var tauScale = 0.0562 * pow(plasmaCurrent / 1.0e6, 0.93) * pow(bt, 0.15) * pow(pMW, -0.69) * pow(ne / 1.0e19, 0.41) * pow(2.5, 0.19) * pow(rMaj, 1.97) * pow(plasmaMinor / rMaj, 0.58) * pow(plasmaElong, 0.78)
 			var tauE = tauScale * lerp(0.5, 1.0, plasmaH)
 			var tEq = pHeat * tauE / heatCap # (p_ohm + p_nbi)  * tau_e / heatcap
 			plasmaTemp += (clamp(tEq, 5.0, 20000.0) - plasmaTemp) * (1.0 - exp(-dt / tauE))
@@ -180,6 +218,8 @@ func step(dt):
 		plasmaRot = 0.0
 		elmClock = 0.0
 		elmPulse = 0.0
+		pFus = 0.0
+		pAlpha = 0.0
 	if plasmaCurrent > 0.0:
 		plasmaTime += dt
 	elif plasmaTime > 0.0:
@@ -225,3 +265,8 @@ func step(dt):
 	MaterialOverride.set_shader_parameter("turbulence", lerp(0.8, 0.25, plasmaH))
 	MaterialOverride.set_shader_parameter("toroidal_speed", 0.0)
 	MaterialOverride.set_shader_parameter("toroidal_angle", plasmaAngle)
+	
+	var pNeutron = 0.8 * pFus
+	var pBlanket = BLANKET_M * pNeutron
+	var pExhaust = pOhm + pNBI + pAlpha
+	pThermal = pBlanket + pExhaust

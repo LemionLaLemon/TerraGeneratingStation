@@ -198,6 +198,7 @@ var Accel32x
 var Accel64x
 var GridBO
 var ICMODE1 # Plasma Initial Condition
+var RPSBypass
 
 # "Breakers"
 var CSPrechargeButton
@@ -208,6 +209,8 @@ var K1
 var K2
 var K3
 var K4
+var K5
+var K6
 var K13A
 var K13B
 var K14A
@@ -227,6 +230,7 @@ func _ready():
 	Accel64x = Breaker.new(Grid, null, false)
 	GridBO = Breaker.new(Grid, null, false)
 	ICMODE1 = Breaker.new(Grid, null, false)
+	RPSBypass = Breaker.new(Grid, null, false)
 	# Environment
 	TGSAtmosphere = Atmosphere.new(Units.CtoK(AMBIENT_TEMPERATURE))
 	
@@ -258,11 +262,13 @@ func _ready():
 	K2 = Breaker.new(BusA, null, true)
 	K3 = Breaker.new(BusA, null, true)
 	K4 = Breaker.new(BusA, null, true)
+	K5 = Breaker.new(BusA, null, true)
+	K6 = Breaker.new(BusA, null, true)
 	K13A = Breaker.new(BusA, null, true)
 	K13B = Breaker.new(BusB, null, true)
 	K14A = Breaker.new(BusA, null, true)
 	K14B = Breaker.new(BusB, null, true)
-	RPS = ReactorProtectionSystem.new(K14A, K14B, K13A, K13B, K1, K2, K3, K4)
+	RPS = ReactorProtectionSystem.new(K14A, K14B, K13A, K13B, K1, K2, K3, K4, K5, K6)
 	reset_a.connect(RPS.resetRPSA)
 	reset_b.connect(RPS.resetRPSB)
 	
@@ -576,17 +582,34 @@ func _physics_process(dt):
 		C_206.setDemand(20)
 		C_207.setAuto()
 		C_207.setDemand(20)
-		EFMagnetController.setDemand(10000)
+		EFMagnetController.auto = true
+		EFMagnetController.setDemand(0)
+		EFMagnetController.setpoint = 0.0
 		CB_502.close()
-		TFMagnetController.setDemand(10000)
+		TFMagnetController.setDemand(13000)
 		TFMagnet.current = 13000
 		CSMagnet.current = -10000
+		CB_500.close()
 		CB_504.close()
 		CSDischargeButton.close()
+		RCPABreaker.close()
+		RCPBBreaker.close()
+		ReactorCoolantPumpA.rpm = ReactorCoolantPumpA.getRatedRpm()
+		ReactorCoolantPumpB.rpm = ReactorCoolantPumpB.getRatedRpm()
+		DPHABreaker.close()
+		DPHBBreaker.close()
+		DivertorPreheatPumpA.rpm = DivertorPreheatPumpA.getRatedRpm()
+		DivertorPreheatPumpB.rpm = DivertorPreheatPumpB.getRatedRpm()
 		NeutralBeamCController.setDemand(10)
 		NeutralBeamDController.setDemand(10)
 		NeutralBeamCBreaker.close()
 		NeutralBeamDBreaker.close()
+		GasPuffingAController.auto = true
+		GasPuffingAController.setpoint = 2.3
+		GasPuffingABreaker.close()
+		GasPuffingBController.auto = true
+		GasPuffingBController.setpoint = 2.3
+		GasPuffingBBreaker.close()
 	for link in links:
 		link.step(dt)
 	
@@ -609,6 +632,16 @@ func _physics_process(dt):
 	if P_205Breaker.isClosed() and (tmpP > 50.0 or (P_205.rpm < 1.0 and tmpP > 15.0)):
 		P_205Breaker.open()
 	
+	# Neutral Beams
+	var rcpok = max(ReactorCoolantPumpA.getRpm(), ReactorCoolantPumpB.getRpm()) > 0.9 * ReactorCoolantPumpA.getRatedRpm()
+	var dphok = max(DivertorPreheatPumpA.getRpm(), DivertorPreheatPumpB.getRpm()) > 0.9 * DivertorPreheatPumpB.getRatedRpm()
+	if not (rcpok and dphok):
+		if NeutralBeamCBreaker.isClosed():
+			NeutralBeamCBreaker.open()
+		if NeutralBeamDBreaker.isClosed():
+			NeutralBeamDBreaker.open()
+	
+	# Stepping
 	RPS.step(dt)
 	BananaBlender.step(dt)
 	PulpStill.step(dt)

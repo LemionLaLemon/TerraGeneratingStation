@@ -6,7 +6,7 @@ extends RefCounted
 
 var relays: Dictionary
 
-func _init(K14A, K14B, K13A, K13B, K1, K2, K3, K4):
+func _init(K14A, K14B, K13A, K13B, K1, K2, K3, K4, K5, K6):
 	relays["manualA"] = K13A
 	relays["manualB"] = K13B
 	relays["RPSA"] = K14A
@@ -15,6 +15,8 @@ func _init(K14A, K14B, K13A, K13B, K1, K2, K3, K4):
 	relays["safetyMargin"] = K2
 	relays["plasmaDensity"] = K3
 	relays["plasmaShift"] = K4
+	relays["BKTempHi"] = K5
+	relays["DVTempHi"] = K6
 
 var excludedRelays = ["manualA", "manualB", "RPSA", "RPSB"]
 
@@ -39,6 +41,15 @@ func isClosed() -> bool:
 	return BTripped
 
 func step(dt):
+	if relays["manualA"].isOpen():
+		relays["RPSA"].open()
+	
+	if relays["manualB"].isOpen():
+		relays["RPSB"].open()
+	
+	# RPS Bypass
+	if Plant.RPSBypass.isClosed():
+		return
 	# Trip conditions
 	# Put all conditions on bus A for convenience
 	if Plant.TerraTokamak.disrupting > 0.0:
@@ -62,18 +73,26 @@ func step(dt):
 		relays["manualA"].open()
 		relays["manualB"].open()
 	
-	if (Plant.TerraTokamak.plasmaShift > 0.8 * Plant.TerraTokamak.gapIn) or Plant.TerraTokamak.plasmaShift < -0.8 * Plant.TerraTokamak.gapIn:
+	if (Plant.TerraTokamak.plasmaShift > 1.2 * Plant.TerraTokamak.gapIn) or Plant.TerraTokamak.plasmaShift < -0.8 * Plant.TerraTokamak.gapIn:
 		relays["plasmaShift"].open()
 		relays["RPSA"].open()
 		relays["RPSB"].open()
 		relays["manualA"].open()
 		relays["manualB"].open()
 	
-	if relays["manualA"].isOpen():
+	if (Plant.PrimaryHeatLoop.getTemperature() > 613.15):
+		relays["BKTempHi"].open()
 		relays["RPSA"].open()
-	
-	if relays["manualB"].isOpen():
 		relays["RPSB"].open()
+		relays["manualA"].open()
+		relays["manualB"].open()
+	
+	if (Plant.PreheatingHeatLoop.getTemperature() > 613.15):
+		relays["DVTempHi"].open()
+		relays["RPSA"].open()
+		relays["RPSB"].open()
+		relays["manualA"].open()
+		relays["manualB"].open()
 
 func resetRPSA():
 	relays["manualA"].close()

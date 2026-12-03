@@ -181,6 +181,30 @@ paper_label_text = "LOOP VOLTAGE"
 unit_text = "V"
 metadata/_custom_type_script = "uid://doddov2e23i40"
 
+[sub_resource type="Resource" id="Resource_7842m"]
+script = ExtResource("13_akxrc")
+expression = "PrimaryHeatLoop.getTemperature() - 273.15"
+label_text = "BK LOOP TEMP"
+paper_label_text = "Blanket Loop Temperature"
+unit_text = "DEG C"
+metadata/_custom_type_script = "uid://doddov2e23i40"
+
+[sub_resource type="Resource" id="Resource_jrtx1"]
+script = ExtResource("13_akxrc")
+expression = "PreheatingHeatLoop.getTemperature() - 273.15"
+label_text = "DV LOOP TEMP"
+paper_label_text = "Divertor Loop Temperature"
+unit_text = "DEG C"
+metadata/_custom_type_script = "uid://doddov2e23i40"
+
+[sub_resource type="Resource" id="Resource_p7oqj"]
+script = ExtResource("13_akxrc")
+expression = "FeedwaterHeaterTank.getTemperature() - 273.15"
+label_text = "FW HX TEMP"
+paper_label_text = "Feedwater Preheater Temperature"
+unit_text = "DEG C"
+metadata/_custom_type_script = "uid://doddov2e23i40"
+
 [sub_resource type="Resource" id="Resource_8j1ou"]
 script = ExtResource("13_akxrc")
 expression = "TerraTokamak.getPressure()"
@@ -2084,6 +2108,80 @@ outline_modulate = Color(0, 0, 0, 0)
 text = "NARROW RANGE"
 vertical_alignment = 0
 
+[node name="Label5" type="CSGBox3D" parent="ControlRoom/Vacuums" unique_id=330780628]
+transform = Transform3D(0.935425, -0.325399, 0.138185, 7.45058e-09, 0.390877, 0.920444, -0.353525, -0.861005, 0.365637, 1.2146252, 0.441732, -0.06534161)
+size = Vector3(0.145, 0.001, 0.015)
+material = SubResource("StandardMaterial3D_xlvrw")
+
+[node name="Label3D" type="Label3D" parent="ControlRoom/Vacuums/Label5" unique_id=943893324]
+transform = Transform3D(-0.032, 4.83187e-09, 2.11208e-16, 0, -1.39876e-09, 0.032, 4.83187e-09, 0.032, 1.39876e-09, 1.15965e-09, 0.00104, 0.00768)
+modulate = Color(0, 0, 0, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "PRIMARY BLANKET LOOP
+PARAMETERS"
+vertical_alignment = 0
+
+[node name="Label6" type="CSGBox3D" parent="ControlRoom/Vacuums" unique_id=61631425]
+transform = Transform3D(0.935425, -0.325399, 0.138185, 0, 0.390878, 0.920443, -0.353525, -0.861005, 0.365638, 1.2497853, 0.457844, -0.0713156)
+size = Vector3(0.065, 0.001, 0.01)
+material = SubResource("StandardMaterial3D_xlvrw")
+
+[node name="Label3D" type="Label3D" parent="ControlRoom/Vacuums/Label6" unique_id=1420410600]
+transform = Transform3D(-0.032, 4.83187e-09, 2.11208e-16, 0, -1.39876e-09, 0.032, 4.83187e-09, 0.032, 1.39876e-09, 5.55666e-10, 0.00104, 0.00368)
+modulate = Color(0, 0, 0, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "WIDE RANGE"
+vertical_alignment = 0
+
+[node name="Label7" type="CSGBox3D" parent="ControlRoom/Vacuums" unique_id=835191428]
+transform = Transform3D(0.935425, -0.325399, 0.138185, 0, 0.390878, 0.920443, -0.353525, -0.861005, 0.365638, 1.1843053, 0.457843, -0.046569604)
+size = Vector3(0.065, 0.001, 0.01)
+material = SubResource("StandardMaterial3D_xlvrw")
+
+[node name="Label3D" type="Label3D" parent="ControlRoom/Vacuums/Label7" unique_id=527928881]
+transform = Transform3D(-0.032, 4.83187e-09, 2.11208e-16, 0, -1.39876e-09, 0.032, 4.83187e-09, 0.032, 1.39876e-09, 5.55666e-10, 0.00104, 0.00368)
+modulate = Color(0, 0, 0, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "NARROW RANGE"
+vertical_alignment = 0
+
+[node name="Label8" type="CSGBox3D" parent="ControlRoom/Vacuums" unique_id=1882584147]
+transform = Transform3D(0.935425, -0.325399, 0.138185, 7.45058e-09, 0.390877, 0.920444, -0.353525, -0.861005, 0.365637, 1.055603, 0.441732, -0.005242355)
+size = Vector3(0.145, 0.001, 0.015)
+material = SubResource("StandardMaterial3D_xlvrw")
+
+[node name="Label3D" type="Label3D" parent="ControlRoom/Vacuums/Label8" unique_id=1268865488]
+transform = Transform3D(-0.032, 4.83187e-09, 2.11208e-16, 0, -1.39876e-09, 0.032, 4.83187e-09, 0.032, 1.39876e-09, 1.15965e-09, 0.00104, 0.00768)
+modulate = Color(0, 0, 0, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "DIVERTOR BLANKET LOOP
+PARAMETERS"
+vertical_alignment = 0
+
+[node name="Label9" type="CSGBox3D" parent="ControlRoom/Vacuums" unique_id=220201992]
+transform = Transform3D(0.935425, -0.325399, 0.138185, 0, 0.390878, 0.920443, -0.353525, -0.861005, 0.365638, 1.0907631, 0.457844, -0.01121635)
+size = Vector3(0.065, 0.001, 0.01)
+material = SubResource("StandardMaterial3D_xlvrw")
+
+[node name="Label3D" type="Label3D" parent="ControlRoom/Vacuums/Label9" unique_id=1525986324]
+transform = Transform3D(-0.032, 4.83187e-09, 2.11208e-16, 0, -1.39876e-09, 0.032, 4.83187e-09, 0.032, 1.39876e-09, 5.55666e-10, 0.00104, 0.00368)
+modulate = Color(0, 0, 0, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "WIDE RANGE"
+vertical_alignment = 0
+
+[node name="Label10" type="CSGBox3D" parent="ControlRoom/Vacuums" unique_id=1623611550]
+transform = Transform3D(0.935425, -0.325399, 0.138185, 0, 0.390878, 0.920443, -0.353525, -0.861005, 0.365638, 1.0252831, 0.457843, 0.013529647)
+size = Vector3(0.065, 0.001, 0.01)
+material = SubResource("StandardMaterial3D_xlvrw")
+
+[node name="Label3D" type="Label3D" parent="ControlRoom/Vacuums/Label10" unique_id=845255386]
+transform = Transform3D(-0.032, 4.83187e-09, 2.11208e-16, 0, -1.39876e-09, 0.032, 4.83187e-09, 0.032, 1.39876e-09, 5.55666e-10, 0.00104, 0.00368)
+modulate = Color(0, 0, 0, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "NARROW RANGE"
+vertical_alignment = 0
+
 [node name="controller3" parent="ControlRoom/Vacuums" unique_id=911021369 instance=ExtResource("30_otx46")]
 transform = Transform3D(-0.935426, -0.0818558, -0.343916, -7.45058e-09, 0.972825, -0.231543, 0.353523, -0.216591, -0.910005, 2.20435, 0.113651, -0.703419)
 controllerName = "C_207"
@@ -2147,10 +2245,16 @@ dx_ID = "VACU (GROUP 2)"
 chart_max = 150.0
 
 [node name="VAC_dx1001" parent="ControlRoom/Vacuums" unique_id=16273247 instance=ExtResource("12_5c1cw")]
-transform = Transform3D(-0.935425, 0.138185, -0.325399, -7.45058e-09, 0.920443, 0.390877, 0.353525, 0.365636, -0.861005, 1.2357917, 0.5268035, -0.034141574)
+transform = Transform3D(-0.935425, 0.138185, -0.325399, -7.45058e-09, 0.920443, 0.390877, 0.353525, 0.365636, -0.861005, 1.4283519, 0.2828861, -0.21764874)
 channels = Array[ExtResource("13_akxrc")]([SubResource("Resource_iloo5"), SubResource("Resource_g4bmd"), SubResource("Resource_x5hgh"), SubResource("Resource_hyak3")])
 dx_ID = "PLAS (GROUP 3)"
 chart_max = 20.0
+
+[node name="VAC_dx1002" parent="ControlRoom/Vacuums" unique_id=771894092 instance=ExtResource("12_5c1cw")]
+transform = Transform3D(-0.935425, 0.138185, -0.325399, -7.45058e-09, 0.920443, 0.390877, 0.353525, 0.365636, -0.861005, 0.8936707, 0.52220124, 0.09306687)
+channels = Array[ExtResource("13_akxrc")]([SubResource("Resource_7842m"), SubResource("Resource_jrtx1"), SubResource("Resource_p7oqj")])
+dx_ID = "PRIM (GROUP 3)"
+chart_max = 360.0
 
 [node name="VAC_dx10001" parent="ControlRoom/Vacuums" unique_id=1527393134 instance=ExtResource("12_5c1cw")]
 transform = Transform3D(-0.935425, 0.138185, -0.325399, -7.45058e-09, 0.920443, 0.390877, 0.353525, 0.365636, -0.861005, 2.14868, 0.22767, -0.51495)
@@ -2651,8 +2755,70 @@ majorStep = 1.0
 minorDivisions = 6
 unit = "TESLA"
 
-[node name="edgewisegauge17" parent="ControlRoom/Magnets" unique_id=1394620922 instance=ExtResource("18_8j1ou")]
-transform = Transform3D(-0.935425, -0.325399, -0.138185, 0, 0.390878, -0.920442, 0.353525, -0.861005, -0.365637, 1.2900181, 0.349763, -0.025177268)
+[node name="edgewisegauge18" parent="ControlRoom/Magnets" unique_id=1394620922 instance=ExtResource("18_8j1ou")]
+transform = Transform3D(-0.935425, -0.325399, -0.138185, 0, 0.390878, -0.920442, 0.353525, -0.861005, -0.365637, 1.3114369, 0.4924315, 0.03149647)
+expression = "PrimaryHeatLoop.getPressure()/1e6"
+maxValue = 16.0
+majorStep = 2.0
+minorDivisions = 4
+unit = "MPaA"
+
+[node name="edgewisegauge22" parent="ControlRoom/Magnets" unique_id=2010495578 instance=ExtResource("18_8j1ou")]
+transform = Transform3D(-0.935425, -0.325399, -0.138185, 0, 0.390878, -0.920442, 0.353525, -0.861005, -0.365637, 1.1524146, 0.4924315, 0.091595724)
+expression = "PreheatingHeatLoop.getPressure()/1e6"
+maxValue = 16.0
+majorStep = 2.0
+minorDivisions = 4
+unit = "MPaA"
+
+[node name="edgewisegauge19" parent="ControlRoom/Magnets" unique_id=1881714367 instance=ExtResource("18_8j1ou")]
+transform = Transform3D(-0.935425, -0.325399, -0.138185, 0, 0.390878, -0.920442, 0.353525, -0.861005, -0.365637, 1.278697, 0.49243152, 0.043869846)
+expression = "PrimaryHeatLoop.getTemperature()-273.15"
+maxValue = 360.0
+majorStep = 40.0
+unit = "DEG_C"
+
+[node name="edgewisegauge23" parent="ControlRoom/Magnets" unique_id=588372495 instance=ExtResource("18_8j1ou")]
+transform = Transform3D(-0.935425, -0.325399, -0.138185, 0, 0.390878, -0.920442, 0.353525, -0.861005, -0.365637, 1.1196748, 0.49243152, 0.1039691)
+expression = "PreheatingHeatLoop.getTemperature()-273.15"
+maxValue = 360.0
+majorStep = 40.0
+unit = "DEG_C"
+
+[node name="edgewisegauge21" parent="ControlRoom/Magnets" unique_id=1542888381 instance=ExtResource("18_8j1ou")]
+transform = Transform3D(-0.935425, -0.325399, -0.138185, 0, 0.390878, -0.920442, 0.353525, -0.861005, -0.365637, 1.2132173, 0.49243152, 0.0686166)
+expression = "PrimaryHeatLoop.getTemperature()-273.15"
+minValue = 280.0
+maxValue = 340.0
+majorStep = 10.0
+unit = "DEG_C"
+
+[node name="edgewisegauge25" parent="ControlRoom/Magnets" unique_id=578303472 instance=ExtResource("18_8j1ou")]
+transform = Transform3D(-0.935425, -0.325399, -0.138185, 0, 0.390878, -0.920442, 0.353525, -0.861005, -0.365637, 1.054195, 0.49243152, 0.12871584)
+expression = "PreheatingHeatLoop.getTemperature()-273.15"
+minValue = 240.0
+maxValue = 310.0
+majorStep = 10.0
+unit = "DEG_C"
+
+[node name="edgewisegauge20" parent="ControlRoom/Magnets" unique_id=1441095809 instance=ExtResource("18_8j1ou")]
+transform = Transform3D(-0.935425, -0.325399, -0.138185, 0, 0.390878, -0.920442, 0.353525, -0.861005, -0.365637, 1.2459571, 0.49243152, 0.056243222)
+expression = "PrimaryHeatLoop.getPressure()/1e6"
+minValue = 15.0
+maxValue = 16.0
+majorStep = 0.1
+unit = "MPaA"
+
+[node name="edgewisegauge24" parent="ControlRoom/Magnets" unique_id=404206127 instance=ExtResource("18_8j1ou")]
+transform = Transform3D(-0.935425, -0.325399, -0.138185, 0, 0.390878, -0.920442, 0.353525, -0.861005, -0.365637, 1.0869349, 0.49243152, 0.11634247)
+expression = "PreheatingHeatLoop.getPressure()/1e6"
+minValue = 15.0
+maxValue = 16.0
+majorStep = 0.1
+unit = "MPaA"
+
+[node name="edgewisegauge17" parent="ControlRoom/Magnets" unique_id=207852022 instance=ExtResource("18_8j1ou")]
+transform = Transform3D(-0.935425, -0.325399, -0.138185, 0, 0.390878, -0.920442, 0.353525, -0.861005, -0.365637, 1.3590059, 0.2485144, -0.09721459)
 expression = "TerraTokamak.pThermal/1.0e6"
 maxValue = 660.0
 majorStep = 50.0
@@ -2660,8 +2826,8 @@ minorDivisions = 6
 unit = "MEGAWATTS"
 
 [node name="Label4" type="CSGBox3D" parent="ControlRoom/Magnets/edgewisegauge17" unique_id=1066147975]
-transform = Transform3D(-0.9999999, 0, 8.742284e-08, 0, 0.9999999, 0, -8.742277e-08, 0, -1.0000007, 0.049999993, 0.094999984, 0.08500006)
-size = Vector3(0.145, 0.001, 0.015)
+transform = Transform3D(-1, -1.1622906e-06, 1.6391277e-07, 1.4901161e-07, 1.0000037, 5.9604645e-08, -1.1920929e-07, -9.536743e-07, -1.0000019, 3.8146973e-06, 0.09500122, 0.085009575)
+size = Vector3(0.044999998, 0.001, 0.015)
 material = SubResource("StandardMaterial3D_xlvrw")
 
 [node name="Label3D" type="Label3D" parent="ControlRoom/Magnets/edgewisegauge17/Label4" unique_id=157030644]
@@ -3553,31 +3719,6 @@ transform = Transform3D(-0.022, 3.32191e-09, 1.45205e-16, 0, -9.61651e-10, 0.022
 modulate = Color(0, 0, 0, 1)
 outline_modulate = Color(0, 0, 0, 0)
 text = "C-NBA"
-horizontal_alignment = 0
-
-[node name="FD8" parent="ControlRoom/Neutral Beams" unique_id=1164738992 instance=ExtResource("12_akxrc")]
-transform = Transform3D(0.935425, -0.325399, 0.138185, 7.45058e-09, 0.390877, 0.920443, -0.353525, -0.861005, 0.365637, -38.697285, 8.7725, -45.61266)
-page = ExtResource("19_xpof7")
-updateEvery = 0.25
-
-[node name="Label2" type="CSGBox3D" parent="ControlRoom/Neutral Beams/FD8" unique_id=113992454]
-transform = Transform3D(1, -1.19209e-07, 3.42727e-07, 0, 0.999999, 0, 0, -2.98023e-07, 1, 7.62768e-06, 0.0254707, -0.0950002)
-size = Vector3(0.1, 0.001, 0.015)
-material = SubResource("StandardMaterial3D_xlvrw")
-
-[node name="Label3D" type="Label3D" parent="ControlRoom/Neutral Beams/FD8/Label2" unique_id=2077465367]
-transform = Transform3D(-0.032, 4.83187e-09, 2.11208e-16, 0, -1.39876e-09, 0.032, 4.83187e-09, 0.032, 1.39876e-09, 1.15965e-09, 0.00104, 0.00768)
-modulate = Color(0, 0, 0, 1)
-outline_modulate = Color(0, 0, 0, 0)
-text = "TURBO MOLECULAR PUMPS VACUUMS
-FLOW DIAGRAM"
-vertical_alignment = 0
-
-[node name="Label3D2" type="Label3D" parent="ControlRoom/Neutral Beams/FD8/Label2" unique_id=549259820]
-transform = Transform3D(-0.022, 3.32191e-09, 1.45205e-16, 0, -9.61651e-10, 0.022, 3.32191e-09, 0.022, 9.61651e-10, 0.0486768, 0.00104, -0.00414001)
-modulate = Color(0, 0, 0, 1)
-outline_modulate = Color(0, 0, 0, 0)
-text = "FD-TMP"
 horizontal_alignment = 0
 
 [node name="FD9" parent="ControlRoom/Neutral Beams" unique_id=1112886241 instance=ExtResource("12_akxrc")]

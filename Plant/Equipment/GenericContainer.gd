@@ -42,6 +42,11 @@ func total_mass():
 	
 	return total
 
+func addHeat(q):
+	var cap = heat_capacity()
+	if cap > 0.0:
+		temperature += q / cap
+
 func add(stuff, amount, temp = temperature):
 	var room = (volume - total_volume()) * Common.Info[stuff].Density
 	var accepted = min(amount, max(room, 0.0))

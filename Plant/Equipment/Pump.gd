@@ -11,6 +11,7 @@ var maxRatio: float = 1.0e9 # rougly 1.0e4 for roughing pumps
 var timeSinceStart: float = 0.0
 var previousEnergized: bool = false
 var started: bool = false
+var coastDown: float = 0.5
 
 func getTimeSinceStart():
 	return timeSinceStart
@@ -55,7 +56,7 @@ func step(dt):
 	if supply.energized():
 		rpm = lerp(rpm, ratedRpm, 1.0 - exp(-1.0 * dt))
 	else:
-		rpm = lerp(rpm, 0.0, 1.0 - exp(-0.5 * dt))
+		rpm = lerp(rpm, 0.0, 1.0 - exp(-coastDown * dt))
 	
 	if rpm < 1:
 		rpm = 0.0

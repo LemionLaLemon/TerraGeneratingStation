@@ -74,6 +74,8 @@ var plasmaQ95: float = 15.0
 var pNBI: float = 0.0
 var pFus: float = 0.0
 var pAlpha: float = 0.0
+var pBlanket: float = 0.0
+var pExhaust: float = 0.0
 var plasmaH: float = 0.0
 var plasmaRot: float = 0.0
 var elmClock: float = 0.0
@@ -220,6 +222,7 @@ func step(dt):
 		elmPulse = 0.0
 		pFus = 0.0
 		pAlpha = 0.0
+		pOhm = 0.0
 	if plasmaCurrent > 0.0:
 		plasmaTime += dt
 	elif plasmaTime > 0.0:
@@ -267,6 +270,6 @@ func step(dt):
 	MaterialOverride.set_shader_parameter("toroidal_angle", plasmaAngle)
 	
 	var pNeutron = 0.8 * pFus
-	var pBlanket = BLANKET_M * pNeutron
-	var pExhaust = pOhm + pNBI + pAlpha
+	pBlanket = BLANKET_M * pNeutron
+	pExhaust = pOhm + pNBI + pAlpha
 	pThermal = pBlanket + pExhaust

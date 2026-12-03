@@ -156,6 +156,21 @@ var GasPuffingBValve
 var GasPuffingAController
 var GasPuffingBController
 
+# Primary Loop
+var PrimaryHeatLoop
+var PreheatingHeatLoop
+var FeedwaterHeaterTank
+var FeedwaterPreHeater
+var ReactorCoolantPumpA
+var ReactorCoolantPumpB
+var RCPABreaker
+var RCPBBreaker
+# PWR primary loops sure are boringly simple...
+# Just recirculation within the loop to move heat
+
+# Secondary Loop
+var Condenser
+
 # Radwaste
 var EquipmentDrainCollectorTank
 
@@ -437,6 +452,28 @@ func _ready():
 	C_207 = PIDController.new(V_207, "demand", TerraTokamak, "pressureMPa", 20.0, -1.0, -0.01, 0.0)
 	links.append(C_207)
 	
+	# Primary Loop Systems
+	PrimaryHeatLoop = PrimaryLoop.new(5, Units.CtoK(AMBIENT_TEMPERATURE), 15.6e6, 100.0, {Common.Materials.H2O: 99820.0})
+	PreheatingHeatLoop = PrimaryLoop.new(5, Units.CtoK(AMBIENT_TEMPERATURE), 15.6e6, 22.0, {Common.Materials.H2O: 21960.0})
+	PrimaryHeatLoop.source = TerraTokamak
+	PrimaryHeatLoop.heatProp = "pBlanket"
+	PrimaryHeatLoop.vessel_cap = 3.0e8
+	PreheatingHeatLoop.source = TerraTokamak
+	PreheatingHeatLoop.heatProp = "pExhaust"
+	PreheatingHeatLoop.vessel_cap = 1.0e8
+	FeedwaterHeaterTank = GenericContainer.new(3, Units.CtoK(AMBIENT_TEMPERATURE), 100.0)
+	FeedwaterPreHeater = HeatExchanger.new(PreheatingHeatLoop, FeedwaterHeaterTank, 2.5e6)
+	RCPABreaker = Breaker.new(BusA, null, false)
+	RCPBBreaker = Breaker.new(BusB, null, false)
+	ReactorCoolantPumpA = Pump.new(PrimaryHeatLoop, PrimaryHeatLoop, 1.0, RCPABreaker, 100.0)
+	ReactorCoolantPumpA.ratedKw = 4000.0
+	ReactorCoolantPumpA.coastDown = 0.04
+	ReactorCoolantPumpB = Pump.new(PrimaryHeatLoop, PrimaryHeatLoop, 1.0, RCPBBreaker, 100.0)
+	ReactorCoolantPumpB.ratedKw = 4000.0
+	ReactorCoolantPumpB.coastDown = 0.04
+	links.append(ReactorCoolantPumpA)
+	links.append(ReactorCoolantPumpB)
+	
 	print("Ready")
 	print(TerraTokamak.MajorRadius)
 	print(TerraTokamak.MinorRadius)
@@ -508,4 +545,6 @@ func _physics_process(dt):
 	CSMagnet.step(dt)
 	VSMagnet.step(dt)
 	TerraTokamak.step(dt)
+	PrimaryHeatLoop.step(dt)
+	PreheatingHeatLoop.step(dt)
 	

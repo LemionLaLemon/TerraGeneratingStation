@@ -103,12 +103,23 @@ const MolarMass = {
 	Materials.N2: 0.028014,
 	Materials.O2: 0.031998,
 	Materials.Ar: 0.039948,
+	Materials.H2O: 0.018015
 }
 
 # Electrical
 const PowerFactor = 0.85 # pretty awful
 
 # Functions
+static func Tsat(pressurePa: float) -> float:
+	var p = clamp(pressurePa, 611.657, 22.064e6) / 1.0e6 # MPa
+	var b = pow(p, 0.25)
+	var E = b * b - 17.073846940092 * b + 14.91510861353
+	var F = 1167.0521452767 * b * b + 12020.82470247 * b - 4823.2657361591
+	var G = -724213.16703206 * b * b - 3232555.0322333 * b + 405113.40542057
+	var D = 2.0 * G / (-F - sqrt(F * F - 4.0 * E * G))
+	var k = 650.17534844798 + D
+	return (k - sqrt(k * k - 4.0 * (-0.23855557567849 + 650.17534844798 * D))) / 2.0
+
 static func sig(v: float, digits: int = 4) -> String:
 	var a = abs(v)
 	if a >= pow(10, digits):

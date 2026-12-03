@@ -39,7 +39,6 @@ func _baseCapacity():
 		return min(coefficient * sqrt(dp), max_flow_kgs)
 		if _head() <= 0.0:
 			return 0.0
-		return min(coefficient * sqrt(_head()), max_flow_kgs)
 	return min(coefficient * sqrt(_head()), max_flow_kgs)
 
 func step(dt):
@@ -47,8 +46,13 @@ func step(dt):
 	if mass <= 0.0:
 		flow_kgs = 0.0
 		return
-		
-	var amount = min(_capacity() * dt, mass)
+	
+	var cap = _capacity()
+	if not (cap > 0.0):
+		flow_kgs = 0.0
+		return
+	
+	var amount = min(cap * dt, mass)
 	var fraction = amount / mass
 	for stuff in source.contents.keys():
 		var got = source.take(stuff, source.contents[stuff] * fraction)

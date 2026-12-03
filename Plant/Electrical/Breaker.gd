@@ -6,8 +6,6 @@ func _init(from, to, Closed = false):
 	closed = Closed
 	
 func close():
-	print(self)
-	print_stack()
 	closed = true
 
 func open():

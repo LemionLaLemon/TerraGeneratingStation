@@ -159,17 +159,36 @@ var GasPuffingBController
 # Primary Loop
 var PrimaryHeatLoop
 var PreheatingHeatLoop
-var FeedwaterHeaterTank
-var FeedwaterPreHeater
 var ReactorCoolantPumpA
 var ReactorCoolantPumpB
 var RCPABreaker
 var RCPBBreaker
+var DivertorPreheatPumpA
+var DivertorPreheatPumpB
+var DPHABreaker
+var DPHBBreaker
 # PWR primary loops sure are boringly simple...
 # Just recirculation within the loop to move heat
 
 # Secondary Loop
+# Containers are the nodes, exchangers (heat) and pumps/links (water) are the edges
+var SGSecondary # boiling side of the steam generator (SteamGenerator)
+var MainSteam # steam header (SteamHeader)
 var Condenser
+var LowPressureFeedwater # between the condensate pumps and the feedwater pumps
+var HighPressureFeedwater # between the feedwater pumps and the SG
+var SG # Steam Generator: PrimaryHeatLoop -> SGSecondary
+var LowPressureFeedwaterHeater # turbine bleed steam -> LowPressureFeedwater
+var HighPressureFeedwaterHeater # PreheatingHeatLoop -> HighPressureFeedwater
+var CondensatePumpA
+var CondensatePumpB
+var CondensatePumpABreaker
+var CondensatePumpBBreaker
+var FeedwaterPumpA
+var FeedwaterPumpB
+var FeedwaterPumpABreaker
+var FeedwaterPumpBBreaker
+
 
 # Radwaste
 var EquipmentDrainCollectorTank
@@ -452,17 +471,20 @@ func _ready():
 	C_207 = PIDController.new(V_207, "demand", TerraTokamak, "pressureMPa", 20.0, -1.0, -0.01, 0.0)
 	links.append(C_207)
 	
+	# Primary and Secondary loop systems written by claude from my process diagram
+	# (Too may stacked systems, hard to order in code)
 	# Primary Loop Systems
 	PrimaryHeatLoop = PrimaryLoop.new(5, Units.CtoK(AMBIENT_TEMPERATURE), 15.6e6, 100.0, {Common.Materials.H2O: 99820.0})
-	PreheatingHeatLoop = PrimaryLoop.new(5, Units.CtoK(AMBIENT_TEMPERATURE), 15.6e6, 22.0, {Common.Materials.H2O: 21960.0})
 	PrimaryHeatLoop.source = TerraTokamak
 	PrimaryHeatLoop.heatProp = "pBlanket"
 	PrimaryHeatLoop.vessel_cap = 3.0e8
+
+	PreheatingHeatLoop = PrimaryLoop.new(5, Units.CtoK(AMBIENT_TEMPERATURE), 15.6e6, 22.0, {Common.Materials.H2O: 21960.0})
 	PreheatingHeatLoop.source = TerraTokamak
 	PreheatingHeatLoop.heatProp = "pExhaust"
 	PreheatingHeatLoop.vessel_cap = 1.0e8
-	FeedwaterHeaterTank = GenericContainer.new(3, Units.CtoK(AMBIENT_TEMPERATURE), 100.0)
-	FeedwaterPreHeater = HeatExchanger.new(PreheatingHeatLoop, FeedwaterHeaterTank, 2.5e6)
+
+	# Primary loop pumps, one per bus on each loop. Their rpm scales the heat exchangers below
 	RCPABreaker = Breaker.new(BusA, null, false)
 	RCPBBreaker = Breaker.new(BusB, null, false)
 	ReactorCoolantPumpA = Pump.new(PrimaryHeatLoop, PrimaryHeatLoop, 1.0, RCPABreaker, 100.0)
@@ -473,6 +495,58 @@ func _ready():
 	ReactorCoolantPumpB.coastDown = 0.04
 	links.append(ReactorCoolantPumpA)
 	links.append(ReactorCoolantPumpB)
+
+	DPHABreaker = Breaker.new(BusA, null, false)
+	DPHBBreaker = Breaker.new(BusB, null, false)
+	DivertorPreheatPumpA = Pump.new(PreheatingHeatLoop, PreheatingHeatLoop, 1.0, DPHABreaker, 100.0)
+	DivertorPreheatPumpA.ratedKw = 1000.0
+	DivertorPreheatPumpA.coastDown = 0.04
+	DivertorPreheatPumpB = Pump.new(PreheatingHeatLoop, PreheatingHeatLoop, 1.0, DPHBBreaker, 100.0)
+	DivertorPreheatPumpB.ratedKw = 1000.0
+	DivertorPreheatPumpB.coastDown = 0.04
+	links.append(DivertorPreheatPumpA)
+	links.append(DivertorPreheatPumpB)
+
+	# Secondary Loop Systems
+	# Nodes (placeholder sizes, all full of water)
+	Condenser = GenericContainer.new(0, Units.CtoK(AMBIENT_TEMPERATURE), 100.0, {Common.Materials.H2O: 59892.0})
+	LowPressureFeedwater = GenericContainer.new(0, Units.CtoK(AMBIENT_TEMPERATURE), 20.0, {Common.Materials.H2O: 11978.0})
+	HighPressureFeedwater = GenericContainer.new(8, Units.CtoK(AMBIENT_TEMPERATURE), 20.0, {Common.Materials.H2O: 11978.0}) # above SGSecondary so the feed Link has head
+	MainSteam = SteamHeader.new(5, Units.CtoK(AMBIENT_TEMPERATURE), 8.0e6, 200.0)
+	SGSecondary = SteamGenerator.new(5, Units.CtoK(AMBIENT_TEMPERATURE), MainSteam, 80.0, {Common.Materials.H2O: 39928.0})
+
+	# Water path: Condenser -> LP feedwater -> HP feedwater -> SG
+	CondensatePumpABreaker = Breaker.new(BusA, null, false)
+	CondensatePumpBBreaker = Breaker.new(BusB, null, false)
+	CondensatePumpA = Pump.new(Condenser, LowPressureFeedwater, 150.0, CondensatePumpABreaker, 60.0)
+	CondensatePumpA.coefficient = 20.0
+	CondensatePumpB = Pump.new(Condenser, LowPressureFeedwater, 150.0, CondensatePumpBBreaker, 60.0)
+	CondensatePumpB.coefficient = 20.0
+	FeedwaterPumpABreaker = Breaker.new(BusA, null, false)
+	FeedwaterPumpBBreaker = Breaker.new(BusB, null, false)
+	FeedwaterPumpA = Pump.new(LowPressureFeedwater, HighPressureFeedwater, 150.0, FeedwaterPumpABreaker, 60.0)
+	FeedwaterPumpA.coefficient = 20.0
+	FeedwaterPumpB = Pump.new(LowPressureFeedwater, HighPressureFeedwater, 150.0, FeedwaterPumpBBreaker, 60.0)
+	FeedwaterPumpB.coefficient = 20.0
+	var FeedwaterLink = Link.new(HighPressureFeedwater, SGSecondary, 250.0) # feed valve and level control later
+	FeedwaterLink.coefficient = 150.0
+	links.append(CondensatePumpA)
+	links.append(CondensatePumpB)
+	links.append(FeedwaterPumpA)
+	links.append(FeedwaterPumpB)
+	links.append(FeedwaterLink)
+
+	# Heat path: each exchanger joins two containers
+	SG = HeatExchanger.new(PrimaryHeatLoop, SGSecondary, 1.5e7)
+	SG.pumps = [ReactorCoolantPumpA, ReactorCoolantPumpB]
+	HighPressureFeedwaterHeater = HeatExchanger.new(PreheatingHeatLoop, HighPressureFeedwater, 2.5e6)
+	HighPressureFeedwaterHeater.pumps = [DivertorPreheatPumpA, DivertorPreheatPumpB]
+	# LowPressureFeedwaterHeater waits for the turbine: its hot side is bled steam, not a container
+	links.append(SG)
+	links.append(SGSecondary)
+	links.append(MainSteam)
+	links.append(HighPressureFeedwaterHeater)
+	
 	
 	print("Ready")
 	print(TerraTokamak.MajorRadius)
@@ -547,4 +621,3 @@ func _physics_process(dt):
 	TerraTokamak.step(dt)
 	PrimaryHeatLoop.step(dt)
 	PreheatingHeatLoop.step(dt)
-	

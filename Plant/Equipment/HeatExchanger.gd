@@ -4,7 +4,7 @@ extends RefCounted
 var hot
 var cold
 var ua: float
-var pump
+var pumps = []
 
 func _init(Hot, Cold, UA):
 	hot = Hot
@@ -20,8 +20,11 @@ func step(dt):
 	if capH <= 0.0 or capC <= 0.0:
 		return
 	var f = 1.0
-	if pump:
-		f = max(0.05, pump.getRpm() / pump.getRatedRPM())
+	if pumps.size() > 0:
+		f = 0.0
+		for pump in pumps:
+				f += pump.getRpm() / pump.getRatedRpm()
+		f = max(0.05, f / pumps.size())
 	var q = min(ua * f * dTemp * dt, dTemp * capH * capC / (capH + capC))
 	hot.temperature -= q / capH
 	cold.addHeat(q)

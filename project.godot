@@ -18,6 +18,8 @@ config/icon="res://icon.svg"
 [autoload]
 
 Plant="*res://Plant/plant.gd"
+Hover="*uid://blpg3i0sttkeq"
+Settings="*uid://dkxyl6vvba2uo"
 
 [display]
 
@@ -28,6 +30,10 @@ window/stretch/aspect="expand"
 [editor_plugins]
 
 enabled=PackedStringArray("res://addons/godot_super-wakatime/plugin.cfg")
+
+[global_group]
+
+interactable=""
 
 [physics]
 

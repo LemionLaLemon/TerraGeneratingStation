@@ -1,0 +1,8 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://1rarbs7knyr4"]
+
+[ext_resource type="Shader" uid="uid://cg40a4w645hsw" path="res://hover.gdshader" id="1_eq564"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_eq564")
+shader_parameter/color = Color(0.38, 0.773, 1, 1)

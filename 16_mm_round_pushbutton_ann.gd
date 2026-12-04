@@ -7,6 +7,8 @@ signal released
 @onready var sound = $Sound
 @onready var solid = $Top
 @onready var normalSolidHeight = solid.position.y
+@export var equipmentTag: String = ""
+@export_multiline var description: String = ""
 var tween
 var held: bool = false
 

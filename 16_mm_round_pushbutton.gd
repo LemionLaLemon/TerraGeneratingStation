@@ -14,6 +14,8 @@ signal released
 		if is_node_ready():
 			_topMaterial().albedo_color = v
 @export var pressTrip: bool = false
+@export var equipmentTag: String = ""
+@export_multiline var description: String = ""
 var breaker
 var fireSignal
 @onready var collideArea = $StaticBody3D

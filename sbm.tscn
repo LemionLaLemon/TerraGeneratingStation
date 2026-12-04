@@ -11,7 +11,7 @@ albedo_color = Color(0, 1, 0, 1)
 [sub_resource type="BoxShape3D" id="BoxShape3D_mxdd2"]
 size = Vector3(2.17, 1.51, 2.065)
 
-[node name="SBM" unique_id=353537325 instance=ExtResource("1_aiuui")]
+[node name="SBM" unique_id=353537325 groups=["interactable"] instance=ExtResource("1_aiuui")]
 script = ExtResource("2_mxdd2")
 
 [node name="Flag" parent="." index="1"]

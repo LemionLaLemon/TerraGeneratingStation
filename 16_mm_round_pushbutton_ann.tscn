@@ -8,7 +8,7 @@
 height = 0.389526
 radius = 0.299316
 
-[node name="16mm_round_pushbutton" unique_id=541616686 instance=ExtResource("1_kh5aw")]
+[node name="16mm_round_pushbutton" unique_id=541616686 groups=["interactable"] instance=ExtResource("1_kh5aw")]
 script = ExtResource("2_giqvy")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="." index="2" unique_id=1472185357]

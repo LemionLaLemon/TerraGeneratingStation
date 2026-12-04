@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://ci0fc4prf16l8" path="res://spawn_banana.gd" id="1_nxogm"]
 [ext_resource type="PackedScene" uid="uid://sjyn56p4d1dk" path="res://imported/banana.tscn" id="2_3253y"]
+[ext_resource type="Script" uid="uid://blpg3i0sttkeq" path="res://hover.gd" id="4_g4bmd"]
 [ext_resource type="PackedScene" uid="uid://ckgx6i6g04d0a" path="res://blender-models/panel_symbols/transformer_winding.blend" id="8_73fnb"]
 [ext_resource type="Script" uid="uid://b5utvkg8nm2nk" path="res://player.gd" id="8_xlvrw"]
 [ext_resource type="PackedScene" uid="uid://bcqlf8d3fj51g" path="res://annunciatorpanel.tscn" id="9_5juve"]
@@ -338,6 +339,7 @@ shape = SubResource("CapsuleShape3D_73fnb")
 [node name="Camera3D" type="Camera3D" parent="Player" unique_id=947457819]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
 fov = 80.0
+script = ExtResource("4_g4bmd")
 
 [node name="ControlRoom" type="Node3D" parent="." unique_id=517115572]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40.1, 8.5, -45.4)
@@ -808,6 +810,8 @@ vertical_alignment = 0
 [node name="T_CenterLeft_sbm" parent="ControlRoom" unique_id=353537325 instance=ExtResource("21_302uq")]
 transform = Transform3D(-0.935426, -0.08185578, -0.34391594, -7.45058e-09, 0.9728248, -0.23154296, 0.353523, -0.21659096, -0.9100048, 1.146745, 0.13725041, -0.2669759)
 breakerName = "RCPABreaker"
+equipmentTag = "Reactor Coolant Pump A"
+description = "In the CLOSED position, allows power to be fed from Bus A to the Reactor Coolant Pump"
 
 [node name="Label2" type="CSGBox3D" parent="ControlRoom/T_CenterLeft_sbm" unique_id=642893518]
 transform = Transform3D(-1, -2.9802298e-08, 1.589321e-08, -2.9802298e-08, 1, -5.96047e-08, 7.351369e-08, -1.4901198e-08, -1, 3.1786418e-10, 0.0009999988, -0.065000005)
@@ -836,6 +840,8 @@ condition = "RCPABreaker.isClosed()"
 [node name="T_CenterLeft_sbm2" parent="ControlRoom" unique_id=1600491164 instance=ExtResource("21_302uq")]
 transform = Transform3D(-0.935426, -0.08185578, -0.34391594, -7.45058e-09, 0.9728248, -0.23154296, 0.353523, -0.21659096, -0.9100048, 1.0578794, 0.13725041, -0.23339123)
 breakerName = "RCPBBreaker"
+equipmentTag = "Reactor Coolant Pump B Control Breaker"
+description = "In the CLOSED position, allows power to be fed from Bus B to the Reactor Coolant Pump"
 
 [node name="Label2" type="CSGBox3D" parent="ControlRoom/T_CenterLeft_sbm2" unique_id=1074820969]
 transform = Transform3D(-1, -2.9802298e-08, 1.589321e-08, -2.9802298e-08, 1, -5.96047e-08, 7.351369e-08, -1.4901198e-08, -1, 3.1786418e-10, 0.0009999988, -0.065000005)
@@ -864,6 +870,8 @@ condition = "RCPBBreaker.isClosed()"
 [node name="T_CenterLeft_sbm3" parent="ControlRoom" unique_id=1732066519 instance=ExtResource("21_302uq")]
 transform = Transform3D(-0.935426, -0.08185578, -0.34391594, -7.45058e-09, 0.9728248, -0.23154296, 0.353523, -0.21659096, -0.9100048, 0.90353423, 0.13725041, -0.17505994)
 breakerName = "DPHABreaker"
+equipmentTag = "Divertor Pre Heating A Control Breaker"
+description = "In the CLOSED position, allows power to be fed from Bus A to the Divertor Pre Heating A Pump"
 
 [node name="Label2" type="CSGBox3D" parent="ControlRoom/T_CenterLeft_sbm3" unique_id=1634375688]
 transform = Transform3D(-1, -2.9802298e-08, 1.589321e-08, -2.9802298e-08, 1, -5.96047e-08, 7.351369e-08, -1.4901198e-08, -1, 3.1786418e-10, 0.0009999988, -0.065000005)
@@ -882,7 +890,7 @@ vertical_alignment = 0
 transform = Transform3D(-0.022, 3.32191e-09, 1.45205e-16, 0, -9.61651e-10, 0.022, 3.32191e-09, 0.022, 9.61651e-10, 0.0312968, 0.00104, -0.00414001)
 modulate = Color(0, 0, 0, 1)
 outline_modulate = Color(0, 0, 0, 0)
-text = "CB-700"
+text = "CB-702"
 horizontal_alignment = 0
 
 [node name="pilotlamp" parent="ControlRoom/T_CenterLeft_sbm3" unique_id=1058141171 instance=ExtResource("18_iss77")]
@@ -892,6 +900,8 @@ condition = "DPHABreaker.isClosed()"
 [node name="T_CenterLeft_sbm4" parent="ControlRoom" unique_id=1523758150 instance=ExtResource("21_302uq")]
 transform = Transform3D(-0.935426, -0.08185578, -0.34391594, -7.45058e-09, 0.9728248, -0.23154296, 0.353523, -0.21659096, -0.9100048, 0.8146687, 0.13725041, -0.14147526)
 breakerName = "DPHBBreaker"
+equipmentTag = "Divertor Pre Heating B Control Breaker"
+description = "In the CLOSED position, allows power to be fed from Bus B to the Divertor Pre Heating B Pump"
 
 [node name="Label2" type="CSGBox3D" parent="ControlRoom/T_CenterLeft_sbm4" unique_id=476017978]
 transform = Transform3D(-1, -2.9802298e-08, 1.589321e-08, -2.9802298e-08, 1, -5.96047e-08, 7.351369e-08, -1.4901198e-08, -1, 3.1786418e-10, 0.0009999988, -0.065000005)
@@ -910,7 +920,7 @@ vertical_alignment = 0
 transform = Transform3D(-0.022, 3.32191e-09, 1.45205e-16, 0, -9.61651e-10, 0.022, 3.32191e-09, 0.022, 9.61651e-10, 0.0312968, 0.00104, -0.00414001)
 modulate = Color(0, 0, 0, 1)
 outline_modulate = Color(0, 0, 0, 0)
-text = "CB-701"
+text = "CB-703"
 horizontal_alignment = 0
 
 [node name="pilotlamp" parent="ControlRoom/T_CenterLeft_sbm4" unique_id=1624195093 instance=ExtResource("18_iss77")]
@@ -923,6 +933,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40.1, -8.5, 45.4)
 [node name="CB_TR-S_B" parent="ControlRoom/Electrical" unique_id=1922214350 instance=ExtResource("11_fy5k1")]
 transform = Transform3D(-0.343916, 0.0818558, -0.935425, 0.231543, 0.972825, 7.45058e-09, 0.910005, -0.216591, -0.353523, -43.7235, 8.62995, -46.2629)
 breakerName = "CB_TR_S1_B"
+equipmentTag = "Bus B Sync Breaker"
+description = "In the CLOSED position, allows power to be fed from Startup Transformer 1 to Bus B"
 
 [node name="Label2" type="CSGBox3D" parent="ControlRoom/Electrical/CB_TR-S_B" unique_id=2116392795]
 transform = Transform3D(-2.98023e-08, -2.98023e-08, 1, -1.49012e-08, 1, 0, -1, 1.49012e-08, 0, 0.0176544, 0.000499725, -0.000202179)
@@ -947,6 +959,8 @@ horizontal_alignment = 0
 [node name="CB_TR-S_A" parent="ControlRoom/Electrical" unique_id=678461535 instance=ExtResource("11_fy5k1")]
 transform = Transform3D(-0.343916, 0.0818558, -0.935425, 0.231543, 0.972825, 7.45058e-09, 0.910005, -0.216591, -0.353523, -43.6302, 8.63006, -46.2271)
 breakerName = "CB_TR_S1_A"
+equipmentTag = "Bus A Sync Breaker"
+description = "In the CLOSED position, allows power to be fed from Startup Transformer 1 to Bus A"
 
 [node name="Label3" type="CSGBox3D" parent="ControlRoom/Electrical/CB_TR-S_A" unique_id=1990032206]
 transform = Transform3D(-2.98023e-08, -2.98023e-08, 1, -1.49012e-08, 1, 0, -1, 1.49012e-08, 0, 0.0176792, 0.000500679, -0.000419617)
@@ -971,6 +985,8 @@ horizontal_alignment = 0
 [node name="CB_TR-S_A2" parent="ControlRoom/Electrical" unique_id=1347085779 instance=ExtResource("11_fy5k1")]
 transform = Transform3D(-0.343916, 0.0818558, -0.935425, 0.231543, 0.972825, 0, 0.910005, -0.216591, -0.353523, -43.0886, 8.63073, -46.0195)
 breakerName = "CB_TR_S2_C"
+equipmentTag = "Bus C Sync Breaker"
+description = "In the CLOSED position, allows power to be fed from Startup Transformer 2 to Bus C"
 
 [node name="Label3" type="CSGBox3D" parent="ControlRoom/Electrical/CB_TR-S_A2" unique_id=593879937]
 transform = Transform3D(-2.98023e-08, -2.98023e-08, 1, -1.49012e-08, 1, 0, -1, -7.45058e-09, 2.98023e-08, 0.0176754, 0.000499725, -0.000427246)
@@ -995,6 +1011,8 @@ horizontal_alignment = 0
 [node name="CB_TR-S_A3" parent="ControlRoom/Electrical" unique_id=1177252949 instance=ExtResource("11_fy5k1")]
 transform = Transform3D(-0.343916, 0.0818558, -0.935425, 0.231543, 0.972825, 7.45058e-09, 0.910005, -0.216591, -0.353523, -43.182, 8.63062, -46.0552)
 breakerName = "CB_TR_S2_D"
+equipmentTag = "Bus D Sync Breaker"
+description = "In the CLOSED position, allows power to be fed from Startup Transformer 2 to Bus D"
 
 [node name="Label3" type="CSGBox3D" parent="ControlRoom/Electrical/CB_TR-S_A3" unique_id=496331949]
 transform = Transform3D(-2.98023e-08, -2.98023e-08, 1, -1.49012e-08, 1, 0, -1, 1.49012e-08, 0, 0.0176792, 0.000500679, -0.000427246)
@@ -1431,6 +1449,8 @@ horizontal_alignment = 0
 [node name="16mm_pushbutton" parent="ControlRoom/Blending and Distilling" unique_id=221367729 instance=ExtResource("11_fy5k1")]
 transform = Transform3D(0.343916, -0.0818558, -0.935425, 0.231543, 0.972825, -7.45058e-09, 0.910005, -0.216591, 0.353523, 2.76278, 0.102303, -1.03904)
 breakerName = "BananaConveyorBreaker"
+equipmentTag = "Banana Conveyor"
+description = "Carries bananas from TK-101 \"BANANA HOPPER\" to BL-101 \"BLENDER\""
 
 [node name="Label2" type="CSGBox3D" parent="ControlRoom/Blending and Distilling/16mm_pushbutton" unique_id=1272143674]
 transform = Transform3D(0, -1.49012e-08, 1, -1.49012e-08, 1, 1.49012e-08, -1, 0, 0, 0.0176544, 0.000499725, -0.000209808)
@@ -1455,6 +1475,8 @@ horizontal_alignment = 0
 [node name="16mm_pushbutton7" parent="ControlRoom/Blending and Distilling" unique_id=2141847965 instance=ExtResource("11_fy5k1")]
 transform = Transform3D(0.343916, -0.0818558, -0.935425, 0.231543, 0.972825, -7.45058e-09, 0.910005, -0.216591, 0.353523, 2.82277, 0.144053, -0.874187)
 breakerName = "SeparatorSourcePumpBreaker"
+equipmentTag = "Separator Source Pump"
+description = "Pumps condensate from TK-105 \"CONDENSATE TANK\" to GS-101 \"SEPARATOR"
 
 [node name="Label2" type="CSGBox3D" parent="ControlRoom/Blending and Distilling/16mm_pushbutton7" unique_id=30231804]
 transform = Transform3D(0, -1.49012e-08, 1, -1.49012e-08, 1, 1.49012e-08, -1, 0, 0, 0.0176544, 0.000499725, -0.000209808)
@@ -1479,6 +1501,8 @@ horizontal_alignment = 0
 [node name="16mm_pushbutton10" parent="ControlRoom/Blending and Distilling" unique_id=648903032 instance=ExtResource("11_fy5k1")]
 transform = Transform3D(0.343916, -0.0818558, -0.935425, 0.231543, 0.972825, -7.45058e-09, 0.910005, -0.216591, 0.353523, 2.74535, 0.135751, -0.882217)
 breakerName = "D2ElectrolyserFeedPumpBreaker"
+equipmentTag = "Electrolyser Feed Pump"
+description = "Pumps product from TK-107 \"PRODUCT TANK\" to EL-101 \"ELECTROLYSER\""
 
 [node name="Label2" type="CSGBox3D" parent="ControlRoom/Blending and Distilling/16mm_pushbutton10" unique_id=1134457264]
 transform = Transform3D(0, -1.49012e-08, 1, -1.49012e-08, 1, 1.49012e-08, -1, 0, 0, 0.0176506, 0.000499725, -0.000209808)
@@ -1503,6 +1527,8 @@ horizontal_alignment = 0
 [node name="16mm_pushbutton12" parent="ControlRoom/Blending and Distilling" unique_id=1627626066 instance=ExtResource("11_fy5k1")]
 transform = Transform3D(0.343916, -0.0818558, -0.935425, 0.231543, 0.972825, -7.45058e-09, 0.910005, -0.216591, 0.353523, 2.81111, 0.135945, -0.906204)
 breakerName = "SeparatorGirdlerSeparatorBreaker"
+equipmentTag = "Girdler Separator Control Breaker"
+description = "In the CLOSED position, allows power to be fed from Bus A to the Girdler Separator"
 
 [node name="Label2" type="CSGBox3D" parent="ControlRoom/Blending and Distilling/16mm_pushbutton12" unique_id=1835704312]
 transform = Transform3D(0, -1.49012e-08, 1, -1.49012e-08, 1, 1.49012e-08, -1, 0, 0, 0.0176544, 0.000499725, -0.000205994)
@@ -1527,6 +1553,8 @@ horizontal_alignment = 0
 [node name="16mm_pushbutton11" parent="ControlRoom/Blending and Distilling" unique_id=1830382256 instance=ExtResource("11_fy5k1")]
 transform = Transform3D(0.343916, -0.0818558, -0.935425, 0.231543, 0.972825, -7.45058e-09, 0.910005, -0.216591, 0.353523, 2.6702, 0.13553, -0.854805)
 breakerName = "D2ElectrolyserBreaker"
+equipmentTag = "Electrolyser Control Breaker"
+description = "In the CLOSED position, allows power to be fed from Bus A to the Electrolyser"
 
 [node name="Label2" type="CSGBox3D" parent="ControlRoom/Blending and Distilling/16mm_pushbutton11" unique_id=328458790]
 transform = Transform3D(0, -1.49012e-08, 1, -1.49012e-08, 1, 1.49012e-08, -1, 0, 0, 0.0176544, 0.000499725, -0.000209808)
@@ -1551,6 +1579,8 @@ horizontal_alignment = 0
 [node name="16mm_pushbutton15" parent="ControlRoom/Blending and Distilling" unique_id=1765642653 instance=ExtResource("11_fy5k1")]
 transform = Transform3D(0.343916, -0.0818558, -0.935425, 0.231543, 0.972825, -7.45058e-09, 0.910005, -0.216591, 0.353523, 2.72203, 0.119525, -0.946285)
 breakerName = "SeparatorRecirculationPumpBreaker"
+equipmentTag = "Effluent Recirculation Pump"
+description = "Pumps effluent from TK-108 \"EFFLUENT TANK\" to GS-101 \"GIRDLER SEPARATPR\""
 
 [node name="Label2" type="CSGBox3D" parent="ControlRoom/Blending and Distilling/16mm_pushbutton15" unique_id=1925255298]
 transform = Transform3D(0, -1.49012e-08, 1, -1.49012e-08, 1, 1.49012e-08, -1, 0, 0, 0.0176582, 0.000499725, -0.000205994)
@@ -1575,6 +1605,8 @@ horizontal_alignment = 0
 [node name="16mm_pushbutton14" parent="ControlRoom/Blending and Distilling" unique_id=746973328 instance=ExtResource("17_iss77")]
 transform = Transform3D(0.343916, -0.0818558, -0.935425, 0.231543, 0.972825, -7.45058e-09, 0.910005, -0.216591, 0.353523, 2.79446, 0.124358, -0.95195)
 breakerName = "SeparatorRecirculationIsolationValve"
+equipmentTag = "Effluent Recirculation Valve"
+description = "Allows effluent from TK-108 \"EFFLUENT TANK\" to be pumped back into GS-101 \"GIRDLER SEPARATPR\""
 
 [node name="Label2" type="CSGBox3D" parent="ControlRoom/Blending and Distilling/16mm_pushbutton14" unique_id=2027944211]
 transform = Transform3D(0, -1.49012e-08, 1, -1.49012e-08, 1, 1.49012e-08, -1, 0, 0, 0.0326538, 0.000499725, -0.000205994)
@@ -1603,6 +1635,8 @@ floatCondition = "SeparatorRecirculationIsolationValve.getPosition()"
 [node name="16mm_pushbutton16" parent="ControlRoom/Blending and Distilling" unique_id=920126423 instance=ExtResource("11_fy5k1")]
 transform = Transform3D(0.343916, -0.0818558, -0.935425, 0.231543, 0.972825, -7.45058e-09, 0.910005, -0.216591, 0.353523, 2.73369, 0.127634, -0.914268)
 breakerName = "SeparatorEffluentDischargeToRadwastePumpBreaker"
+equipmentTag = "Radwaste Pump"
+description = "Pumps effluent from TK-108 \"EFFLUENT TANK\" to the Radwaste system"
 
 [node name="Label2" type="CSGBox3D" parent="ControlRoom/Blending and Distilling/16mm_pushbutton16" unique_id=1105674069]
 transform = Transform3D(0, -1.49012e-08, 1, -1.49012e-08, 1, 1.49012e-08, -1, 0, 0, 0.0176544, 0.000499725, -0.000209808)
@@ -1627,6 +1661,8 @@ horizontal_alignment = 0
 [node name="16mm_pushbutton17" parent="ControlRoom/Blending and Distilling" unique_id=713428831 instance=ExtResource("17_iss77")]
 transform = Transform3D(0.343916, -0.0818558, -0.935425, 0.231543, 0.972825, -7.45058e-09, 0.910005, -0.216591, 0.353523, 2.65355, 0.123944, -0.900555)
 breakerName = "SeparatorEffluentDischargeToRadwasteIsolationValve"
+equipmentTag = "Radwaste Isolation Valve"
+description = "Isolates P-104 \"RADWASTE PUMP\" from the Radwaste system"
 
 [node name="Label2" type="CSGBox3D" parent="ControlRoom/Blending and Distilling/16mm_pushbutton17" unique_id=1095858889]
 transform = Transform3D(0, -1.49012e-08, 1, -1.49012e-08, 1, 1.49012e-08, -1, 0, 0, 0.0326576, 0.000499725, -0.000205994)
@@ -1656,6 +1692,8 @@ floatCondition = "SeparatorEffluentDischargeToRadwasteIsolationValve.getPosition
 [node name="16mm_pushbutton2" parent="ControlRoom/Blending and Distilling" unique_id=98671278 instance=ExtResource("11_fy5k1")]
 transform = Transform3D(0.343916, -0.0818558, -0.935425, 0.231543, 0.972825, -7.45058e-09, 0.910005, -0.216591, 0.353523, 2.69701, 0.102109, -1.01505)
 breakerName = "BananaBlenderBreaker"
+equipmentTag = "Banana Blender"
+description = "Blends bananas"
 
 [node name="Label2" type="CSGBox3D" parent="ControlRoom/Blending and Distilling/16mm_pushbutton2" unique_id=1006317913]
 transform = Transform3D(0, -1.49012e-08, 1, -1.49012e-08, 1, 1.49012e-08, -1, 0, 0, 0.0176506, 0.000499725, -0.000209808)
@@ -1681,6 +1719,8 @@ horizontal_alignment = 0
 [node name="16mm_pushbutton26" parent="ControlRoom/Blending and Distilling" unique_id=1600558672 instance=ExtResource("11_fy5k1")]
 transform = Transform3D(0.343916, -0.0818558, -0.935425, 0.231543, 0.972825, -7.45058e-09, 0.910005, -0.216591, 0.353523, 2.68537, 0.0940132, -1.04702)
 breakerName = "PulpPumpBreaker"
+equipmentTag = "Pulp Pump"
+description = "Pumps pulp from TK-104 \"PULP TANK\" to E-101 \"PULP STILL\""
 
 [node name="Label2" type="CSGBox3D" parent="ControlRoom/Blending and Distilling/16mm_pushbutton26" unique_id=1416399417]
 transform = Transform3D(0, -1.49012e-08, 1, -1.49012e-08, 1, 1.49012e-08, -1, 0, 0, 0.0176544, 0.000499725, -0.000209808)
@@ -1705,6 +1745,8 @@ horizontal_alignment = 0
 [node name="16mm_pushbutton4" parent="ControlRoom/Blending and Distilling" unique_id=357307166 instance=ExtResource("11_fy5k1")]
 transform = Transform3D(0.343916, -0.0818558, -0.935425, 0.231543, 0.972825, -7.45058e-09, 0.910005, -0.216591, 0.353523, 2.62186, 0.101889, -0.98764)
 breakerName = "PulpStillBreaker"
+equipmentTag = "Pulp Still"
+description = "Heats banana mush to boiling temperatures to distill the water from it"
 
 [node name="Label2" type="CSGBox3D" parent="ControlRoom/Blending and Distilling/16mm_pushbutton4" unique_id=1758936830]
 transform = Transform3D(0, -1.49012e-08, 1, -1.49012e-08, 1, 1.49012e-08, -1, 0, 0, 0.0176544, 0.000499725, -0.000209808)
@@ -1729,6 +1771,8 @@ horizontal_alignment = 0
 [node name="16mm_pushbutton5" parent="ControlRoom/Blending and Distilling" unique_id=1668144915 instance=ExtResource("17_iss77")]
 transform = Transform3D(0.343916, -0.0818558, -0.935425, 0.231543, 0.972825, -7.45058e-09, 0.910005, -0.216591, 0.353523, 2.60523, 0.0903254, -1.0333)
 breakerName = "SludgeValve"
+equipmentTag = "Sludge Isolation Valve"
+description = "Isolates P-102 \"SLUDGE PUMP\" from E-101 \"PULP STILL\""
 
 [node name="Label2" type="CSGBox3D" parent="ControlRoom/Blending and Distilling/16mm_pushbutton5" unique_id=202415678]
 transform = Transform3D(0, -1.49012e-08, 1, -1.49012e-08, 1, 1.49012e-08, -1, 0, 0, 0.0326576, 0.000499725, -0.000204086)
@@ -1757,6 +1801,8 @@ floatCondition = "SludgeValve.getPosition()"
 [node name="16mm_pushbutton6" parent="ControlRoom/Blending and Distilling" unique_id=20356691 instance=ExtResource("11_fy5k1")]
 transform = Transform3D(0.343916, -0.0818558, -0.935425, 0.231543, 0.972825, -7.45058e-09, 0.910005, -0.216591, 0.353523, 2.54446, 0.0936012, -0.995613)
 breakerName = "SludgePumpBreaker"
+equipmentTag = "Sludge Pump"
+description = "Pumps leftover sludge from E-101 \"PULP STILL\" to TK-106 \"SLUDGE TANK\""
 
 [node name="Label2" type="CSGBox3D" parent="ControlRoom/Blending and Distilling/16mm_pushbutton6" unique_id=1056113153]
 transform = Transform3D(0, -1.49012e-08, 1, -1.49012e-08, 1, 1.49012e-08, -1, 0, 0, 0.0176544, 0.000499725, -0.000205994)
@@ -1781,6 +1827,8 @@ horizontal_alignment = 0
 [node name="16mm_pushbutton3" parent="ControlRoom/Blending and Distilling" unique_id=2053397805 instance=ExtResource("11_fy5k1")]
 transform = Transform3D(0.343916, -0.0818558, -0.935425, 0.231543, 0.972825, -7.45058e-09, 0.910005, -0.216591, 0.353523, 2.34718, 0.0930214, -0.92366)
 breakerName = "P_200Breaker"
+equipmentTag = "Roughing Pump Control Breaker"
+description = "In the CLOSED position, allows power to be fed from Bus A to the Roughing Pump"
 
 [node name="Label2" type="CSGBox3D" parent="ControlRoom/Blending and Distilling/16mm_pushbutton3" unique_id=1471552060]
 transform = Transform3D(-2.98023e-08, -2.98023e-08, 1, -1.49012e-08, 1, -1.49012e-08, -1, -1.49012e-08, 5.96046e-08, 0.0176544, 0.000501633, -0.000209808)
@@ -1805,6 +1853,8 @@ horizontal_alignment = 0
 [node name="16mm_pushbutton18" parent="ControlRoom/Blending and Distilling" unique_id=1999234750 instance=ExtResource("17_iss77")]
 transform = Transform3D(0.343916, -0.0818558, -0.935425, 0.231543, 0.972825, -7.45058e-09, 0.910005, -0.216591, 0.353523, 2.35882, 0.101123, -0.891674)
 breakerName = "V_200"
+equipmentTag = "Roughing Pump Isolation Valve"
+description = "Isolates the Roughing Pump from the vessel"
 
 [node name="Label2" type="CSGBox3D" parent="ControlRoom/Blending and Distilling/16mm_pushbutton18" unique_id=993430713]
 transform = Transform3D(-2.98023e-08, -2.98023e-08, 1, -1.49012e-08, 1, -1.49012e-08, -1, -1.49012e-08, 5.96046e-08, 0.0326538, 0.000499725, -0.000205994)
@@ -1833,6 +1883,8 @@ floatCondition = "V_200.getPosition()"
 [node name="16mm_pushbutton19" parent="ControlRoom/Blending and Distilling" unique_id=480377314 instance=ExtResource("17_iss77")]
 transform = Transform3D(0.343916, -0.0818558, -0.935425, 0.231543, 0.972825, -7.45058e-09, 0.910005, -0.216591, 0.353523, 2.29306, 0.100929, -0.867691)
 breakerName = "V_201"
+equipmentTag = "Roughing Pump Isolation Valve"
+description = "Isolates the Roughing Pump from the vessel"
 
 [node name="Label2" type="CSGBox3D" parent="ControlRoom/Blending and Distilling/16mm_pushbutton19" unique_id=581379621]
 transform = Transform3D(-2.98023e-08, -2.98023e-08, 1, -1.49012e-08, 1, -1.49012e-08, -1, -1.49012e-08, 5.96046e-08, 0.0326576, 0.000499725, -0.000204086)
@@ -1862,6 +1914,8 @@ floatCondition = "V_201.getPosition()"
 [node name="16mm_pushbutton20" parent="ControlRoom/Blending and Distilling" unique_id=2085977963 instance=ExtResource("17_iss77")]
 transform = Transform3D(0.343916, -0.0818558, -0.935425, 0.231543, 0.972825, -7.45058e-09, 0.910005, -0.216591, 0.353523, 2.22729, 0.100736, -0.8437)
 breakerName = "V_202"
+equipmentTag = "Roughing Pump Isolation Valve"
+description = "Isolates the Roughing Pump from the vessel"
 
 [node name="Label2" type="CSGBox3D" parent="ControlRoom/Blending and Distilling/16mm_pushbutton20" unique_id=1072367887]
 transform = Transform3D(-2.98023e-08, -2.98023e-08, 1, -1.49012e-08, 1, -1.49012e-08, -1, -1.49012e-08, 5.96046e-08, 0.0326538, 0.000499725, -0.000209808)
@@ -1890,6 +1944,8 @@ floatCondition = "V_202.getPosition()"
 [node name="16mm_pushbutton22" parent="ControlRoom/Blending and Distilling" unique_id=319027777 instance=ExtResource("11_fy5k1")]
 transform = Transform3D(0.343916, -0.0818558, -0.935425, 0.231543, 0.972825, -7.45058e-09, 0.910005, -0.216591, 0.353523, 2.38349, 0.118289, -0.823892)
 breakerName = "P_204Breaker"
+equipmentTag = "Turbo Molecular Pump Control Breaker"
+description = "In the CLOSED position, allows power to be fed from Bus A to the Turbo Molecular Pump"
 
 [node name="Label2" type="CSGBox3D" parent="ControlRoom/Blending and Distilling/16mm_pushbutton22" unique_id=1648182996]
 transform = Transform3D(-2.98023e-08, -2.98023e-08, 1, -1.49012e-08, 1, -1.49012e-08, -1, -1.49012e-08, 5.96046e-08, 0.0176506, 0.000501633, -0.000204086)
@@ -1914,6 +1970,8 @@ horizontal_alignment = 0
 [node name="16mm_pushbutton23" parent="ControlRoom/Blending and Distilling" unique_id=317200504 instance=ExtResource("11_fy5k1")]
 transform = Transform3D(0.343916, -0.0818558, -0.935425, 0.231543, 0.972825, -7.45058e-09, 0.910005, -0.216591, 0.353523, 2.25225, 0.118095, -0.775162)
 breakerName = "P_205Breaker"
+equipmentTag = "Turbo Molecular Pump Control Breaker"
+description = "In the CLOSED position, allows power to be fed from Bus B to the Turbo Molecular Pump"
 
 [node name="Label2" type="CSGBox3D" parent="ControlRoom/Blending and Distilling/16mm_pushbutton23" unique_id=237796566]
 transform = Transform3D(-2.98023e-08, -2.98023e-08, 1, -1.49012e-08, 1, -1.49012e-08, -1, -1.49012e-08, 5.96046e-08, 0.0176582, 0.000499725, -0.000209808)
@@ -1938,6 +1996,8 @@ horizontal_alignment = 0
 [node name="16mm_pushbutton24" parent="ControlRoom/Blending and Distilling" unique_id=1856422763 instance=ExtResource("17_iss77")]
 transform = Transform3D(0.343916, -0.0818558, -0.935425, 0.231543, 0.972825, -7.45058e-09, 0.910005, -0.216591, 0.353523, 2.26389, 0.126196, -0.743176)
 breakerName = "V_205"
+equipmentTag = "Turbo Molecular Pump Isolation Valve"
+description = "Isolates the Turbo Molecular Pump from the vessel"
 
 [node name="Label2" type="CSGBox3D" parent="ControlRoom/Blending and Distilling/16mm_pushbutton24" unique_id=1864953346]
 transform = Transform3D(-2.98023e-08, -2.98023e-08, 1, -1.49012e-08, 1, -1.49012e-08, -1, -1.49012e-08, 5.96046e-08, 0.0326538, 0.000501633, -0.000205994)
@@ -1966,6 +2026,8 @@ floatCondition = "V_205.getPosition()"
 [node name="16mm_pushbutton25" parent="ControlRoom/Blending and Distilling" unique_id=1499559143 instance=ExtResource("17_iss77")]
 transform = Transform3D(0.343916, -0.0818558, -0.935425, 0.231543, 0.972825, -7.45058e-09, 0.910005, -0.216591, 0.353523, 2.39513, 0.12639, -0.791909)
 breakerName = "V_204"
+equipmentTag = "Turbo Molecular Pump Isolation Valve"
+description = "Isolates the Turbo Molecular Pump from the vessel"
 
 [node name="Label2" type="CSGBox3D" parent="ControlRoom/Blending and Distilling/16mm_pushbutton25" unique_id=660785919]
 transform = Transform3D(-2.98023e-08, -2.98023e-08, 1, -1.49012e-08, 1, -1.49012e-08, -1, -1.49012e-08, 5.96046e-08, 0.0326576, 0.000495911, -0.000204086)
@@ -1994,6 +2056,8 @@ floatCondition = "V_204.getPosition()"
 [node name="16mm_pushbutton21" parent="ControlRoom/Blending and Distilling" unique_id=151945251 instance=ExtResource("17_iss77")]
 transform = Transform3D(0.343916, -0.0818558, -0.935425, 0.231543, 0.972825, -7.45058e-09, 0.910005, -0.216591, 0.353523, 2.16153, 0.100542, -0.819717)
 breakerName = "V_203"
+equipmentTag = "Roughing Pump Isolation Valve"
+description = "Isolates the Roughing Pump from the vessel"
 
 [node name="Label2" type="CSGBox3D" parent="ControlRoom/Blending and Distilling/16mm_pushbutton21" unique_id=678564733]
 transform = Transform3D(-2.98023e-08, -2.98023e-08, 1, -1.49012e-08, 1, -1.49012e-08, -1, -1.49012e-08, 5.96046e-08, 0.0326576, 0.000501633, -0.000205994)
@@ -2022,6 +2086,8 @@ floatCondition = "V_203.getPosition()"
 [node name="16mm_pushbutton8" parent="ControlRoom/Blending and Distilling" unique_id=896179232 instance=ExtResource("11_fy5k1")]
 transform = Transform3D(0.343916, -0.0818558, -0.935425, 0.231543, 0.972825, -7.45058e-09, 0.910005, -0.216591, 0.353523, 2.28141, 0.0928278, -0.899673)
 breakerName = "P_201Breaker"
+equipmentTag = "Roughing Pump Control Breaker"
+description = "In the CLOSED position, allows power to be fed from Bus A to the Roughing Pump"
 
 [node name="Label2" type="CSGBox3D" parent="ControlRoom/Blending and Distilling/16mm_pushbutton8" unique_id=984453311]
 transform = Transform3D(-2.98023e-08, -2.98023e-08, 1, -1.49012e-08, 1, -1.49012e-08, -1, -1.49012e-08, 5.96046e-08, 0.0176544, 0.000501633, -0.000209808)
@@ -2046,6 +2112,8 @@ horizontal_alignment = 0
 [node name="16mm_pushbutton9" parent="ControlRoom/Blending and Distilling" unique_id=340566672 instance=ExtResource("11_fy5k1")]
 transform = Transform3D(0.343916, -0.0818558, -0.935425, 0.231543, 0.972825, -7.45058e-09, 0.910005, -0.216591, 0.353523, 2.21564, 0.0926342, -0.87569)
 breakerName = "P_202Breaker"
+equipmentTag = "Roughing Pump Control Breaker"
+description = "In the CLOSED position, allows power to be fed from Bus B to the Roughing Pump"
 
 [node name="Label2" type="CSGBox3D" parent="ControlRoom/Blending and Distilling/16mm_pushbutton9" unique_id=1577237175]
 transform = Transform3D(-2.98023e-08, -2.98023e-08, 1, -1.49012e-08, 1, -1.49012e-08, -1, -1.49012e-08, 5.96046e-08, 0.0176544, 0.000501633, -0.000205994)
@@ -2070,6 +2138,8 @@ horizontal_alignment = 0
 [node name="16mm_pushbutton13" parent="ControlRoom/Blending and Distilling" unique_id=1888955198 instance=ExtResource("11_fy5k1")]
 transform = Transform3D(0.343916, -0.0818558, -0.935425, 0.231543, 0.972825, -7.45058e-09, 0.910005, -0.216591, 0.353523, 2.14989, 0.0924416, -0.851707)
 breakerName = "P_203Breaker"
+equipmentTag = "Roughing Pump Control Breaker"
+description = "In the CLOSED position, allows power to be fed from Bus B to the Roughing Pump"
 
 [node name="Label2" type="CSGBox3D" parent="ControlRoom/Blending and Distilling/16mm_pushbutton13" unique_id=283913624]
 transform = Transform3D(-2.98023e-08, -2.98023e-08, 1, -1.49012e-08, 1, -1.49012e-08, -1, -1.49012e-08, 5.96046e-08, 0.0176544, 0.000499725, -0.000205994)
@@ -2361,6 +2431,12 @@ maxValue = 20.0
 majorStep = 2.0
 minorDivisions = 4
 previewActual = 0.2
+equipmentTag = "Turbo Molecular Pump Control Valve"
+description = "Controls the position of V-207 \"TMP CONTROL VALVE\"
+
+[b]In MAN[/b], DEM controls the percentage position of the valve (0%-100%) which is visible on the FD-TMP screen
+
+[b]In AUT[/b], DEM controls the mPaA setpoint for the Turbo Molecular Pump system to hold"
 
 [node name="Label2" type="CSGBox3D" parent="ControlRoom/Vacuums/controller3" unique_id=1676781564]
 transform = Transform3D(-1, -2.23517e-08, 2.98023e-08, -1.49012e-08, 1, -1.49012e-08, 5.96046e-08, 1.49012e-08, -1, 1.90735e-06, 0.0164413, -0.0649986)
@@ -2389,6 +2465,12 @@ maxValue = 20.0
 majorStep = 2.0
 minorDivisions = 4
 previewActual = 0.2
+equipmentTag = "Turbo Molecular Pump Control Valve"
+description = "Controls the position of V-206 \"TMP CONTROL VALVE\"
+
+[b]In MAN[/b], DEM controls the percentage position of the valve (0%-100%) which is visible on the FD-TMP screen
+
+[b]In AUT[/b], DEM controls the mPaA setpoint for the Turbo Molecular Pump system to hold"
 
 [node name="Label2" type="CSGBox3D" parent="ControlRoom/Vacuums/controller4" unique_id=82324881]
 transform = Transform3D(-1, -2.23517e-08, 2.98023e-08, -1.49012e-08, 1, -1.49012e-08, 5.96046e-08, 1.49012e-08, -1, 1.90735e-06, 0.0164413, -0.0649986)
@@ -2464,6 +2546,8 @@ horizontal_alignment = 0
 [node name="SBM" parent="ControlRoom/Backpanel" unique_id=1611642584 instance=ExtResource("21_302uq")]
 transform = Transform3D(-1, 0, 0, 0, 0, -1, 0, -1, 0, -5.36, 0.485, -2.49445)
 breakerName = "Accel32x"
+equipmentTag = "Sim Time Acceleration (x32)"
+description = "Multiplies dt by 32 internally"
 
 [node name="Label2" type="CSGBox3D" parent="ControlRoom/Backpanel/SBM" unique_id=1136599303]
 transform = Transform3D(-1, -2.98023e-08, -1.39091e-08, -3.72529e-08, 1, -3.72529e-08, 7.35137e-08, -7.45058e-09, -1, 0, 0.000499725, -0.0500002)
@@ -2481,6 +2565,8 @@ vertical_alignment = 0
 [node name="SBM3" parent="ControlRoom/Backpanel" unique_id=2006094653 instance=ExtResource("21_302uq")]
 transform = Transform3D(-1, 0, 0, 0, 0, -1, 0, -1, 0, -5.36, 0.37, -2.49445)
 breakerName = "Accel64x"
+equipmentTag = "Sim Time Acceleration (x64)"
+description = "Multiplies dt by 64 internally"
 
 [node name="Label2" type="CSGBox3D" parent="ControlRoom/Backpanel/SBM3" unique_id=792826361]
 transform = Transform3D(-1, -2.98023e-08, -1.39091e-08, -3.72529e-08, 1, -3.72529e-08, 7.35137e-08, -7.45058e-09, -1, 0, 0.000499725, -0.0500002)
@@ -2498,6 +2584,8 @@ vertical_alignment = 0
 [node name="SBM2" parent="ControlRoom/Backpanel" unique_id=71006276 instance=ExtResource("21_302uq")]
 transform = Transform3D(-1, 0, 0, 0, 0, -1, 0, -1, 0, -5.445, 0.485, -2.49445)
 breakerName = "GridBO"
+equipmentTag = "Grid Blackout"
+description = "Causes Loss Of Offsite Power on the Grid itself"
 
 [node name="Label2" type="CSGBox3D" parent="ControlRoom/Backpanel/SBM2" unique_id=2062348054]
 transform = Transform3D(-1, -2.98023e-08, -1.39091e-08, -3.72529e-08, 1, -3.72529e-08, 7.35137e-08, -7.45058e-09, -1, 0, 0.000499725, -0.0500002)
@@ -2515,6 +2603,8 @@ vertical_alignment = 0
 [node name="SBM5" parent="ControlRoom/Backpanel" unique_id=1087557381 instance=ExtResource("21_302uq")]
 transform = Transform3D(-1, 0, 0, 0, 0, -1, 0, -1, 0, -5.445, 0.37, -2.49445)
 breakerName = "RPSBypass"
+equipmentTag = "Reactor Protection System Bypass"
+description = "Bypasses every trip condition of the Reactor Protection System"
 
 [node name="Label2" type="CSGBox3D" parent="ControlRoom/Backpanel/SBM5" unique_id=1059774569]
 transform = Transform3D(-1, -2.98023e-08, -1.39091e-08, -3.72529e-08, 1, -3.72529e-08, 7.35137e-08, -7.45058e-09, -1, 0, 0.000499725, -0.0500002)
@@ -2532,6 +2622,8 @@ vertical_alignment = 0
 [node name="SBM4" parent="ControlRoom/Backpanel" unique_id=1425787589 instance=ExtResource("21_302uq")]
 transform = Transform3D(-1, 0, 0, 0, 0, -1, 0, -1, 0, -5.53, 0.485, -2.49445)
 breakerName = "ICMODE1"
+equipmentTag = "Initial Condition Plasma"
+description = "Sets up all plant equipment to run at conditions in accordance with Mode 1 Operations (Power Operation)"
 
 [node name="Label2" type="CSGBox3D" parent="ControlRoom/Backpanel/SBM4" unique_id=1848866516]
 transform = Transform3D(-1, -2.98023e-08, -1.39091e-08, -3.72529e-08, 1, -3.72529e-08, 7.35137e-08, -7.45058e-09, -1, 0, 0.000499725, -0.0500002)
@@ -2767,6 +2859,8 @@ vertical_alignment = 0
 [node name="16mm_pushbutton13" parent="ControlRoom/Magnets" unique_id=604057416 instance=ExtResource("11_fy5k1")]
 transform = Transform3D(0.343916, -0.0818558, -0.935425, 0.231543, 0.972825, -7.45058e-09, 0.910005, -0.216591, 0.353523, 1.90965, 0.101035, -0.722313)
 breakerName = "CB_500"
+equipmentTag = "Toroidal Field Magnet Supply Breaker"
+description = "In the CLOSED position, allows power to be fed from Bus C to the Toroidal Field Magnet system"
 
 [node name="Label2" type="CSGBox3D" parent="ControlRoom/Magnets/16mm_pushbutton13" unique_id=1082451176]
 transform = Transform3D(-2.98023e-08, -2.98023e-08, 1, -1.49012e-08, 1, -1.49012e-08, -1, -1.49012e-08, 5.96046e-08, 0.0326582, 0.000501633, -0.000205993)
@@ -2795,6 +2889,8 @@ condition = "TFPowerSupply.available()"
 [node name="16mm_pushbutton16" parent="ControlRoom/Magnets" unique_id=1670697026 instance=ExtResource("11_fy5k1")]
 transform = Transform3D(0.343916, -0.0818558, -0.935425, 0.231543, 0.972825, -7.45058e-09, 0.910005, -0.216591, 0.353523, 1.6337, 0.101035, -0.618023)
 breakerName = "CB_506"
+equipmentTag = "Vertical Stability Supply Breaker"
+description = "In the CLOSED position, allows power to be fed from Bus D to the Vertical Stability system"
 
 [node name="Label2" type="CSGBox3D" parent="ControlRoom/Magnets/16mm_pushbutton16" unique_id=743396272]
 transform = Transform3D(-2.98023e-08, -2.98023e-08, 1, -1.49012e-08, 1, -1.49012e-08, -1, -1.49012e-08, 5.96046e-08, 0.0326582, 0.000501633, -0.000205993)
@@ -2823,6 +2919,8 @@ condition = "VSPowerSupply.available()"
 [node name="16mm_pushbutton14" parent="ControlRoom/Magnets" unique_id=1361895450 instance=ExtResource("11_fy5k1")]
 transform = Transform3D(0.343916, -0.0818558, -0.935425, 0.231543, 0.972825, -7.45058e-09, 0.910005, -0.216591, 0.353523, 1.96468, 0.138082, -0.57671)
 breakerName = "CB_502"
+equipmentTag = "Equilibrium Field Magnet Supply Breaker"
+description = "In the CLOSED position, allows power to be fed from Bus D to the Equilibrium Field Magnet system"
 
 [node name="Label2" type="CSGBox3D" parent="ControlRoom/Magnets/16mm_pushbutton14" unique_id=1451931233]
 transform = Transform3D(-2.98023e-08, -2.98023e-08, 1, -1.49012e-08, 1, -1.49012e-08, -1, -1.49012e-08, 5.96046e-08, 0.0326582, 0.000501633, -0.000205993)
@@ -2851,6 +2949,8 @@ condition = "EFPowerSupply.available()"
 [node name="16mm_pushbutton15" parent="ControlRoom/Magnets" unique_id=414501313 instance=ExtResource("11_fy5k1")]
 transform = Transform3D(0.343916, -0.0818558, -0.935425, 0.231543, 0.972825, -7.45058e-09, 0.910005, -0.216591, 0.353523, 1.7214699, 0.138082, -0.48479334)
 breakerName = "CB_504"
+equipmentTag = "Central Solenoid Supply Breaker"
+description = "In the CLOSED position, allows power to be fed from Bus C to the Central Solenoid system"
 
 [node name="Label2" type="CSGBox3D" parent="ControlRoom/Magnets/16mm_pushbutton15" unique_id=1814745729]
 transform = Transform3D(-2.98023e-08, -2.98023e-08, 1, -1.49012e-08, 1, -1.49012e-08, -1, -1.49012e-08, 5.96046e-08, 0.0326582, 0.000501633, -0.000205993)
@@ -3080,6 +3180,8 @@ unit = "TESLA"
 [node name="16mm_round_pushbutton" parent="ControlRoom/Magnets" unique_id=1476355106 instance=ExtResource("26_pou65")]
 transform = Transform3D(0.343916, -0.0818558, -0.935426, 0.231543, 0.972825, -7.45058e-09, 0.910005, -0.216591, 0.353523, 1.82869, 0.0914564, -0.739712)
 breakerName = "TFMagnetTripRelay"
+equipmentTag = "Toroidal Field Magnet Trip Relay Reset"
+description = "Resets RLY-501 \"TF MAGNET TRIP RELAY\" upon automatic trip occurring"
 
 [node name="Label2" type="CSGBox3D" parent="ControlRoom/Magnets/16mm_round_pushbutton" unique_id=122184493]
 transform = Transform3D(-2.98023e-08, -1.49012e-08, 1, 0, 1, 0, -1, -1.49012e-08, 5.96046e-08, 0.0226555, -0.000577927, -0.000352859)
@@ -3104,6 +3206,8 @@ horizontal_alignment = 0
 [node name="16mm_round_pushbutton4" parent="ControlRoom/Magnets" unique_id=714803993 instance=ExtResource("26_pou65")]
 transform = Transform3D(0.343916, -0.0818558, -0.935426, 0.231543, 0.972825, -7.45058e-09, 0.910005, -0.216591, 0.353523, 1.55274, 0.0914564, -0.635426)
 breakerName = "VSMagnetTripRelay"
+equipmentTag = "Vertical Stability Magnet Trip Relay Reset"
+description = "Resets RLY-507 \"VS MAGNET TRIP RELAY\" upon automatic trip occurring"
 
 [node name="Label2" type="CSGBox3D" parent="ControlRoom/Magnets/16mm_round_pushbutton4" unique_id=1211245304]
 transform = Transform3D(-2.98023e-08, -1.49012e-08, 1, 0, 1, 0, -1, -1.49012e-08, 5.96046e-08, 0.0226555, -0.000577927, -0.000352859)
@@ -3128,6 +3232,8 @@ horizontal_alignment = 0
 [node name="16mm_round_pushbutton2" parent="ControlRoom/Magnets" unique_id=317091370 instance=ExtResource("26_pou65")]
 transform = Transform3D(0.343916, -0.0818558, -0.935426, 0.231543, 0.972825, -7.45058e-09, 0.910005, -0.216591, 0.353523, 1.88372, 0.128503, -0.594112)
 breakerName = "EFMagnetTripRelay"
+equipmentTag = "Equilibrium Field Magnet Trip Relay Reset"
+description = "Resets RLY-503 \"EF MAGNET TRIP RELAY\" upon automatic trip occurring"
 
 [node name="Label2" type="CSGBox3D" parent="ControlRoom/Magnets/16mm_round_pushbutton2" unique_id=2066542544]
 transform = Transform3D(-2.98023e-08, -1.49012e-08, 1, 0, 1, 0, -1, -1.49012e-08, 5.96046e-08, 0.0226555, -0.000577927, -0.000352859)
@@ -3152,6 +3258,8 @@ horizontal_alignment = 0
 [node name="16mm_round_pushbutton3" parent="ControlRoom/Magnets" unique_id=446658246 instance=ExtResource("26_pou65")]
 transform = Transform3D(0.343916, -0.0818558, -0.935426, 0.231543, 0.972825, -7.45058e-09, 0.910005, -0.216591, 0.353523, 1.6405098, 0.128503, -0.5021953)
 breakerName = "CSMagnetTripRelay"
+equipmentTag = "Central Solenoid Magnet Trip Relay Reset"
+description = "Resets RLY-505 \"CS MAGNET TRIP RELAY\" upon automatic trip occurring"
 
 [node name="Label2" type="CSGBox3D" parent="ControlRoom/Magnets/16mm_round_pushbutton3" unique_id=2027020044]
 transform = Transform3D(-2.98023e-08, -1.49012e-08, 1, 0, 1, 0, -1, -1.49012e-08, 5.96046e-08, 0.0226555, -0.000577927, -0.000352859)
@@ -3177,6 +3285,8 @@ horizontal_alignment = 0
 transform = Transform3D(0.343916, -0.0818558, -0.935426, 0.231543, 0.972825, -7.45058e-09, 0.910005, -0.216591, 0.353523, 1.5750299, 0.128503, -0.4774493)
 breakerName = "CSDischargeButton"
 buttonColor = Color(1, 1, 1, 1)
+equipmentTag = "Central Solenoid Discharge"
+description = "Discharges the Central Solenoid to 0kA"
 
 [node name="Label2" type="CSGBox3D" parent="ControlRoom/Magnets/16mm_round_pushbutton5" unique_id=1783132134]
 transform = Transform3D(-2.98023e-08, -1.49012e-08, 1, 0, 1, 0, -1, -1.49012e-08, 5.96046e-08, 0.0226555, -0.000577927, -0.000352859)
@@ -3202,6 +3312,8 @@ horizontal_alignment = 0
 transform = Transform3D(0.343916, -0.0818558, -0.935426, 0.231543, 0.972825, -7.45058e-09, 0.910005, -0.216591, 0.353523, 1.5887898, 0.137765, -0.4410503)
 breakerName = "CSPrechargeButton"
 buttonColor = Color(1, 1, 1, 1)
+equipmentTag = "Central Solenoid Precharge"
+description = "Precharges the Central Solenoid to -10kA"
 
 [node name="Label2" type="CSGBox3D" parent="ControlRoom/Magnets/16mm_round_pushbutton6" unique_id=549227431]
 transform = Transform3D(-2.98023e-08, -1.49012e-08, 1, 0, 1, 0, -1, -1.49012e-08, 5.96046e-08, 0.0226555, -0.000577927, -0.000352859)
@@ -3226,6 +3338,8 @@ horizontal_alignment = 0
 [node name="collaredbutton" parent="ControlRoom/Magnets" unique_id=1106097127 instance=ExtResource("25_xb05w")]
 transform = Transform3D(-0.935426, -0.0818558, -0.343916, -7.45058e-09, 0.972825, -0.231543, 0.353523, -0.216591, -0.910005, 1.89466, 0.103325, -0.764076)
 breakerName = "TFMagnetTripRelay"
+equipmentTag = "Toroidal Field Magnet Fast Discharge"
+description = "Allows rapid discharge of Toroidal Field Magnet current to dump resistors"
 
 [node name="Label2" type="CSGBox3D" parent="ControlRoom/Magnets/collaredbutton" unique_id=1711600371]
 transform = Transform3D(-1, 0, 8.9407e-08, -7.45058e-09, 1, 0, -8.9407e-08, -1.49012e-08, -1, 1.90735e-06, -0.0119991, -0.0199966)
@@ -3263,6 +3377,8 @@ horizontal_alignment = 0
 [node name="collaredbutton4" parent="ControlRoom/Magnets" unique_id=1418435370 instance=ExtResource("25_xb05w")]
 transform = Transform3D(-0.935426, -0.0818558, -0.343916, -7.45058e-09, 0.972825, -0.231543, 0.353523, -0.216591, -0.910005, 1.61871, 0.103325, -0.659786)
 breakerName = "VSMagnetTripRelay"
+equipmentTag = "Vertical Stability Fast Discharge"
+description = "Allows rapid discharge of Vertical Stability Magnet current to dump resistors"
 
 [node name="Label2" type="CSGBox3D" parent="ControlRoom/Magnets/collaredbutton4" unique_id=908811730]
 transform = Transform3D(-1, 0, 8.9407e-08, -7.45058e-09, 1, 0, -8.9407e-08, -1.49012e-08, -1, 1.90735e-06, -0.0119991, -0.0199966)
@@ -3300,6 +3416,8 @@ horizontal_alignment = 0
 [node name="collaredbutton2" parent="ControlRoom/Magnets" unique_id=1186033213 instance=ExtResource("25_xb05w")]
 transform = Transform3D(-0.935426, -0.0818558, -0.343916, -7.45058e-09, 0.972825, -0.231543, 0.353523, -0.216591, -0.910005, 1.94969, 0.140372, -0.618473)
 breakerName = "EFMagnetTripRelay"
+equipmentTag = "Equilibrium Field Magnet Fast Discharge"
+description = "Allows rapid discharge of Equilibrium Field Magnet current to dump resistors"
 
 [node name="Label2" type="CSGBox3D" parent="ControlRoom/Magnets/collaredbutton2" unique_id=1197637482]
 transform = Transform3D(-1, 0, 8.9407e-08, -7.45058e-09, 1, 0, -8.9407e-08, -1.49012e-08, -1, 1.90735e-06, -0.0119991, -0.0199966)
@@ -3337,6 +3455,8 @@ horizontal_alignment = 0
 [node name="collaredbutton3" parent="ControlRoom/Magnets" unique_id=979433311 instance=ExtResource("25_xb05w")]
 transform = Transform3D(-0.935426, -0.0818558, -0.343916, -7.45058e-09, 0.972825, -0.231543, 0.353523, -0.216591, -0.910005, 1.7064799, 0.140372, -0.5265563)
 breakerName = "CSMagnetTripRelay"
+equipmentTag = "Central Solenoid Fast Discharge"
+description = "Allows rapid discharge of Central Solenoid current to dump resistors"
 
 [node name="Label2" type="CSGBox3D" parent="ControlRoom/Magnets/collaredbutton3" unique_id=201050109]
 transform = Transform3D(-1, 0, 8.9407e-08, -7.45058e-09, 1, 0, -8.9407e-08, -1.49012e-08, -1, 1.90735e-06, -0.0119991, -0.0199966)
@@ -3378,6 +3498,8 @@ maxValue = 13000.0
 majorStep = 1000.0
 minorDivisions = 2
 unit = "A  M  P  E  R  E"
+equipmentTag = "Toroidal Field Magnet Current Controller"
+description = "Controls the electrical current sent to the Toroidal Field Magnet system"
 
 [node name="Label2" type="CSGBox3D" parent="ControlRoom/Magnets/controller" unique_id=512029508]
 transform = Transform3D(-1, -2.23517e-08, 2.98023e-08, -1.49012e-08, 1, -1.49012e-08, 5.96046e-08, 1.49012e-08, -1, 1.90735e-06, 0.0164413, -0.0649986)
@@ -3406,6 +3528,8 @@ maxValue = 10000.0
 majorStep = 1000.0
 minorDivisions = 2
 unit = "AMPERE"
+equipmentTag = "Vertical Stability Magnet Current Controller"
+description = "Controls the electrical current sent to the Vertical Stability Magnet system"
 
 [node name="Label2" type="CSGBox3D" parent="ControlRoom/Magnets/controller4" unique_id=1557615005]
 transform = Transform3D(-1, -2.23517e-08, 2.98023e-08, -1.49012e-08, 1, -1.49012e-08, 5.96046e-08, 1.49012e-08, -1, 1.90735e-06, 0.0164413, -0.0649986)
@@ -3435,6 +3559,8 @@ maxValue = 10000.0
 majorStep = 2000.0
 minorDivisions = 2
 unit = "AMPERE"
+equipmentTag = "Central Solenoid Magnet Current Controller"
+description = "Controls the electrical current sent to the Central Solenoid"
 
 [node name="Label2" type="CSGBox3D" parent="ControlRoom/Magnets/controller5" unique_id=1869656482]
 transform = Transform3D(-0.99998, -2.83122e-07, -3.63588e-06, 1.63913e-07, 0.999972, -1.56462e-06, 4.76837e-07, 2.07126e-06, -0.999972, -1.14441e-05, 0.0164585, -0.0653572)
@@ -3469,6 +3595,8 @@ maxValue = 5.0
 majorStep = 1.0
 minorDivisions = 6
 unit = "METERS"
+equipmentTag = "Equilibrium Field Magnet Current Controller"
+description = "Controls the electrical current sent to the Equilibrium Field Magnet system"
 
 [node name="Label2" type="CSGBox3D" parent="ControlRoom/Magnets/controller2" unique_id=658665254]
 transform = Transform3D(-1, -2.23517e-08, 2.98023e-08, -1.49012e-08, 1, -1.49012e-08, 5.96046e-08, 1.49012e-08, -1, 1.90735e-06, 0.0164413, -0.0649986)
@@ -3567,37 +3695,45 @@ transform = Transform3D(0, 0, -1, 0.246585, 0.969121, 0, 0.969121, -0.246585, 0,
 breakerName = "TFMagnetTripRelay"
 
 [node name="T_CenterLeft_16mm_round_pushbutton2" parent="ControlRoom/Templates" unique_id=1554447329 instance=ExtResource("26_pou65")]
-transform = Transform3D(0, 0, -1, 0.246585, 0.969121, 0, 0.969121, -0.246585, 0, -0.41462037, 0.13189211, -0.12179898)
+transform = Transform3D(0, 0, -1, 0.246585, 0.969121, 0, 0.969121, -0.246585, 0, -0.564621, 0.1318922, -0.12179947)
 breakerName = "K13A"
 buttonColor = Color(0.9999998, 0.26642674, 0.38052243, 1)
 pressTrip = true
+equipmentTag = "RPS System A Trip"
+description = "Trips Reactor Protection System Relay K13A"
 
 [node name="T_CenterLeft_16mm_round_pushbutton3" parent="ControlRoom/Templates" unique_id=1913951477 instance=ExtResource("26_pou65")]
-transform = Transform3D(0, 0, -1, 0.246585, 0.969121, 0, 0.969121, -0.246585, 0, -0.4646196, 0.13189211, -0.12179898)
+transform = Transform3D(0, 0, -1, 0.246585, 0.969121, 0, 0.969121, -0.246585, 0, -0.6146202, 0.1318922, -0.12179947)
 breakerName = "K13B"
 buttonColor = Color(0.9999998, 0.26642674, 0.38052243, 1)
 pressTrip = true
+equipmentTag = "RPS System B Trip"
+description = "Trips Reactor Protection System Relay K13B"
 
 [node name="T_CenterLeft_16mm_round_pushbutton4" parent="ControlRoom/Templates" unique_id=1401400864 instance=ExtResource("26_pou65")]
-transform = Transform3D(0, 0, -1, 0.246585, 0.969121, 0, 0.969121, -0.246585, 0, -0.414621, 0.14175522, -0.08303352)
+transform = Transform3D(0, 0, -1, 0.246585, 0.969121, 0, 0.969121, -0.246585, 0, -0.564621, 0.1417551, -0.083034515)
 breakerName = "K13A"
 signalName = "reset_a"
+equipmentTag = "RPS System A Reset"
+description = "Closes Reactor Protection System Relay K13A"
 
 [node name="T_CenterLeft_16mm_round_pushbutton5" parent="ControlRoom/Templates" unique_id=340488874 instance=ExtResource("26_pou65")]
-transform = Transform3D(0, 0, -1, 0.246585, 0.969121, 0, 0.969121, -0.246585, 0, -0.464621, 0.14175522, -0.08303352)
+transform = Transform3D(0, 0, -1, 0.246585, 0.969121, 0, 0.969121, -0.246585, 0, -0.614624, 0.1417551, -0.083034515)
 breakerName = "K13B"
 signalName = "reset_b"
+equipmentTag = "RPS System B Reset"
+description = "Closes Reactor Protection System Relay K13B"
 
 [node name="T_CenterLeft_singlepilotlamp" parent="ControlRoom/Templates" unique_id=862843676 instance=ExtResource("20_wncyr")]
 transform = Transform3D(0, 0, -1, 0.246585, 0.969121, 0, 0.969121, -0.246585, 0, 0.131378, 0.154837, -0.0358009)
 condition = "TFMagnetTripRelay.isClosed()"
 
 [node name="T_CenterLeft_singlepilotlamp2" parent="ControlRoom/Templates" unique_id=2082629573 instance=ExtResource("20_wncyr")]
-transform = Transform3D(0, 0, -1, 0.246585, 0.969121, 0, 0.969121, -0.246585, 0, -0.4036255, 0.15113854, -0.040339127)
+transform = Transform3D(0, 0, -1, 0.246585, 0.969121, 0, 0.969121, -0.246585, 0, -0.553627, 0.1511383, -0.040340424)
 condition = "K13A.isClosed()"
 
 [node name="T_CenterLeft_singlepilotlamp3" parent="ControlRoom/Templates" unique_id=789984894 instance=ExtResource("20_wncyr")]
-transform = Transform3D(0, 0, -1, 0.246585, 0.969121, 0, 0.969121, -0.246585, 0, -0.47362137, 0.15113854, -0.040339127)
+transform = Transform3D(0, 0, -1, 0.246585, 0.969121, 0, 0.969121, -0.246585, 0, -0.6236229, 0.1511383, -0.040340424)
 condition = "K13B.isClosed()"
 
 [node name="T_CenterLeft_line" type="CSGBox3D" parent="ControlRoom/Templates" unique_id=344105696]
@@ -3606,7 +3742,7 @@ size = Vector3(0.005, 0.001, 0.0335547)
 material = SubResource("StandardMaterial3D_73fnb")
 
 [node name="T_CenterLeft_label2" type="CSGBox3D" parent="ControlRoom" unique_id=176799754]
-transform = Transform3D(1, 0, 0, 0, 0.969121, 0.246585, 0, -0.246585, 0.969121, -0.4041214, 0.17066234, -0.032077417)
+transform = Transform3D(1, 0, 0, 0, 0.969121, 0.246585, 0, -0.246585, 0.969121, -0.5541229, 0.17066193, -0.03207779)
 size = Vector3(0.065, 0.001, 0.015)
 material = SubResource("StandardMaterial3D_xlvrw")
 
@@ -3626,7 +3762,7 @@ text = "K13A"
 horizontal_alignment = 0
 
 [node name="T_CenterLeft_label3" type="CSGBox3D" parent="ControlRoom" unique_id=183160442]
-transform = Transform3D(1, 0, 0, 0, 0.969121, 0.246585, 0, -0.246585, 0.969121, -0.4741211, 0.17066234, -0.032077417)
+transform = Transform3D(1, 0, 0, 0, 0.969121, 0.246585, 0, -0.246585, 0.969121, -0.6241226, 0.17066193, -0.03207779)
 size = Vector3(0.065, 0.001, 0.015)
 material = SubResource("StandardMaterial3D_xlvrw")
 
@@ -3646,7 +3782,7 @@ text = "K13B"
 horizontal_alignment = 0
 
 [node name="Label2" type="CSGBox3D" parent="ControlRoom" unique_id=389754721]
-transform = Transform3D(1, 1.49012e-08, -5.96046e-08, -2.1789866e-08, 0.969121, 0.24658498, -2.520762e-08, -0.24658503, 0.969121, -0.4394159, 0.14043131, -0.10527371)
+transform = Transform3D(1, 1.49012e-08, -5.96046e-08, -2.1789866e-08, 0.969121, 0.24658498, -2.520762e-08, -0.24658503, 0.969121, -0.5894165, 0.1404314, -0.1052742)
 size = Vector3(0.074999996, 0.001, 0.015)
 material = SubResource("StandardMaterial3D_xlvrw")
 
@@ -3672,7 +3808,7 @@ text = "SYSTEM B"
 horizontal_alignment = 0
 
 [node name="Label3" type="CSGBox3D" parent="ControlRoom" unique_id=1274667872]
-transform = Transform3D(1, 1.49012e-08, -5.96046e-08, -2.1789866e-08, 0.969121, 0.24658498, -2.520762e-08, -0.24658503, 0.969121, -0.43941498, 0.15029472, -0.066508874)
+transform = Transform3D(1, 1.49012e-08, -5.96046e-08, -2.1789866e-08, 0.969121, 0.24658498, -2.520762e-08, -0.24658503, 0.969121, -0.5894165, 0.1502943, -0.06650925)
 size = Vector3(0.074999996, 0.001, 0.015)
 material = SubResource("StandardMaterial3D_xlvrw")
 
@@ -3703,6 +3839,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40.1, -8.5, 45.4)
 [node name="16mm_pushbutton17" parent="ControlRoom/Neutral Beams" unique_id=1671782155 instance=ExtResource("11_fy5k1")]
 transform = Transform3D(0.343916, -0.0818558, -0.935425, 0.231543, 0.972825, -7.45058e-09, 0.910005, -0.216591, 0.353523, -38.857685, 8.589453, -45.922085)
 breakerName = "NeutralBeamDBreaker"
+equipmentTag = "Neutral Beam B Breaker"
+description = "In the CLOSED position, allows power to be fed from Bus D to Neutral Beam D "
 
 [node name="Label2" type="CSGBox3D" parent="ControlRoom/Neutral Beams/16mm_pushbutton17" unique_id=60670108]
 transform = Transform3D(-2.98023e-08, -2.98023e-08, 1, -1.49012e-08, 1, -1.49012e-08, -1, -1.49012e-08, 5.96046e-08, 0.0326582, 0.000501633, -0.000205993)
@@ -3731,6 +3869,8 @@ condition = "NeutralBeamD.energized()"
 [node name="16mm_pushbutton20" parent="ControlRoom/Neutral Beams" unique_id=1427436941 instance=ExtResource("11_fy5k1")]
 transform = Transform3D(0.343916, -0.0818558, -0.935425, 0.231543, 0.972825, -7.45058e-09, 0.910005, -0.216591, 0.353523, -38.78546, 8.638077, -45.730984)
 breakerName = "GasPuffingBBreaker"
+equipmentTag = "Gas Puff B Breaker"
+description = "In the CLOSED position, allows power to be fed from Bus B to Valve MOV-603 "
 
 [node name="Label2" type="CSGBox3D" parent="ControlRoom/Neutral Beams/16mm_pushbutton20" unique_id=1082142511]
 transform = Transform3D(-2.98023e-08, -2.98023e-08, 1, -1.49012e-08, 1, -1.49012e-08, -1, -1.49012e-08, 5.96046e-08, 0.0326582, 0.000501633, -0.000205993)
@@ -3769,6 +3909,8 @@ texture_albedo = ExtResource("28_iloo5")
 [node name="16mm_pushbutton18" parent="ControlRoom/Neutral Beams" unique_id=1897251998 instance=ExtResource("11_fy5k1")]
 transform = Transform3D(0.343916, -0.0818558, -0.935425, 0.231543, 0.972825, -7.45058e-09, 0.910005, -0.216591, 0.353523, -38.7174, 8.589456, -45.97511)
 breakerName = "NeutralBeamCBreaker"
+equipmentTag = "Neutral Beam A Breaker"
+description = "In the CLOSED position, allows power to be fed from Bus C to Neutral Beam A "
 
 [node name="Label2" type="CSGBox3D" parent="ControlRoom/Neutral Beams/16mm_pushbutton18" unique_id=1974656340]
 transform = Transform3D(-2.98023e-08, -2.98023e-08, 1, -1.49012e-08, 1, -1.49012e-08, -1, -1.49012e-08, 5.96046e-08, 0.0326582, 0.000501633, -0.000205993)
@@ -3797,6 +3939,8 @@ condition = "NeutralBeamC.energized()"
 [node name="16mm_pushbutton19" parent="ControlRoom/Neutral Beams" unique_id=2030911064 instance=ExtResource("11_fy5k1")]
 transform = Transform3D(0.343916, -0.0818558, -0.935425, 0.231543, 0.972825, -7.45058e-09, 0.910005, -0.216591, 0.353523, -38.645176, 8.63808, -45.784008)
 breakerName = "GasPuffingABreaker"
+equipmentTag = "Gas Puff A Breaker"
+description = "In the CLOSED position, allows power to be fed from Bus A to Valve MOV-602"
 
 [node name="Label2" type="CSGBox3D" parent="ControlRoom/Neutral Beams/16mm_pushbutton19" unique_id=971130598]
 transform = Transform3D(-2.98023e-08, -2.98023e-08, 1, -1.49012e-08, 1, -1.49012e-08, -1, -1.49012e-08, 5.96046e-08, 0.0326582, 0.000501633, -0.000205993)
@@ -3839,6 +3983,8 @@ maxValue = 10.0
 majorStep = 1.0
 minorDivisions = 6
 unit = "MEGAWATTS"
+equipmentTag = "Neutral Beam Demand Controller"
+description = "Controls MW output of the Neutral Beam system"
 
 [node name="Label2" type="CSGBox3D" parent="ControlRoom/Neutral Beams/controller5" unique_id=1378872095]
 transform = Transform3D(-1, -2.23517e-08, 2.98023e-08, -1.49012e-08, 1, -1.49012e-08, 5.96046e-08, 1.49012e-08, -1, 1.90735e-06, 0.0164413, -0.0649986)
@@ -3867,6 +4013,9 @@ maxValue = 8.0
 majorStep = 1.0
 minorDivisions = 6
 unit = "m-3___x10^19"
+equipmentTag = "Gas Puff B Demand Controller"
+description = "Controls the electron density of the plasma
+[b]DO NOT[/b] operate this equipment in MAN mode"
 
 [node name="Label2" type="CSGBox3D" parent="ControlRoom/Neutral Beams/controller8" unique_id=1659610054]
 transform = Transform3D(-1, -2.23517e-08, 2.98023e-08, -1.49012e-08, 1, -1.49012e-08, 5.96046e-08, 1.49012e-08, -1, 1.90735e-06, 0.0164413, -0.0649986)
@@ -3877,7 +4026,7 @@ material = SubResource("StandardMaterial3D_xlvrw")
 transform = Transform3D(-0.032, 4.83187e-09, 2.11208e-16, 0, -1.39876e-09, 0.032, 4.83187e-09, 0.032, 1.39876e-09, 1.15965e-09, 0.00104, 0.00768)
 modulate = Color(0, 0, 0, 1)
 outline_modulate = Color(0, 0, 0, 0)
-text = "NEUTRAL BEAM DEMAND
+text = "GAS PUFF B DEMAND
 CONTROLLER"
 vertical_alignment = 0
 
@@ -3885,7 +4034,7 @@ vertical_alignment = 0
 transform = Transform3D(-0.022, 3.32191e-09, 1.45205e-16, 0, -9.61651e-10, 0.022, 3.32191e-09, 0.022, 9.61651e-10, 0.0312968, 0.00104, -0.00414001)
 modulate = Color(0, 0, 0, 1)
 outline_modulate = Color(0, 0, 0, 0)
-text = "C-NBB"
+text = "C-PFB"
 horizontal_alignment = 0
 
 [node name="controller7" parent="ControlRoom/Neutral Beams" unique_id=1661923701 instance=ExtResource("30_otx46")]
@@ -3895,6 +4044,9 @@ maxValue = 8.0
 majorStep = 1.0
 minorDivisions = 6
 unit = "m-3___x10^19"
+equipmentTag = "Gas Puff A Demand Controller"
+description = "Controls the electron density of the plasma
+[b]DO NOT[/b] operate this equipment in MAN mode"
 
 [node name="Label2" type="CSGBox3D" parent="ControlRoom/Neutral Beams/controller7" unique_id=1619441187]
 transform = Transform3D(-1, -2.23517e-08, 2.98023e-08, -1.49012e-08, 1, -1.49012e-08, 5.96046e-08, 1.49012e-08, -1, 1.90735e-06, 0.0164413, -0.0649986)
@@ -3905,7 +4057,7 @@ material = SubResource("StandardMaterial3D_xlvrw")
 transform = Transform3D(-0.032, 4.83187e-09, 2.11208e-16, 0, -1.39876e-09, 0.032, 4.83187e-09, 0.032, 1.39876e-09, 1.15965e-09, 0.00104, 0.00768)
 modulate = Color(0, 0, 0, 1)
 outline_modulate = Color(0, 0, 0, 0)
-text = "GAS PUFF B DEMAND
+text = "GAS PUFF A DEMAND
 CONTROLLER"
 vertical_alignment = 0
 
@@ -3913,7 +4065,7 @@ vertical_alignment = 0
 transform = Transform3D(-0.022, 3.32191e-09, 1.45205e-16, 0, -9.61651e-10, 0.022, 3.32191e-09, 0.022, 9.61651e-10, 0.0312968, 0.00104, -0.00414001)
 modulate = Color(0, 0, 0, 1)
 outline_modulate = Color(0, 0, 0, 0)
-text = "C-PFB"
+text = "C-PFA"
 horizontal_alignment = 0
 
 [node name="controller6" parent="ControlRoom/Neutral Beams" unique_id=1452064347 instance=ExtResource("30_otx46")]
@@ -3923,6 +4075,8 @@ maxValue = 10.0
 majorStep = 1.0
 minorDivisions = 6
 unit = "MEGAWATTS"
+equipmentTag = "Neutral Beam Demand Controller"
+description = "Controls MW output of the Neutral Beam system"
 
 [node name="Label2" type="CSGBox3D" parent="ControlRoom/Neutral Beams/controller6" unique_id=426735954]
 transform = Transform3D(-1, -2.23517e-08, 2.98023e-08, -1.49012e-08, 1, -1.49012e-08, 5.96046e-08, 1.49012e-08, -1, 1.90735e-06, 0.0164413, -0.0649986)
@@ -3986,35 +4140,31 @@ transform = Transform3D(-0.93358, -0.329879, 0.140025, -3.41588e-08, -0.390731, 
 label = "EF FAST
 DISCHARGE INIT"
 condition = "not CB_503.isClosed()"
-litColor = Color(0.901961, 0.180392, 0.247059, 1)
 
 [node name="annunciator_half_height11" parent="ControlRoom/AnnunciatorLeft" unique_id=1914479452 instance=ExtResource("15_8hm71")]
 transform = Transform3D(-0.93358, -0.329879, 0.140025, -3.41588e-08, -0.390731, -0.920505, 0.358368, -0.859365, 0.364779, 2.02593, 3.21865, 2.88719)
 label = "CS FAST
 DISCHARGE INIT"
 condition = "not CB_505.isClosed()"
-litColor = Color(0.901961, 0.180392, 0.247059, 1)
 
 [node name="annunciator_half_height12" parent="ControlRoom/AnnunciatorLeft" unique_id=688044467 instance=ExtResource("15_8hm71")]
 transform = Transform3D(-0.93358, -0.329879, 0.140025, -3.41588e-08, -0.390731, -0.920505, 0.358368, -0.859365, 0.364779, 2.04553, 3.08978, 2.93826)
 label = "VS FAST
 DISCHARGE INIT"
 condition = "not CB_507.isClosed()"
-litColor = Color(0.901961, 0.180392, 0.247059, 1)
 
 [node name="annunciator_half_height10" parent="ControlRoom/AnnunciatorLeft" unique_id=1376274292 instance=ExtResource("15_8hm71")]
 transform = Transform3D(-0.93358, -0.329879, 0.140025, -3.41588e-08, -0.390731, -0.920505, 0.358368, -0.859365, 0.364779, 2.51232, 3.08978, 2.75908)
 label = "TF FAST
 DISCHARGE INIT"
 condition = "not CB_501.isClosed()"
-litColor = Color(0.901961, 0.180392, 0.247059, 1)
 
 [node name="annunciator_half_height13" parent="ControlRoom/AnnunciatorLeft" unique_id=597446074 instance=ExtResource("15_8hm71")]
 transform = Transform3D(-0.93358, -0.329879, 0.140025, -3.41588e-08, -0.390731, -0.920505, 0.358368, -0.859365, 0.364779, 2.5319235, 2.9609094, 2.810149)
 label = "BK BLANKET
 TEMP HI"
 condition = "PrimaryHeatLoop.getTemperature() > 603.15"
-litColor = Color(0.901961, 0.180392, 0.247059, 1)
+litColor = Color(0.9019608, 0.85882354, 0.34117648, 1)
 
 [node name="annunciator_half_height15" parent="ControlRoom/AnnunciatorLeft" unique_id=1028831270 instance=ExtResource("15_8hm71")]
 transform = Transform3D(-0.93358, -0.329879, 0.140025, -3.41588e-08, -0.390731, -0.920505, 0.358368, -0.859365, 0.364779, 2.551527, 2.8320386, 2.861218)
@@ -4035,7 +4185,7 @@ transform = Transform3D(-0.93358, -0.329879, 0.140025, -3.41588e-08, -0.390731, 
 label = "DV BLANKET
 TEMP HI"
 condition = "PreheatingHeatLoop.getTemperature() > 603.15"
-litColor = Color(0.901961, 0.180392, 0.247059, 1)
+litColor = Color(0.9019608, 0.85882354, 0.34117648, 1)
 
 [node name="annunciator_half_height6" parent="ControlRoom/AnnunciatorLeft" unique_id=667584816 instance=ExtResource("15_8hm71")]
 transform = Transform3D(-0.93358, -0.329879, 0.140025, -3.41588e-08, -0.390731, -0.920505, 0.358368, -0.859365, 0.364779, 2.97911, 3.08978, 2.5799)

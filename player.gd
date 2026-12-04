@@ -100,6 +100,7 @@ func _physics_process(dt):
 	var from = cam.project_ray_origin(pos)
 	var q = PhysicsRayQueryParameters3D.create(from, from + cam.project_ray_normal(pos) * reach)
 	q.exclude = [get_rid()]
+	q.collision_mask = 1
 	var hit = get_world_3d().direct_space_state.intersect_ray(q)
 	if hit:
 		obj = hit.collider

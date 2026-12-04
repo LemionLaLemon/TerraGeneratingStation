@@ -1,6 +1,8 @@
 extends Node3D
 
 @export var breakerName: String = ""
+@export var equipmentTag: String = ""
+@export_multiline var description: String = ""
 var breaker
 var closed: bool = false
 @onready var collideArea = $StaticBody3D

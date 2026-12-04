@@ -64,6 +64,8 @@ var setpoint: float = 50.0:
 	set(v):
 		previewActual = v
 		setActual(v)
+@export var equipmentTag: String = ""
+@export_multiline var description: String = ""
 
 @onready var demNeedle = $DEMNEEDLE
 @onready var actNeedle = $ACTNEEDLE

@@ -11,7 +11,7 @@ emission = Color(1, 1, 1, 1)
 [sub_resource type="BoxShape3D" id="BoxShape3D_jv83h"]
 size = Vector3(0.5, 0.4, 0.5)
 
-[node name="16mm_pushbutton" unique_id=1427436941 instance=ExtResource("1_tnb3m")]
+[node name="16mm_pushbutton" unique_id=1427436941 groups=["interactable"] instance=ExtResource("1_tnb3m")]
 script = ExtResource("2_fa0u6")
 
 [node name="Solid" parent="." index="1"]

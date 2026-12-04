@@ -1,0 +1,64 @@
+extends Node
+
+const highlight = preload("res://hover.tres")
+var tooltip: Control
+
+var hovered = null
+var meshes = {}
+
+func _ready() -> void:
+	var layer = CanvasLayer.new()
+	add_child(layer)
+	tooltip = preload("res://tooltip.tscn").instantiate()
+	layer.add_child(tooltip)
+	tooltip.hide()
+	for node in get_tree().get_nodes_in_group("interactable"):
+		var list = node.find_children("*", "MeshInstance3D", true, false)
+		if node is MeshInstance3D:
+			list.append(node)
+		meshes[node] = list
+
+func pick():
+	var camera = get_viewport().get_camera_3d()
+	if camera == null:
+		return null
+	var mouse = get_viewport().get_mouse_position()
+	var from = camera.project_ray_origin(mouse)
+	var to = from + camera.project_ray_normal(mouse) * 5.0 # meters
+	var query = PhysicsRayQueryParameters3D.create(from, to)
+	query.collision_mask = 1 | (1 << 19)
+	var hit = camera.get_world_3d().direct_space_state.intersect_ray(query)
+	if hit.is_empty():
+		return null
+	var node = hit.collider
+	while node and not node.is_in_group("interactable"):
+		node = node.get_parent()
+	return node
+
+func set_highlight(node, state):
+	if node == null:
+		return
+	for mesh in meshes.get(node, []):
+		mesh.material_overlay = highlight if state else null
+
+func update_tooltip():
+	var equipment = tooltip.get_node("VBoxContainer/Equipment")
+	var description = tooltip.get_node("VBoxContainer/Description")
+	if hovered == null or not Settings.hover_descriptions:
+		tooltip.hide()
+		return
+	equipment.visible = not hovered.equipmentTag == ""
+	description.visible = not hovered.description == ""
+	equipment.text = hovered.equipmentTag
+	description.text = hovered.description
+	tooltip.show()
+
+func _physics_process(delta: float) -> void:
+	var target = pick()
+	if target != hovered:
+		set_highlight(hovered, false)
+		hovered = target
+		set_highlight(hovered, true)
+		update_tooltip()
+	if tooltip.visible:
+		tooltip.position = get_viewport().get_mouse_position() + Vector2(8, -8)

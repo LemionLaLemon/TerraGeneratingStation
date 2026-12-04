@@ -11,7 +11,7 @@ albedo_color = Color(0.17254902, 0.17254902, 0.17254902, 1)
 height = 0.389526
 radius = 0.299316
 
-[node name="16mm_round_pushbutton" unique_id=1554447329 instance=ExtResource("1_64asx")]
+[node name="16mm_round_pushbutton" unique_id=1554447329 groups=["interactable"] instance=ExtResource("1_64asx")]
 script = ExtResource("2_stxlm")
 
 [node name="Top" parent="." index="1"]

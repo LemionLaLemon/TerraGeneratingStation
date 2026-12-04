@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://bi0rbg8wbfa4c"]
+
+[ext_resource type="PackedScene" uid="uid://duasj122s11rs" path="res://blender-models/pumpsymbol.blend" id="1_rr0pw"]
+[ext_resource type="Script" uid="uid://dc68x5ffu1fus" path="res://pumpsymbol.gd" id="2_yrg4i"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_c1lg8"]
+albedo_color = Color(0.96, 0.16000001, 0, 1)
+emission_enabled = true
+emission = Color(0.9607843, 0.16078432, 0, 1)
+emission_energy_multiplier = 0.8
+
+[node name="pumpsymbol" unique_id=1388361552 instance=ExtResource("1_rr0pw")]
+script = ExtResource("2_yrg4i")
+
+[node name="Cylinder" parent="." index="0" unique_id=767460372]
+surface_material_override/0 = SubResource("StandardMaterial3D_c1lg8")

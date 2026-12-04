@@ -23,6 +23,9 @@ func step(dt):
 		target = clamp(demand, 0.0, 1.0) if commandOpen else position
 	position = move_toward(position, target, dt / travelTime)
 
+func energized():
+	return supply.energized()
+
 func close():
 	commandOpen = true
 

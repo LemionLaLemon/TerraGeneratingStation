@@ -1,0 +1,140 @@
+[gd_scene format=3 uid="uid://cyhsrtryc3eko"]
+
+[ext_resource type="PackedScene" uid="uid://byw2n6fhwyq1u" path="res://blender-models/paneltank.blend" id="1_lu2a7"]
+[ext_resource type="Script" uid="uid://dhitxhykyymmj" path="res://paneltank.gd" id="2_1uqxb"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_1uqxb"]
+viewport_path = NodePath("Bar/SubViewport")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_soume"]
+resource_local_to_scene = true
+albedo_texture = SubResource("ViewportTexture_1uqxb")
+
+[node name="paneltank" unique_id=1355398381 instance=ExtResource("1_lu2a7")]
+script = ExtResource("2_1uqxb")
+previewValue = 0.0
+
+[node name="Bar" parent="." index="0" unique_id=219481926]
+surface_material_override/0 = SubResource("StandardMaterial3D_soume")
+
+[node name="SubViewport" type="SubViewport" parent="Bar" index="0" unique_id=1921386125]
+size = Vector2i(32, 544)
+
+[node name="20" type="ColorRect" parent="Bar/SubViewport" index="0" unique_id=542141273]
+offset_right = 32.0
+offset_bottom = 21.0
+color = Color(0.20528579, 0.20528585, 0.20528579, 1)
+
+[node name="19" type="ColorRect" parent="Bar/SubViewport" index="1" unique_id=1564144509]
+offset_top = 28.0
+offset_right = 32.0
+offset_bottom = 49.0
+color = Color(1, 0, 0, 1)
+
+[node name="18" type="ColorRect" parent="Bar/SubViewport" index="2" unique_id=2010118555]
+offset_top = 56.0
+offset_right = 32.0
+offset_bottom = 76.99998
+color = Color(1, 0, 0, 1)
+
+[node name="17" type="ColorRect" parent="Bar/SubViewport" index="3" unique_id=813109275]
+offset_top = 84.0
+offset_right = 32.0
+offset_bottom = 105.0
+color = Color(1, 0, 0, 1)
+
+[node name="16" type="ColorRect" parent="Bar/SubViewport" index="4" unique_id=353999524]
+offset_top = 110.0
+offset_right = 32.0
+offset_bottom = 131.0
+color = Color(1, 0, 0, 1)
+
+[node name="15" type="ColorRect" parent="Bar/SubViewport" index="5" unique_id=742484446]
+offset_top = 138.0
+offset_right = 32.0
+offset_bottom = 158.99997
+color = Color(1, 0, 0, 1)
+
+[node name="14" type="ColorRect" parent="Bar/SubViewport" index="6" unique_id=299228522]
+offset_top = 165.0
+offset_right = 32.0
+offset_bottom = 186.0
+color = Color(1, 0, 0, 1)
+
+[node name="13" type="ColorRect" parent="Bar/SubViewport" index="7" unique_id=1026104626]
+offset_top = 193.0
+offset_right = 32.0
+offset_bottom = 214.0
+color = Color(1, 0, 0, 1)
+
+[node name="12" type="ColorRect" parent="Bar/SubViewport" index="8" unique_id=1256399153]
+offset_top = 221.0
+offset_right = 32.0
+offset_bottom = 241.99997
+color = Color(1, 0, 0, 1)
+
+[node name="11" type="ColorRect" parent="Bar/SubViewport" index="9" unique_id=548268988]
+offset_top = 249.0
+offset_right = 32.0
+offset_bottom = 270.0
+color = Color(1, 0, 0, 1)
+
+[node name="10" type="ColorRect" parent="Bar/SubViewport" index="10" unique_id=1798552743]
+offset_top = 274.0
+offset_right = 32.0
+offset_bottom = 295.0
+color = Color(1, 0, 0, 1)
+
+[node name="9" type="ColorRect" parent="Bar/SubViewport" index="11" unique_id=1862051804]
+offset_top = 302.0
+offset_right = 32.0
+offset_bottom = 322.99997
+color = Color(1, 0, 0, 1)
+
+[node name="8" type="ColorRect" parent="Bar/SubViewport" index="12" unique_id=657206292]
+offset_top = 329.0
+offset_right = 32.0
+offset_bottom = 350.0
+color = Color(1, 0, 0, 1)
+
+[node name="7" type="ColorRect" parent="Bar/SubViewport" index="13" unique_id=261683058]
+offset_top = 357.0
+offset_right = 32.0
+offset_bottom = 378.0
+color = Color(1, 0, 0, 1)
+
+[node name="6" type="ColorRect" parent="Bar/SubViewport" index="14" unique_id=1244527878]
+offset_top = 385.0
+offset_right = 32.0
+offset_bottom = 405.99997
+color = Color(1, 0, 0, 1)
+
+[node name="5" type="ColorRect" parent="Bar/SubViewport" index="15" unique_id=261687439]
+offset_top = 413.0
+offset_right = 32.0
+offset_bottom = 434.0
+color = Color(1, 0, 0, 1)
+
+[node name="4" type="ColorRect" parent="Bar/SubViewport" index="16" unique_id=848403017]
+offset_top = 441.0
+offset_right = 32.0
+offset_bottom = 462.0
+color = Color(1, 0, 0, 1)
+
+[node name="3" type="ColorRect" parent="Bar/SubViewport" index="17" unique_id=1115700998]
+offset_top = 469.0
+offset_right = 32.0
+offset_bottom = 489.99997
+color = Color(1, 0, 0, 1)
+
+[node name="2" type="ColorRect" parent="Bar/SubViewport" index="18" unique_id=636633211]
+offset_top = 496.0
+offset_right = 32.0
+offset_bottom = 517.0
+color = Color(1, 0, 0, 1)
+
+[node name="1" type="ColorRect" parent="Bar/SubViewport" index="19" unique_id=804459970]
+offset_top = 524.0
+offset_right = 32.0
+offset_bottom = 545.0
+color = Color(1, 0, 0, 1)

@@ -55,6 +55,17 @@ const ELM_LEN = 0.15
 const E_FUSION = 17.6e6 * EV
 const ALPHA_FRAC = 0.2
 const PROFILE_PEAK = 1.5
+# Non-fuel gases, lumped into the plasma the same way as D2.
+# [radiating atoms per molecule, electrons per radiating atom (fully stripped, incl. any H),
+#  coronal Lz peak W m^3, peak Te eV, log-width, Z]  (approximate)
+const IMPURITY = {
+	Common.Materials.N2: [2.0, 7.0, 1.0e-31, 15.0, 1.0, 7.0],
+	Common.Materials.O2: [2.0, 8.0, 1.0e-31, 25.0, 1.0, 8.0],
+	Common.Materials.O: [1.0, 8.0, 1.0e-31, 25.0, 1.0, 8.0],
+	Common.Materials.H2O: [1.0, 10.0, 1.0e-31, 25.0, 1.0, 8.0],
+	Common.Materials.Ar: [1.0, 18.0, 2.0e-31, 20.0, 2.0, 18.0],
+}
+const ROT_INTRINSIC = 0.3 # rad/s per (MJ / MA), Rice-style intrinsic rotation
 
 # Primary Heat
 const BLANKET_M = 1.2
@@ -89,6 +100,9 @@ var lastReal: float = 0.0
 var lastElmShown: float = -10.0
 var elmShownStart: float = -10.0
 var iBS: float = 0.0
+var nImp = {} # impurity atoms / m^3 in the plasma, per material
+var neImp: float = 0.0 # electrons from impurities
+var pRad: float = 0.0
 
 # Primary Heat
 var pThermal: float = 0.0
@@ -128,6 +142,21 @@ func _sigmaV(tKeV):
 	var xi = pow(34.3827 * 34.3827 / (4.0 * th), 1.0 / 3.0)
 	return 1.17302e-9 * th * sqrt(xi / (1124656.0 * t * t *t)) * exp(-3.0 * xi) * 1.0e-6
 
+# Approximate coronal cooling rate, W m^3: line radiation peak + bremsstrahlung tail
+func _lz(spec, tEV):
+	var t = max(tEV, 1.0)
+	return spec[2] * exp(-pow(log(t / spec[3]), 2.0) / (2.0 * spec[4] * spec[4])) + 5.35e-37 * spec[5] * spec[5] * sqrt(t / 1000.0)
+
+# Break a material down (Air -> N2/O2/Ar, Water -> H2O/D2O -> O, ...) into impurity masses
+func _addImpurity(m, mass, out):
+	if IMPURITY.has(m):
+		out[m] = out.get(m, 0.0) + mass
+	elif Common.Info.has(m) and Common.Info[m].has("Composition"):
+		var comp = Common.Info[m]["Composition"]
+		for c in comp:
+			if c != Common.Materials.D2:
+				_addImpurity(c, mass * comp[c], out)
+
 func step(dt):
 	if dt <= 0.0:
 		return
@@ -150,6 +179,27 @@ func step(dt):
 		ne += (neTarget - ne) * (1.0 - exp(-dt / TAU_FUEL))
 	else:
 		ne = neTarget
+
+	# Impurities: every other gas in the vessel enters the plasma the same way D2 does
+	var impMass = {}
+	for m in contents:
+		if m != Common.Materials.D2:
+			_addImpurity(m, contents[m], impMass)
+	var neImpLast = neImp
+	neImp = 0.0
+	for m in IMPURITY:
+		var spec = IMPURITY[m]
+		var nTarget = impMass.get(m, 0.0) / Common.MolarMass[m] * spec[0] * AVOGADRO / vol
+		var n = nImp.get(m, 0.0)
+		if plasmaCurrent > 0.0:
+			n += (nTarget - n) * (1.0 - exp(-dt / TAU_FUEL))
+		else:
+			n = nTarget
+		nImp[m] = n
+		neImp += n * spec[1]
+	# Impurities arrive cold: the same plasma energy gets shared over more electrons
+	if plasmaCurrent > 0.0 and neImp > neImpLast:
+		plasmaTemp *= (ne + neImpLast) / (ne + neImp)
 	neScaled = ne / 1.0e19
 	pNBI = 0.0
 	for beam in beams:
@@ -183,13 +233,17 @@ func step(dt):
 			plasmaCurrent = 0.0
 			plasmaTemp = 0.0
 		else:
-			var heatCap = max(3.0 * ne * vol * EV, 1.0)
+			var neTot = ne + neImp
+			var heatCap = max(3.0 * neTot * vol * EV, 1.0)
 			pOhm = plasmaCurrent * plasmaCurrent * rp
 			var tKeV = plasmaTemp / 1000.0
 			var nFuel = ne / 2.0
 			pFus = PROFILE_PEAK * nFuel * nFuel * _sigmaV(tKeV) * E_FUSION * vol
 			pAlpha = ALPHA_FRAC * pFus
-			var pBrem = 5.3e-37 * ne * ne * sqrt(tKeV) * vol
+			var pBrem = 5.3e-37 * neTot * ne * sqrt(tKeV) * vol # off D ions; impurity brems is in _lz
+			pRad = 0.0
+			for m in IMPURITY:
+				pRad += neTot * nImp[m] * _lz(IMPURITY[m], plasmaTemp) * vol
 			var pHeat = max(pOhm + pNBI + pAlpha - pBrem, 1.0)
 			plasmaH += (smoothstep(0.8 * P_LH, 1.2 * P_LH, pHeat) - plasmaH) * (1.0 - exp(-dt / 1.0))
 			var pMW = max(pHeat / 1.0e6, 1.0)
@@ -197,6 +251,7 @@ func step(dt):
 			var tauE = tauScale * lerp(0.5, 1.0, plasmaH)
 			var tEq = pHeat * tauE / heatCap # (p_ohm + p_nbi)  * tau_e / heatcap
 			plasmaTemp += (clamp(tEq, 5.0, 20000.0) - plasmaTemp) * (1.0 - exp(-dt / tauE))
+			plasmaTemp = max(plasmaTemp - pRad * dt / heatCap, 5.0) # impurity radiation drains energy directly
 			var bvReq = MU0 * plasmaCurrent / (4.0 * PI * rMaj) * (log(8.0 * rMaj / plasmaMinor) - 0.7)
 			var bv = EF.getFieldT() * EF_FIELD_SCALE
 			var err = clamp((bvReq - bv) / bvFlatTop, -1.5, 1.5)
@@ -223,16 +278,20 @@ func step(dt):
 		pFus = 0.0
 		pAlpha = 0.0
 		pOhm = 0.0
+		pRad = 0.0
 	if plasmaCurrent > 0.0:
 		plasmaTime += dt
 	elif plasmaTime > 0.0:
 		lastPulse = plasmaTime
 		plasmaTime = 0.0
 	
-	var rotTarget = ROT_MAX * clamp(pNBI / ROT_REF_P, 0.0, 1.0)
+	# Intrinsic rotation (Rice scaling, ~ stored energy / Ip) plus beam torque
+	var wMJ = 3.0 * ne * plasmaTemp * EV * vol / 1.0e6
+	var rotIntrinsic = ROT_INTRINSIC * wMJ / max(plasmaCurrent / 1.0e6, 1.0)
+	var rotTarget = min(ROT_MAX, ROT_MAX * clamp(pNBI / ROT_REF_P, 0.0, 1.0) + rotIntrinsic)
 	plasmaRot += (rotTarget - plasmaRot) * (1.0 - exp(-dt / TAU_ROT))
 	
-	var realNow = Time.get_ticks_msec() / 1000
+	var realNow = Time.get_ticks_msec() / 1000.0
 	var realDt = clamp(realNow - lastReal, 0.0, 0.1)
 	lastReal = realNow
 	

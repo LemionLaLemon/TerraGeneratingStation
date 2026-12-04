@@ -5,6 +5,7 @@ extends RefCounted
 # and then a crap ton of other relays for each trip condition
 
 var relays: Dictionary
+var rpsTripLatch: bool = false
 
 func _init(K14A, K14B, K13A, K13B, K1, K2, K3, K4, K5, K6):
 	relays["manualA"] = K13A
@@ -41,6 +42,10 @@ func isClosed() -> bool:
 	return BTripped
 
 func step(dt):
+	if relays["RPSA"].isOpen() and relays["RPSB"].isOpen() and not rpsTripLatch:
+		rpsTripLatch = true
+		Plant.TerraTokamak.add(Common.Materials.Ar, 0.004)
+	
 	if relays["manualA"].isOpen():
 		relays["RPSA"].open()
 	
@@ -50,6 +55,7 @@ func step(dt):
 	# RPS Bypass
 	if Plant.RPSBypass.isClosed():
 		return
+	
 	# Trip conditions
 	# Put all conditions on bus A for convenience
 	if Plant.TerraTokamak.disrupting > 0.0:
@@ -102,6 +108,7 @@ func resetRPSA():
 				relays[relay].close()
 		relays["RPSA"].close()
 		relays["RPSB"].close()
+		rpsTripLatch = false
 
 func resetRPSB():
 	relays["manualB"].close()
@@ -111,3 +118,4 @@ func resetRPSB():
 				relays[relay].close()
 		relays["RPSA"].close()
 		relays["RPSB"].close()
+		rpsTripLatch = false

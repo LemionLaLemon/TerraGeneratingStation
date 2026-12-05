@@ -37,6 +37,9 @@
 [ext_resource type="Texture2D" uid="uid://dpa0g6fiowdq" path="res://imported/Frame 118.png" id="28_iloo5"]
 [ext_resource type="PackedScene" uid="uid://cwlyri8ojyao1" path="res://bisiannunciatorhalfheight.tscn" id="29_llic6"]
 [ext_resource type="PackedScene" uid="uid://dfo266ycweh1b" path="res://controller.tscn" id="30_otx46"]
+[ext_resource type="PackedScene" uid="uid://dx80gn2kde06e" path="res://synchroscope.tscn" id="32_arlik"]
+[ext_resource type="Script" uid="uid://dwmykehdq4ycp" path="res://synchroscopelamp.gd" id="33_ggkvc"]
+[ext_resource type="PackedScene" uid="uid://cxjbw8ttk6kqi" path="res://shroud.tscn" id="34_jipse"]
 [ext_resource type="PackedScene" uid="uid://smvevpusnj06" path="res://sevensegmentdisplay.tscn" id="34_nb0s3"]
 [ext_resource type="PackedScene" uid="uid://d0arb2b0en4jb" path="res://FD_pages/prim.tscn" id="34_p7oqj"]
 [ext_resource type="PackedScene" uid="uid://cfq4aeh1xvl8c" path="res://FD_pages/secn.tscn" id="35_aobm4"]
@@ -4288,7 +4291,7 @@ page = ExtResource("13_gu47o")
 updateEvery = 0.25
 
 [node name="T_CenterLeft_FD2" parent="ControlRoom/Templates" unique_id=376263298 instance=ExtResource("12_akxrc")]
-transform = Transform3D(1, 0, 0, 0, 0.36918, 0.929358, 0, -0.929358, 0.36918, -1.2292951, 0.262759, 0.0357361)
+transform = Transform3D(1, 0, 0, 0, 0.36918, 0.929358, 0, -0.929358, 0.36918, -1.3782921, 0.2627592, 0.035736084)
 page = ExtResource("13_gu47o")
 updateEvery = 0.25
 
@@ -4300,24 +4303,43 @@ updateEvery = 0.25
 chart_max = 5.0
 
 [node name="T_CenterLeft_edgewisegauge" parent="ControlRoom/Templates" unique_id=820510823 instance=ExtResource("18_8j1ou")]
-transform = Transform3D(-1, 0, 0, 0, 0.36918, -0.929358, 0, -0.929358, -0.36918, -1.3346443, 0.44668102, 0.22011857)
+transform = Transform3D(-1, 0, 0, 0, 0.36918, -0.929358, 0, -0.929358, -0.36918, -1.5356445, 0.44668102, 0.22011948)
 expression = "MainTurbine.getMw()"
 maxValue = 250.0
 majorStep = 20.0
 minorDivisions = 4
 unit = "MEGAWATTS"
 
-[node name="T_CenterLeft_edgewisegauge2" parent="ControlRoom/Templates" unique_id=1875642747 instance=ExtResource("18_8j1ou")]
-transform = Transform3D(-1, 0, 0, 0, 0.36918, -0.929358, 0, -0.929358, -0.36918, -1.2986443, 0.44668102, 0.22011857)
-expression = "MainTurbine.getPhase()"
-minValue = -360.0
-maxValue = 360.0
-majorStep = 60.0
-minorDivisions = 6
-unit = "DEGREES"
+[node name="T_CenterLeft_edgewisegauge2" parent="ControlRoom/Templates" unique_id=1815918611 instance=ExtResource("18_8j1ou")]
+transform = Transform3D(-1, 0, 0, 0, 0.36918, -0.929358, 0, -0.929358, -0.36918, -1.5716438, 0.44668102, 0.22011948)
+expression = "MainTurbine.getRpm() / 30.0"
+maxValue = 65.0
+majorStep = 10.0
+minorDivisions = 4
+unit = "HERTZ"
+
+[node name="T_CenterLeft_edgewisegauge7" parent="ControlRoom/Templates" unique_id=779184550 instance=ExtResource("18_8j1ou")]
+transform = Transform3D(-1, 0, 0, 0, 0.36918, -0.929358, 0, -0.929358, -0.36918, -1.6076431, 0.44668102, 0.22011948)
+expression = "MainTurbine.getRpm() / 30.0"
+minValue = 55.0
+maxValue = 65.0
+majorStep = 1.0
+minorDivisions = 4
+unit = "HERTZ"
+
+[node name="radialgauge" parent="ControlRoom/Templates" unique_id=2037909020 instance=ExtResource("32_arlik")]
+transform = Transform3D(-1, 0, 0, 0, 0.36917993, -0.929358, 0, -0.929358, -0.36917993, -1.423645, 0.44623375, 0.11018753)
+
+[node name="T_CenterLeft_singlepilotlamp6" parent="ControlRoom/Templates/radialgauge" unique_id=75293005 instance=ExtResource("20_wncyr")]
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, -0.056, 0, -0.124000005)
+script = ExtResource("33_ggkvc")
+
+[node name="T_CenterLeft_singlepilotlamp7" parent="ControlRoom/Templates/radialgauge" unique_id=514457399 instance=ExtResource("20_wncyr")]
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 0.056, 0, -0.124)
+script = ExtResource("33_ggkvc")
 
 [node name="T_CenterLeft_edgewisegauge3" parent="ControlRoom/Templates" unique_id=178891529 instance=ExtResource("18_8j1ou")]
-transform = Transform3D(-1, 0, 0, 0, 0.36918, -0.929358, 0, -0.929358, -0.36918, -1.1906444, 0.44668102, 0.22011857)
+transform = Transform3D(-1, 0, 0, 0, 0.36918, -0.929358, 0, -0.929358, -0.36918, -1.274643, 0.44668102, 0.22011948)
 expression = "MainTurbine.getRpm()"
 maxValue = 1900.0
 majorStep = 200.0
@@ -4326,7 +4348,7 @@ unit = "RPM"
 previewValue = 1800.0
 
 [node name="T_CenterLeft_edgewisegauge6" parent="ControlRoom/Templates" unique_id=1562735824 instance=ExtResource("18_8j1ou")]
-transform = Transform3D(-1, 0, 0, 0, 0.36918, -0.929358, 0, -0.929358, -0.36918, -1.2266444, 0.44668102, 0.22011857)
+transform = Transform3D(-1, 0, 0, 0, 0.36918, -0.929358, 0, -0.929358, -0.36918, -1.3106422, 0.44668102, 0.22011948)
 expression = "MainTurbine.getRpm()"
 minValue = 1790.0
 maxValue = 1810.0
@@ -4371,8 +4393,32 @@ outline_modulate = Color(0, 0, 0, 0)
 text = "TURBINE RPM"
 vertical_alignment = 0
 
+[node name="Label14" type="CSGBox3D" parent="ControlRoom/Templates/T_CenterLeft_edgewisegauge6" unique_id=801381621]
+transform = Transform3D(-0.9999999, 0, 8.742289e-08, 0, 0.9999996, 0, -8.742277e-08, 5.9604645e-08, -1.0000013, -0.56700134, 0.10399628, 0.09300423)
+size = Vector3(0.145, 0.001, 0.015)
+material = SubResource("StandardMaterial3D_xlvrw")
+
+[node name="Label3D" type="Label3D" parent="ControlRoom/Templates/T_CenterLeft_edgewisegauge6/Label14" unique_id=111590483]
+transform = Transform3D(-0.032, 4.83187e-09, 2.11208e-16, 0, -1.39876e-09, 0.032, 4.83187e-09, 0.032, 1.39876e-09, 6.3297617e-10, 0.0010400001, 0.0041919993)
+modulate = Color(0, 0, 0, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "BYPASS VALVES POSITION"
+vertical_alignment = 0
+
+[node name="Label9" type="CSGBox3D" parent="ControlRoom/Templates/T_CenterLeft_edgewisegauge6" unique_id=1836064144]
+transform = Transform3D(-0.9999999, 0, 8.742289e-08, 0, 0.9999996, 0, -8.742277e-08, 5.9604645e-08, -1.0000013, 0.2610016, 0.10398483, 0.08500767)
+size = Vector3(0.113000005, 0.001, 0.015)
+material = SubResource("StandardMaterial3D_xlvrw")
+
+[node name="Label3D" type="Label3D" parent="ControlRoom/Templates/T_CenterLeft_edgewisegauge6/Label9" unique_id=1171347249]
+transform = Transform3D(-0.032, 4.83187e-09, 2.11208e-16, 0, -1.39876e-09, 0.032, 4.83187e-09, 0.032, 1.39876e-09, 6.3297617e-10, 0.0010400001, 0.0041919993)
+modulate = Color(0, 0, 0, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "GENERATOR PARAMETERS"
+vertical_alignment = 0
+
 [node name="T_CenterLeft_edgewisegauge4" parent="ControlRoom/Templates" unique_id=924072920 instance=ExtResource("18_8j1ou")]
-transform = Transform3D(-1, 0, 0, 0, 0.36918, -0.929358, 0, -0.929358, -0.36918, -1.1546444, 0.44668102, 0.22011857)
+transform = Transform3D(-1, 0, 0, 0, 0.36918, -0.929358, 0, -0.929358, -0.36918, -1.2386436, 0.44668102, 0.22011948)
 expression = "MainTurbine.getRpmTarget()"
 minValue = 1790.0
 maxValue = 1810.0
@@ -4382,7 +4428,7 @@ unit = "RPM"
 previewValue = 1800.0
 
 [node name="T_CenterLeft_edgewisegauge5" parent="ControlRoom/Templates" unique_id=881776369 instance=ExtResource("18_8j1ou")]
-transform = Transform3D(-1, 0, 0, 0, 0.36918, -0.929358, 0, -0.929358, -0.36918, -1.1186444, 0.44668102, 0.22011857)
+transform = Transform3D(-1, 0, 0, 0, 0.36918, -0.929358, 0, -0.929358, -0.36918, -1.2026443, 0.44668102, 0.22011948)
 expression = "MainTurbine.getRpmTarget()"
 maxValue = 1900.0
 majorStep = 200.0
@@ -4390,8 +4436,88 @@ minorDivisions = 4
 unit = "RPM"
 previewValue = 1800.0
 
+[node name="T_CenterLeft_edgewisegauge8" parent="ControlRoom/Templates" unique_id=93407145 instance=ExtResource("18_8j1ou")]
+transform = Transform3D(-1, 0, 0, 0, 0.36918, -0.929358, 0, -0.929358, -0.36918, -0.6906433, 0.44668102, 0.22011948)
+expression = "BPVA.getPosition() * 100.0"
+majorStep = 10.0
+minorDivisions = 4
+unit = "%"
+previewValue = 1800.0
+
+[node name="Label12" type="CSGBox3D" parent="ControlRoom/Templates/T_CenterLeft_edgewisegauge8" unique_id=24573806]
+transform = Transform3D(-0.9999999, 0, 8.742285e-08, 0, 0.9999999, 0, -8.742277e-08, 0, -1.0000008, 0, 0.103999995, 0.07800007)
+size = Vector3(0.028, 0.001, 0.01)
+material = SubResource("StandardMaterial3D_xlvrw")
+
+[node name="Label3D" type="Label3D" parent="ControlRoom/Templates/T_CenterLeft_edgewisegauge8/Label12" unique_id=2078181337]
+transform = Transform3D(-0.032, 4.83187e-09, 2.11208e-16, 0, -1.39876e-09, 0.032, 4.83187e-09, 0.032, 1.39876e-09, 5.55666e-10, 0.00104, 0.00368)
+modulate = Color(0, 0, 0, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "A"
+vertical_alignment = 0
+
+[node name="T_CenterLeft_edgewisegauge9" parent="ControlRoom/Templates" unique_id=1995656716 instance=ExtResource("18_8j1ou")]
+transform = Transform3D(-1, 0, 0, 0, 0.36918, -0.929358, 0, -0.929358, -0.36918, -0.7266426, 0.44668102, 0.22011948)
+expression = "BPVB.getPosition() * 100.0"
+majorStep = 10.0
+minorDivisions = 4
+unit = "%"
+previewValue = 1800.0
+
+[node name="Label12" type="CSGBox3D" parent="ControlRoom/Templates/T_CenterLeft_edgewisegauge9" unique_id=1365159309]
+transform = Transform3D(-0.9999999, 0, 8.742285e-08, 0, 0.9999999, 0, -8.742277e-08, 0, -1.0000008, 0, 0.103999995, 0.07800007)
+size = Vector3(0.028, 0.001, 0.01)
+material = SubResource("StandardMaterial3D_xlvrw")
+
+[node name="Label3D" type="Label3D" parent="ControlRoom/Templates/T_CenterLeft_edgewisegauge9/Label12" unique_id=1613081633]
+transform = Transform3D(-0.032, 4.83187e-09, 2.11208e-16, 0, -1.39876e-09, 0.032, 4.83187e-09, 0.032, 1.39876e-09, 5.55666e-10, 0.00104, 0.00368)
+modulate = Color(0, 0, 0, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "B"
+vertical_alignment = 0
+
+[node name="T_CenterLeft_edgewisegauge10" parent="ControlRoom/Templates" unique_id=1193705654 instance=ExtResource("18_8j1ou")]
+transform = Transform3D(-1, 0, 0, 0, 0.36918, -0.929358, 0, -0.929358, -0.36918, -0.7626419, 0.44668102, 0.22011948)
+expression = "BPVC.getPosition() * 100.0"
+majorStep = 10.0
+minorDivisions = 4
+unit = "%"
+previewValue = 1800.0
+
+[node name="Label12" type="CSGBox3D" parent="ControlRoom/Templates/T_CenterLeft_edgewisegauge10" unique_id=1565981788]
+transform = Transform3D(-0.9999999, 0, 8.742285e-08, 0, 0.9999999, 0, -8.742277e-08, 0, -1.0000008, 0, 0.103999995, 0.07800007)
+size = Vector3(0.028, 0.001, 0.01)
+material = SubResource("StandardMaterial3D_xlvrw")
+
+[node name="Label3D" type="Label3D" parent="ControlRoom/Templates/T_CenterLeft_edgewisegauge10/Label12" unique_id=2127790670]
+transform = Transform3D(-0.032, 4.83187e-09, 2.11208e-16, 0, -1.39876e-09, 0.032, 4.83187e-09, 0.032, 1.39876e-09, 5.55666e-10, 0.00104, 0.00368)
+modulate = Color(0, 0, 0, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "C"
+vertical_alignment = 0
+
+[node name="T_CenterLeft_edgewisegauge11" parent="ControlRoom/Templates" unique_id=1006620845 instance=ExtResource("18_8j1ou")]
+transform = Transform3D(-1, 0, 0, 0, 0.36918, -0.929358, 0, -0.929358, -0.36918, -0.798645, 0.44668102, 0.22011948)
+expression = "BPVD.getPosition() * 100.0"
+majorStep = 10.0
+minorDivisions = 4
+unit = "%"
+previewValue = 1800.0
+
+[node name="Label12" type="CSGBox3D" parent="ControlRoom/Templates/T_CenterLeft_edgewisegauge11" unique_id=626126859]
+transform = Transform3D(-0.9999999, 0, 8.742285e-08, 0, 0.9999999, 0, -8.742277e-08, 0, -1.0000008, 0, 0.103999995, 0.07800007)
+size = Vector3(0.028, 0.001, 0.01)
+material = SubResource("StandardMaterial3D_xlvrw")
+
+[node name="Label3D" type="Label3D" parent="ControlRoom/Templates/T_CenterLeft_edgewisegauge11/Label12" unique_id=144681034]
+transform = Transform3D(-0.032, 4.83187e-09, 2.11208e-16, 0, -1.39876e-09, 0.032, 4.83187e-09, 0.032, 1.39876e-09, 5.55666e-10, 0.00104, 0.00368)
+modulate = Color(0, 0, 0, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "D"
+vertical_alignment = 0
+
 [node name="T_CenterLeft_sbm" parent="ControlRoom/Templates" unique_id=2064888036 instance=ExtResource("21_302uq")]
-transform = Transform3D(-1, 0, 0, 0, 0.969121, -0.246585, 0, -0.246585, -0.969121, -1.3878517, 0.13422489, -0.10825729)
+transform = Transform3D(-1, 0, 0, 0, 0.969121, -0.246585, 0, -0.246585, -0.969121, -1.53685, 0.10118294, -0.23812103)
 breakerName = "GeneratorSyncBreaker"
 equipmentTag = "Generator Synchronizaition Breaker"
 description = "Ties the Main Generator to the grid
@@ -4429,10 +4555,10 @@ transform = Transform3D(-1, 0, 0, 0, 0.969121, -0.246585, 0, -0.246585, -0.96912
 breakerName = "Accel32x"
 
 [node name="T_CenterLeft_valvecontrol" parent="ControlRoom/Templates" unique_id=779371244 instance=ExtResource("17_iss77")]
-transform = Transform3D(0, 0, -1, 0.246585, 0.969121, 0, 0.969121, -0.246585, 0, -1.077622, 0.108161375, -0.21069162)
-breakerName = "TurbineStopValve"
-equipmentTag = "Turbine Stop Valve"
-description = "First valve to the turbine."
+transform = Transform3D(0, 0, -1, 0.246585, 0.969121, 0, 0.969121, -0.246585, 0, -1.2266197, 0.10816097, -0.21069336)
+breakerName = "TurbineControlValve"
+equipmentTag = "Turbine Control Valve"
+description = "Contrl Valve of the turbine, holds in between positions."
 
 [node name="Label2" type="CSGBox3D" parent="ControlRoom/Templates/T_CenterLeft_valvecontrol" unique_id=1677077145]
 transform = Transform3D(-2.98023e-08, -2.98023e-08, 1, -1.49012e-08, 1, -1.49012e-08, -1, -1.49012e-08, 5.96046e-08, 0.0326576, 0.000501633, -0.000205994)
@@ -4443,7 +4569,7 @@ material = SubResource("StandardMaterial3D_xlvrw")
 transform = Transform3D(-0.032, 4.83187e-09, 2.11208e-16, 0, -1.39876e-09, 0.032, 4.83187e-09, 0.032, 1.39876e-09, 1.15965e-09, 0.00104, 0.00768)
 modulate = Color(0, 0, 0, 1)
 outline_modulate = Color(0, 0, 0, 0)
-text = "STOP
+text = "CONTROL
 VALVE"
 vertical_alignment = 0
 
@@ -4451,14 +4577,44 @@ vertical_alignment = 0
 transform = Transform3D(-0.022, 3.32191e-09, 1.45205e-16, 0, -9.61651e-10, 0.022, 3.32191e-09, 0.022, 9.61651e-10, 0.0312968, 0.00104, -0.00414001)
 modulate = Color(0, 0, 0, 1)
 outline_modulate = Color(0, 0, 0, 0)
-text = "V-800"
+text = "V-801"
 horizontal_alignment = 0
 
 [node name="pilotlamp" parent="ControlRoom/Templates/T_CenterLeft_valvecontrol" unique_id=56328291 instance=ExtResource("18_iss77")]
 transform = Transform3D(-2.98023e-08, 0, -1, 0, 1, 1.49012e-08, 1, -7.45058e-09, -5.96046e-08, 0.0149994, 0.00388336, 1.90735e-06)
-floatCondition = "V_203.getPosition()"
+floatCondition = "TurbineControlValve.getPosition()"
 
-[node name="T_CenterLeft_valvecontrol2" parent="ControlRoom/Templates" unique_id=1190550075 instance=ExtResource("17_iss77")]
+[node name="T_CenterLeft_valvecontrol3" parent="ControlRoom/Templates" unique_id=1190550075 instance=ExtResource("17_iss77")]
+transform = Transform3D(0, 0, -1, 0.246585, 0.969121, 0, 0.969121, -0.246585, 0, -1.2266197, 0.09188652, -0.2746544)
+breakerName = "TurbineStopValve"
+equipmentTag = "Turbine Stop Valve"
+description = "First valve to the turbine."
+
+[node name="Label2" type="CSGBox3D" parent="ControlRoom/Templates/T_CenterLeft_valvecontrol3" unique_id=318702727]
+transform = Transform3D(-2.98023e-08, -2.98023e-08, 1, -1.49012e-08, 1, -1.49012e-08, -1, -1.49012e-08, 5.96046e-08, 0.0326576, 0.000501633, -0.000205994)
+size = Vector3(0.065, 0.001, 0.015)
+material = SubResource("StandardMaterial3D_xlvrw")
+
+[node name="Label3D" type="Label3D" parent="ControlRoom/Templates/T_CenterLeft_valvecontrol3/Label2" unique_id=16980172]
+transform = Transform3D(-0.032, 4.83187e-09, 2.11208e-16, 0, -1.39876e-09, 0.032, 4.83187e-09, 0.032, 1.39876e-09, 1.15965e-09, 0.00104, 0.00768)
+modulate = Color(0, 0, 0, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "STOP
+VALVE"
+vertical_alignment = 0
+
+[node name="Label3D2" type="Label3D" parent="ControlRoom/Templates/T_CenterLeft_valvecontrol3/Label2" unique_id=1093733411]
+transform = Transform3D(-0.022, 3.32191e-09, 1.45205e-16, 0, -9.61651e-10, 0.022, 3.32191e-09, 0.022, 9.61651e-10, 0.0312968, 0.00104, -0.00414001)
+modulate = Color(0, 0, 0, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "V-800"
+horizontal_alignment = 0
+
+[node name="pilotlamp" parent="ControlRoom/Templates/T_CenterLeft_valvecontrol3" unique_id=730705 instance=ExtResource("18_iss77")]
+transform = Transform3D(-2.98023e-08, 0, -1, 0, 1, 1.49012e-08, 1, -7.45058e-09, -5.96046e-08, 0.0149994, 0.00388336, 1.90735e-06)
+floatCondition = "TurbineStopValve.getPosition()"
+
+[node name="T_CenterLeft_valvecontrol2" parent="ControlRoom/Templates" unique_id=993271706 instance=ExtResource("17_iss77")]
 transform = Transform3D(0, 0, -1, 0.246585, 0.969121, 0, 0.969121, -0.246585, 0, 0.25937802, 0.1323267, -0.11571776)
 breakerName = "TurbineControlValve"
 
@@ -4486,7 +4642,7 @@ transform = Transform3D(-1, 0, 0, 0, 0.969121, -0.246585, 0, -0.246585, -0.96912
 breakerName = "TFMagnetTripRelay"
 
 [node name="T_CenterLeft_16mm_pushbutton6" parent="ControlRoom/Templates" unique_id=1427436941 instance=ExtResource("11_fy5k1")]
-transform = Transform3D(0, 0, -1, 0.246585, 0.969121, 0, 0.969121, -0.246585, 0, -1.0776213, 0.13577938, -0.10214996)
+transform = Transform3D(0, 0, -1, 0.246585, 0.969121, 0, 0.969121, -0.246585, 0, -1.2266197, 0.13577938, -0.10214996)
 breakerName = "TurbineStopButton"
 equipmentTag = "RPM to 0"
 description = "Sets the Main Turbine RPM setpoint to 0"
@@ -4503,8 +4659,27 @@ outline_modulate = Color(0, 0, 0, 0)
 text = "STOP"
 vertical_alignment = 0
 
+[node name="T_CenterLeft_16mm_pushbutton7" parent="ControlRoom/Templates" unique_id=523550063 instance=ExtResource("11_fy5k1")]
+transform = Transform3D(0, 0, -1, 0.246585, 0.969121, 0, 0.969121, -0.246585, 0, -1.4296188, 0.09558582, -0.26011658)
+breakerName = "SynchroscopeBreaker"
+equipmentTag = "Enable Synchroscope"
+description = "Allows the synchroscope to spin and the sync light to function"
+
+[node name="Label2" type="CSGBox3D" parent="ControlRoom/Templates/T_CenterLeft_16mm_pushbutton7" unique_id=2038394184]
+transform = Transform3D(-2.98023e-08, -2.98023e-08, 1, -1.49012e-08, 1, -1.49012e-08, -1, -1.49012e-08, 5.96046e-08, 0.0176544, 0.000499725, -0.000205994)
+size = Vector3(0.065, 0.001, 0.015)
+material = SubResource("StandardMaterial3D_xlvrw")
+
+[node name="Label3D" type="Label3D" parent="ControlRoom/Templates/T_CenterLeft_16mm_pushbutton7/Label2" unique_id=1724489168]
+transform = Transform3D(-0.032, 4.83187e-09, 2.11208e-16, 0, -1.39876e-09, 0.032, 4.83187e-09, 0.032, 1.39876e-09, 1.15965e-09, 0.00104, 0.00768)
+modulate = Color(0, 0, 0, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "SYNCHROSCOPE
+ENABLE"
+vertical_alignment = 0
+
 [node name="T_CenterLeft_16mm_pushbutton2" parent="ControlRoom/Templates" unique_id=1095240945 instance=ExtResource("11_fy5k1")]
-transform = Transform3D(0, 0, -1, 0.246585, 0.969121, 0, 0.969121, -0.246585, 0, -1.1196213, 0.13577938, -0.10214996)
+transform = Transform3D(0, 0, -1, 0.246585, 0.969121, 0, 0.969121, -0.246585, 0, -1.2686195, 0.13577938, -0.10214996)
 breakerName = "Turbine500Button"
 equipmentTag = "RPM to 500"
 description = "Sets the Main Turbine RPM setpoint to 500"
@@ -4522,7 +4697,7 @@ text = "500"
 vertical_alignment = 0
 
 [node name="Label2" type="CSGBox3D" parent="ControlRoom/Templates" unique_id=1124998637]
-transform = Transform3D(0.9999998, 0, 4.371139e-08, 0, 0.969121, 0.24658504, -4.4703484e-08, -0.24658498, 0.96912116, -1.1266212, 0.1404645, -0.08373666)
+transform = Transform3D(0.9999998, 0, 4.371139e-08, 0, 0.969121, 0.24658504, -4.4703484e-08, -0.24658498, 0.96912116, -1.2756195, 0.14046478, -0.08373642)
 size = Vector3(0.065, 0.001, 0.015)
 material = SubResource("StandardMaterial3D_xlvrw")
 
@@ -4535,7 +4710,7 @@ SELECTION"
 vertical_alignment = 0
 
 [node name="T_CenterLeft_16mm_pushbutton3" parent="ControlRoom/Templates" unique_id=592555999 instance=ExtResource("11_fy5k1")]
-transform = Transform3D(0, 0, -1, 0.246585, 0.969121, 0, 0.969121, -0.246585, 0, -1.1406212, 0.13577938, -0.10214996)
+transform = Transform3D(0, 0, -1, 0.246585, 0.969121, 0, 0.969121, -0.246585, 0, -1.2896194, 0.13577938, -0.10214996)
 breakerName = "Turbine1000Button"
 equipmentTag = "RPM to 1000"
 description = "Sets the Main Turbine RPM setpoint to 1000"
@@ -4553,7 +4728,7 @@ text = "1000"
 vertical_alignment = 0
 
 [node name="T_CenterLeft_16mm_pushbutton4" parent="ControlRoom/Templates" unique_id=1674030693 instance=ExtResource("11_fy5k1")]
-transform = Transform3D(0, 0, -1, 0.246585, 0.969121, 0, 0.969121, -0.246585, 0, -1.1616211, 0.13577938, -0.10214996)
+transform = Transform3D(0, 0, -1, 0.246585, 0.969121, 0, 0.969121, -0.246585, 0, -1.3106194, 0.13577938, -0.10214996)
 breakerName = "Turbine1500Button"
 equipmentTag = "RPM to 1500"
 description = "Sets the Main Turbine RPM setpoint to 1500"
@@ -4571,7 +4746,7 @@ text = "1500"
 vertical_alignment = 0
 
 [node name="T_CenterLeft_16mm_pushbutton5" parent="ControlRoom/Templates" unique_id=730049539 instance=ExtResource("11_fy5k1")]
-transform = Transform3D(0, 0, -1, 0.246585, 0.969121, 0, 0.969121, -0.246585, 0, -1.1816216, 0.13577938, -0.10214996)
+transform = Transform3D(0, 0, -1, 0.246585, 0.969121, 0, 0.969121, -0.246585, 0, -1.3306198, 0.13577938, -0.10214996)
 breakerName = "Turbine1800Button"
 equipmentTag = "RPM to 1800"
 description = "Sets the Main Turbine RPM setpoint to 1800"
@@ -4589,7 +4764,7 @@ text = "1800"
 vertical_alignment = 0
 
 [node name="T_CenterLeft_controller2" parent="ControlRoom/Templates" unique_id=751792108 instance=ExtResource("30_otx46")]
-transform = Transform3D(-1, 0, 4.371139e-08, -1.0778573e-08, 0.969121, -0.246585, -4.2361624e-08, -0.246585, -0.969121, -1.2796211, 0.12802601, -0.100177765)
+transform = Transform3D(-1, 0, 4.371139e-08, -1.0778573e-08, 0.969121, -0.246585, -4.2361624e-08, -0.246585, -0.969121, -1.4286194, 0.116683096, -0.14475733)
 controllerName = "TurbineController"
 maxValue = 200.0
 majorStep = 20.0
@@ -4619,12 +4794,147 @@ outline_modulate = Color(0, 0, 0, 0)
 text = "C-MTG"
 horizontal_alignment = 0
 
+[node name="T_CenterLeft_controller3" parent="ControlRoom/Templates" unique_id=931006048 instance=ExtResource("30_otx46")]
+transform = Transform3D(-1, 0, 4.371139e-08, -1.0778573e-08, 0.969121, -0.246585, -4.2361624e-08, -0.246585, -0.969121, -0.72661936, 0.13024528, -0.09145564)
+controllerName = "BPVAController"
+maxValue = 1.0
+majorStep = 0.1
+minorDivisions = 4
+unit = "POSITION"
+equipmentTag = "Bypass Valve Controller"
+description = "Controls the Valve Position of the Bypass Valve "
+
+[node name="Label2" type="CSGBox3D" parent="ControlRoom/Templates/T_CenterLeft_controller3" unique_id=995135429]
+transform = Transform3D(-1, -2.23517e-08, 2.98023e-08, -1.49012e-08, 1, -1.49012e-08, 5.96046e-08, 1.49012e-08, -1, 1.90735e-06, 0.0164413, -0.0649986)
+size = Vector3(0.065, 0.001, 0.015)
+material = SubResource("StandardMaterial3D_xlvrw")
+
+[node name="Label3D" type="Label3D" parent="ControlRoom/Templates/T_CenterLeft_controller3/Label2" unique_id=1488185389]
+transform = Transform3D(-0.032, 4.83187e-09, 2.11208e-16, 0, -1.39876e-09, 0.032, 4.83187e-09, 0.032, 1.39876e-09, 1.15965e-09, 0.00104, 0.00768)
+modulate = Color(0, 0, 0, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "BYPASS VALVE
+A"
+vertical_alignment = 0
+
+[node name="Label3D2" type="Label3D" parent="ControlRoom/Templates/T_CenterLeft_controller3/Label2" unique_id=1715945464]
+transform = Transform3D(-0.022, 3.32191e-09, 1.45205e-16, 0, -9.61651e-10, 0.022, 3.32191e-09, 0.022, 9.61651e-10, 0.0312968, 0.00104, -0.00414001)
+modulate = Color(0, 0, 0, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "C-BPVA"
+horizontal_alignment = 0
+
+[node name="T_CenterLeft_controller4" parent="ControlRoom/Templates" unique_id=749514138 instance=ExtResource("30_otx46")]
+transform = Transform3D(-1, 0, 4.371139e-08, -1.0778573e-08, 0.969121, -0.246585, -4.2361624e-08, -0.246585, -0.969121, -0.79661936, 0.13024528, -0.09145564)
+controllerName = "BPVBController"
+maxValue = 1.0
+majorStep = 0.1
+minorDivisions = 4
+unit = "POSITION"
+equipmentTag = "Bypass Valve Controller"
+description = "Controls the Valve Position of the Bypass Valve "
+
+[node name="Label2" type="CSGBox3D" parent="ControlRoom/Templates/T_CenterLeft_controller4" unique_id=909454454]
+transform = Transform3D(-1, -2.23517e-08, 2.98023e-08, -1.49012e-08, 1, -1.49012e-08, 5.96046e-08, 1.49012e-08, -1, 1.90735e-06, 0.0164413, -0.0649986)
+size = Vector3(0.065, 0.001, 0.015)
+material = SubResource("StandardMaterial3D_xlvrw")
+
+[node name="Label3D" type="Label3D" parent="ControlRoom/Templates/T_CenterLeft_controller4/Label2" unique_id=1056835319]
+transform = Transform3D(-0.032, 4.83187e-09, 2.11208e-16, 0, -1.39876e-09, 0.032, 4.83187e-09, 0.032, 1.39876e-09, 1.15965e-09, 0.00104, 0.00768)
+modulate = Color(0, 0, 0, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "BYPASS VALVE
+B"
+vertical_alignment = 0
+
+[node name="Label3D2" type="Label3D" parent="ControlRoom/Templates/T_CenterLeft_controller4/Label2" unique_id=63400333]
+transform = Transform3D(-0.022, 3.32191e-09, 1.45205e-16, 0, -9.61651e-10, 0.022, 3.32191e-09, 0.022, 9.61651e-10, 0.0312968, 0.00104, -0.00414001)
+modulate = Color(0, 0, 0, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "C-BPVB"
+horizontal_alignment = 0
+
+[node name="T_CenterLeft_controller5" parent="ControlRoom/Templates" unique_id=871437964 instance=ExtResource("30_otx46")]
+transform = Transform3D(-1, 0, 4.371139e-08, -1.0778573e-08, 0.969121, -0.246585, -4.2361624e-08, -0.246585, -0.969121, -0.86661935, 0.13024528, -0.09145564)
+controllerName = "BPVCController"
+maxValue = 1.0
+majorStep = 0.1
+minorDivisions = 4
+unit = "POSITION"
+equipmentTag = "Bypass Valve Controller"
+description = "Controls the Valve Position of the Bypass Valve "
+
+[node name="Label2" type="CSGBox3D" parent="ControlRoom/Templates/T_CenterLeft_controller5" unique_id=1466584253]
+transform = Transform3D(-1, -2.23517e-08, 2.98023e-08, -1.49012e-08, 1, -1.49012e-08, 5.96046e-08, 1.49012e-08, -1, 1.90735e-06, 0.0164413, -0.0649986)
+size = Vector3(0.065, 0.001, 0.015)
+material = SubResource("StandardMaterial3D_xlvrw")
+
+[node name="Label3D" type="Label3D" parent="ControlRoom/Templates/T_CenterLeft_controller5/Label2" unique_id=565732675]
+transform = Transform3D(-0.032, 4.83187e-09, 2.11208e-16, 0, -1.39876e-09, 0.032, 4.83187e-09, 0.032, 1.39876e-09, 1.15965e-09, 0.00104, 0.00768)
+modulate = Color(0, 0, 0, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "BYPASS VALVE
+C"
+vertical_alignment = 0
+
+[node name="Label3D2" type="Label3D" parent="ControlRoom/Templates/T_CenterLeft_controller5/Label2" unique_id=860712377]
+transform = Transform3D(-0.022, 3.32191e-09, 1.45205e-16, 0, -9.61651e-10, 0.022, 3.32191e-09, 0.022, 9.61651e-10, 0.0312968, 0.00104, -0.00414001)
+modulate = Color(0, 0, 0, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "C-BPVC"
+horizontal_alignment = 0
+
+[node name="T_CenterLeft_controller6" parent="ControlRoom/Templates" unique_id=162555227 instance=ExtResource("30_otx46")]
+transform = Transform3D(-1, 0, 4.371139e-08, -1.0778573e-08, 0.969121, -0.246585, -4.2361624e-08, -0.246585, -0.969121, -0.93661934, 0.13024528, -0.09145564)
+controllerName = "BPVDController"
+maxValue = 1.0
+majorStep = 0.1
+minorDivisions = 4
+unit = "POSITION"
+equipmentTag = "Bypass Valve Controller"
+description = "Controls the Valve Position of the Bypass Valve "
+
+[node name="Label2" type="CSGBox3D" parent="ControlRoom/Templates/T_CenterLeft_controller6" unique_id=1041527076]
+transform = Transform3D(-1, -2.23517e-08, 2.98023e-08, -1.49012e-08, 1, -1.49012e-08, 5.96046e-08, 1.49012e-08, -1, 1.90735e-06, 0.0164413, -0.0649986)
+size = Vector3(0.065, 0.001, 0.015)
+material = SubResource("StandardMaterial3D_xlvrw")
+
+[node name="Label3D" type="Label3D" parent="ControlRoom/Templates/T_CenterLeft_controller6/Label2" unique_id=1538853019]
+transform = Transform3D(-0.032, 4.83187e-09, 2.11208e-16, 0, -1.39876e-09, 0.032, 4.83187e-09, 0.032, 1.39876e-09, 1.15965e-09, 0.00104, 0.00768)
+modulate = Color(0, 0, 0, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "BYPASS VALVE
+D"
+vertical_alignment = 0
+
+[node name="Label3D2" type="Label3D" parent="ControlRoom/Templates/T_CenterLeft_controller6/Label2" unique_id=1036420160]
+transform = Transform3D(-0.022, 3.32191e-09, 1.45205e-16, 0, -9.61651e-10, 0.022, 3.32191e-09, 0.022, 9.61651e-10, 0.0312968, 0.00104, -0.00414001)
+modulate = Color(0, 0, 0, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "C-BPVD"
+horizontal_alignment = 0
+
 [node name="T_CenterLeft_16mm_round_pushbutton" parent="ControlRoom/Templates" unique_id=999201569 instance=ExtResource("26_pou65")]
-transform = Transform3D(0, 0, -1, 0.246585, 0.969121, 0, 0.969121, -0.246585, 0, -1.2696196, 0.112658344, -0.19738865)
+transform = Transform3D(0, 0, -1, 0.246585, 0.969121, 0, 0.969121, -0.246585, 0, -1.535617, 0.13707042, -0.10144473)
 breakerName = "TurbineResetButton"
+equipmentTag = "Turbine Trip Reset"
+description = "Resets an active Main Turbine trip"
+
+[node name="Label2" type="CSGBox3D" parent="ControlRoom/Templates/T_CenterLeft_16mm_round_pushbutton" unique_id=94824345]
+transform = Transform3D(-2.98023e-08, -1.49012e-08, 1, 0, 1, 0, -1, -1.49012e-08, 5.96046e-08, 0.0226555, -0.000577927, -0.000352859)
+size = Vector3(0.065, 0.001, 0.015)
+material = SubResource("StandardMaterial3D_xlvrw")
+
+[node name="Label3D" type="Label3D" parent="ControlRoom/Templates/T_CenterLeft_16mm_round_pushbutton/Label2" unique_id=819097572]
+transform = Transform3D(-0.032, 4.83187e-09, 2.11208e-16, 0, -1.39876e-09, 0.032, 4.83187e-09, 0.032, 1.39876e-09, 1.15965e-09, 0.00104, 0.00768)
+modulate = Color(0, 0, 0, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "TURBINE TRIP
+RESET"
+vertical_alignment = 0
 
 [node name="T_CenterLeft_16mm_round_pushbutton7" parent="ControlRoom/Templates" unique_id=1554447329 instance=ExtResource("26_pou65")]
-transform = Transform3D(0, 0, -1, 0.246585, 0.969121, 0, 0.969121, -0.246585, 0, -1.166621, 0.11199373, -0.19717371)
+transform = Transform3D(0, 0, -1, 0.246585, 0.969121, 0, 0.969121, -0.246585, 0, -1.3126221, 0.11199379, -0.19717407)
 breakerName = "TurbineSpeedLowerButton"
 buttonColor = Color(0.9843137, 0.9843137, 0.9843137, 1)
 equipmentTag = "RPM Lower"
@@ -4643,7 +4953,7 @@ text = "LOWER"
 vertical_alignment = 0
 
 [node name="T_CenterLeft_16mm_round_pushbutton8" parent="ControlRoom/Templates" unique_id=1164512000 instance=ExtResource("26_pou65")]
-transform = Transform3D(0, 0, -1, 0.246585, 0.969121, 0, 0.969121, -0.246585, 0, -1.1866214, 0.11199373, -0.19717371)
+transform = Transform3D(0, 0, -1, 0.246585, 0.969121, 0, 0.969121, -0.246585, 0, -1.3386192, 0.11199379, -0.19717407)
 breakerName = "TurbineSpeedRaiseButton"
 buttonColor = Color(0.9823597, 0.9823597, 0.9823597, 1)
 equipmentTag = "RPM Raise"
@@ -4662,9 +4972,30 @@ text = "raise"
 vertical_alignment = 0
 
 [node name="T_CenterLeft_16mm_round_pushbutton6" parent="ControlRoom/Templates" unique_id=1970327343 instance=ExtResource("26_pou65")]
-transform = Transform3D(0, 0, -1, 0.246585, 0.969121, 0, 0.969121, -0.246585, 0, -1.2906195, 0.112658344, -0.19738865)
+transform = Transform3D(0, 0, -1, 0.246585, 0.969121, 0, 0.969121, -0.246585, 0, -1.6136173, 0.13608408, -0.1053212)
 breakerName = "TurbineTripButton"
 buttonColor = Color(1, 0.26666668, 0.38039216, 1)
+equipmentTag = "Turbine Trip Initiate"
+description = "Initiates a Main Turbine Trip"
+
+[node name="shroud" parent="ControlRoom/Templates/T_CenterLeft_16mm_round_pushbutton6" unique_id=1242966222 instance=ExtResource("34_jipse")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, 0)
+equipmentTag = "Turbine Trip Button Shroud"
+description = "Shroud for the Turbine Trip Pushbutton to prevent accidental presses
+Lift this before pressing the Turbine Trip button"
+
+[node name="Label2" type="CSGBox3D" parent="ControlRoom/Templates/T_CenterLeft_16mm_round_pushbutton6" unique_id=239811932]
+transform = Transform3D(-2.98023e-08, -1.49012e-08, 1, 0, 1, 0, -1, -1.49012e-08, 5.96046e-08, 0.0266555, -0.000577927, -0.00035285877)
+size = Vector3(0.065, 0.001, 0.015)
+material = SubResource("StandardMaterial3D_xlvrw")
+
+[node name="Label3D" type="Label3D" parent="ControlRoom/Templates/T_CenterLeft_16mm_round_pushbutton6/Label2" unique_id=665649875]
+transform = Transform3D(-0.032, 4.83187e-09, 2.11208e-16, 0, -1.39876e-09, 0.032, 4.83187e-09, 0.032, 1.39876e-09, 1.15965e-09, 0.00104, 0.00768)
+modulate = Color(0, 0, 0, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "TURBINE TRIP
+INITIATE"
+vertical_alignment = 0
 
 [node name="T_CenterLeft_16mm_round_pushbutton2" parent="ControlRoom/Templates" unique_id=827205523 instance=ExtResource("26_pou65")]
 transform = Transform3D(0, 0, -1, 0.246585, 0.969121, 0, 0.969121, -0.246585, 0, -0.564621, 0.1318922, -0.12179947)
@@ -4709,7 +5040,7 @@ transform = Transform3D(0, 0, -1, 0.246585, 0.969121, 0, 0.969121, -0.246585, 0,
 condition = "K13B.isClosed()"
 
 [node name="Label3" type="CSGBox3D" parent="ControlRoom/Templates" unique_id=489072925]
-transform = Transform3D(0.9999998, 0, 4.371139e-08, 0, 0.969121, 0.24658504, -4.4703484e-08, -0.24658498, 0.96912116, -1.1766212, 0.11629917, -0.17871054)
+transform = Transform3D(0.9999998, 0, 4.371139e-08, 0, 0.969121, 0.24658504, -4.4703484e-08, -0.24658498, 0.96912116, -1.3256187, 0.11629963, -0.17871094)
 size = Vector3(0.065, 0.001, 0.015)
 material = SubResource("StandardMaterial3D_xlvrw")
 
@@ -5338,6 +5669,13 @@ transform = Transform3D(-1, -8.74228e-08, 0, 3.41588e-08, -0.390731, -0.920505, 
 label = "RPS B
 TRIP"
 condition = "K14B.isOpen()"
+litColor = Color(0.9019608, 0.18039216, 0.24705882, 1)
+
+[node name="annunciator9" parent="ControlRoom/AnnunciatorCenter" unique_id=1714593679 instance=ExtResource("10_fy5k1")]
+transform = Transform3D(-1, -8.74228e-08, 0, 3.41588e-08, -0.390731, -0.920505, 8.04731e-08, -0.920505, 0.390731, 2.2626498, 0.07649149, -0.020202398)
+label = "MAIN TURBINE
+TRIP"
+condition = "MainTurbine.getTripped()"
 litColor = Color(0.9019608, 0.18039216, 0.24705882, 1)
 
 [node name="annunciator6" parent="ControlRoom/AnnunciatorCenter" unique_id=1748028701 instance=ExtResource("10_fy5k1")]

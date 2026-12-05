@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://dx80gn2kde06e"]
+
+[ext_resource type="PackedScene" uid="uid://5qim814bhchh" path="res://blender-models/radialgauge.blend" id="1_e7t1r"]
+[ext_resource type="Script" uid="uid://cb0ymck2wpiem" path="res://synchroscope.gd" id="2_ro44u"]
+
+[node name="radialgauge" unique_id=2037909020 instance=ExtResource("1_e7t1r")]
+
+[node name="Needle" parent="." index="4" unique_id=1117052714]
+script = ExtResource("2_ro44u")

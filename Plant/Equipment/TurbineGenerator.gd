@@ -56,8 +56,6 @@ var motoringT: float = 0.0
 var tripReason: String = ""
 
 var _lastPidMode: int = 0
-var _resumeAuto: bool = false
-var _loadInit: bool = false
 
 const MODE_LOAD = 2
 const MODE_GOV_SPEED = 3
@@ -133,6 +131,9 @@ func getRpmTarget():
 func getRatedRpm():
 	return RATED_RPM
 
+func getTripped():
+	return tripped
+
 func getMw():
 	return pElec / 1.0e6
 
@@ -181,20 +182,13 @@ func _supervise(dt):
 	# setpoint, and slam the governor shut on OPC.
 	var mode = MODE_LOAD if synchronized else MODE_GOV_SPEED
 	if mode != _lastPidMode:
-		# one tick in manual so the controller starts from where the valve already is
+		# bumpless transfer: controller picks up from where the valve already is
 		_lastPidMode = mode
-		_resumeAuto = controlController.auto
-		controlController.setManual()
-		_loadInit = mode == MODE_LOAD
-		return
-	if _resumeAuto:
-		_resumeAuto = false
-		controlController.setAuto()
-	if mode == MODE_LOAD:
-		if _loadInit:
-			_loadInit = false
+		controlController.out = controlValve.position
+		controlController._i = controlValve.position
+		if mode == MODE_LOAD:
 			controlController.setpoint = INITIAL_LOAD_MW
-	else:
+	if mode == MODE_GOV_SPEED:
 		controlController.setpoint = governorRef
 	if opc:
 		controlValve.position = 0.0

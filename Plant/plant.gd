@@ -209,6 +209,17 @@ var speedLamps = [false, false, false, false, false] # what the speed radio grou
 const TRIM_RPM = 1.0 # per press
 var TurbineSpeedLowerButton
 
+var BPVA
+var BPVB
+var BPVC
+var BPVD
+var BPVAController
+var BPVBController
+var BPVCController
+var BPVDController
+
+var SynchroscopeBreaker
+
 var BusN
 var GeneratorSyncBreaker
 
@@ -432,6 +443,8 @@ func _ready():
 	links.append(GasPuffingBValve)
 	GasPuffingAController = PIDController.new(GasPuffingAValve, "demand", TerraTokamak, "neScaled", 1, 0.5, 0, 0)
 	GasPuffingBController = PIDController.new(GasPuffingBValve, "demand", TerraTokamak, "neScaled", 1, 0.5, 0, 0)
+	GasPuffingAController.setAuto()
+	GasPuffingBController.setAuto()
 	links.append(GasPuffingAController)
 	links.append(GasPuffingBController)
 	
@@ -605,6 +618,44 @@ func _ready():
 	links.append(MainTurbine) # supervises the controllers, so before them
 	links.append(TurbineController)
 	
+	var BypassLinkA = Link.new(MainSteam, Condenser, 20.0)
+	var BypassLinkB = Link.new(MainSteam, Condenser, 20.0)
+	var BypassLinkC = Link.new(MainSteam, Condenser, 20.0)
+	var BypassLinkD = Link.new(MainSteam, Condenser, 20.0)
+	BypassLinkA.coefficient = 20.0 / sqrt(7.9e6)
+	BypassLinkB.coefficient = 20.0 / sqrt(7.9e6)
+	BypassLinkC.coefficient = 20.0 / sqrt(7.9e6)
+	BypassLinkD.coefficient = 20.0 / sqrt(7.9e6)
+	var BPVSupply = Breaker.new(BusB, null, true)
+	BPVA = MotorOperatedValve.new(BPVSupply, 1.5, true)
+	BPVA.close()
+	BPVB = MotorOperatedValve.new(BPVSupply, 1.5, true)
+	BPVB.close()
+	BPVC = MotorOperatedValve.new(BPVSupply, 1.5, true)
+	BPVC.close()
+	BPVD = MotorOperatedValve.new(BPVSupply, 1.5, true)
+	BPVD.close()
+	BPVAController = PIDController.new(BPVA, "demand", BPVA, "position", 1.0, 0, 0, 0)
+	BPVBController = PIDController.new(BPVB, "demand", BPVB, "position", 1.0, 0, 0, 0)
+	BPVCController = PIDController.new(BPVC, "demand", BPVC, "position", 1.0, 0, 0, 0)
+	BPVDController = PIDController.new(BPVD, "demand", BPVD, "position", 1.0, 0, 0, 0)
+	links.append(BPVA)
+	links.append(BPVAController)
+	BypassLinkA.gates.append(BPVA)
+	links.append(BPVB)
+	links.append(BPVBController)
+	BypassLinkB.gates.append(BPVB)
+	links.append(BPVC)
+	links.append(BPVCController)
+	BypassLinkC.gates.append(BPVC)
+	links.append(BPVD)
+	links.append(BPVDController)
+	BypassLinkD.gates.append(BPVD)
+	links.append(BypassLinkA)
+	links.append(BypassLinkB)
+	links.append(BypassLinkC)
+	links.append(BypassLinkD)
+	
 	TurbineStopButton = Breaker.new(BusB, null, false)
 	Turbine500Button = Breaker.new(BusB, null, false)
 	Turbine1000Button = Breaker.new(BusB, null, false)
@@ -614,6 +665,8 @@ func _ready():
 	TurbineTripButton = Breaker.new(BusB, null, false)
 	TurbineSpeedRaiseButton = Breaker.new(BusB, null, false)
 	TurbineSpeedLowerButton = Breaker.new(BusB, null, false)
+	
+	SynchroscopeBreaker = Breaker.new(BusB, null, false)
 	
 	print("Ready")
 	print(TerraTokamak.MajorRadius)

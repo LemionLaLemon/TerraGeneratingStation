@@ -12,5 +12,5 @@ emission_energy_multiplier = 0.8
 [node name="valvesymbol" unique_id=1134333833 instance=ExtResource("1_ig818")]
 script = ExtResource("2_621t4")
 
-[node name="Cylinder" parent="." index="0" unique_id=1076955190]
+[node name="Cylinder" parent="." index="0" unique_id=1533200606]
 surface_material_override/0 = SubResource("StandardMaterial3D_s1mhl")

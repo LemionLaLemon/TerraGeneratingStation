@@ -20,6 +20,7 @@ enum States {
 @onready var tile = $Cube
 var state = States.Normal
 var expr = Expression.new()
+var firstEval: bool = true
 
 func _ready():
 	$Label.text = label
@@ -36,6 +37,11 @@ func active() -> bool:
 
 func update():
 	var a = active()
+	if firstEval:
+		firstEval = false
+		if a:
+			state = States.Acknowledged
+		return
 	match state:
 		States.Normal:
 			if a:

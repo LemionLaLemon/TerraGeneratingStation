@@ -63,6 +63,7 @@ ambient_light_color = Color(1, 1, 1, 1)
 ambient_light_energy = 1.5
 tonemap_mode = 2
 ssao_enabled = true
+ssao_radius = 0.25
 glow_enabled = true
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_nxogm"]
@@ -5676,7 +5677,6 @@ transform = Transform3D(-1, -8.74228e-08, 0, 3.41588e-08, -0.390731, -0.920505, 
 label = "MAIN TURBINE
 TRIP"
 condition = "MainTurbine.getTripped()"
-litColor = Color(0.9019608, 0.18039216, 0.24705882, 1)
 
 [node name="annunciator6" parent="ControlRoom/AnnunciatorCenter" unique_id=1748028701 instance=ExtResource("10_fy5k1")]
 transform = Transform3D(-1, -8.74228e-08, 0, 3.41588e-08, -0.390731, -0.920505, 8.04731e-08, -0.920505, 0.390731, 4.71265, -0.4389914, 0.19860677)

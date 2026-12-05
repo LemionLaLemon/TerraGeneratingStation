@@ -14,7 +14,7 @@ const OPC_FRAC = 1.03
 const OPC_RESET_FRAC = 1.01
 const TRIP_FRAC = 1.10
 const P_REF = 8.0e6
-const DH_RATED = 850.0e3
+const DH_RATED = 1100.0e3 # J/kg, roughly the isentropic drop from ~7 MPa to condenser
 const EFF = 0.9
 const LOSS_RATED = 0.005
 const H = 4.0
@@ -90,7 +90,7 @@ func canSync():
 	return not tripped and excited and grid != null and grid.energized() and absf(slipHz) < SYNC_SLIP_HZ and absf(deltPhase) < SYNC_PHASE
 
 func commandTrim(delta):
-	if synchronized or tripped:
+	if synchronized:
 		return
 	if speedTarget >= 0.95 * RATED_RPM:
 		speedTarget = clamp(speedTarget + delta, 0.95 * RATED_RPM, 1.05 * RATED_RPM)
@@ -126,6 +126,9 @@ func getPhase():
 
 func getRpm():
 	return rpm
+
+func getRpmTarget():
+	return speedTarget
 
 func getRatedRpm():
 	return RATED_RPM
@@ -208,7 +211,7 @@ func step(dt):
 		_slamValves()
 	else:
 		speedRef = move_toward(speedRef, speedTarget, ACCEL_RPM_S * dt)
-	var pFactor = clamp(steam.getPressure() / P_REF, 0.0, 1.2)
+	var pFactor = 0.8 + 0.2 * clamp(steam.getPressure() / P_REF, 0.0, 1.2) # enthalpy drop only weakly depends on inlet pressure
 	# steam torque is greatest when the rotor is slow and falls off as blade speed rises, so a
 	# stopped rotor still gets pushed and power (torque * speed) goes to zero at standstill
 	var wBlade = clamp(rpm / RATED_RPM, 0.0, 1.0)

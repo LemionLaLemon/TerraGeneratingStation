@@ -585,8 +585,8 @@ func _ready():
 	TurbineControlValveBreaker = Breaker.new(BusB, null, false)
 	TurbineStopValve = MotorOperatedValve.new(TurbineStopValveBreaker, 5.0)
 	TurbineControlValve = MotorOperatedValve.new(TurbineControlValveBreaker, 7.0) # FSAR 10.2.1: 7s full stroke
-	var TurbineLink = Link.new(MainSteam, Condenser, 250.0)
-	TurbineLink.coefficient = 250.0 / sqrt(7.9e6)
+	var TurbineLink = Link.new(MainSteam, Condenser, 300.0)
+	TurbineLink.coefficient = 300.0 / sqrt(7.9e6)
 	TurbineLink.gates.append(TurbineStopValve)
 	TurbineLink.gates.append(TurbineControlValve)
 	MainTurbine = TurbineGenerator.new(MainSteam, TurbineLink)

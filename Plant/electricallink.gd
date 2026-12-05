@@ -2,6 +2,7 @@ class_name ElectricalLink
 extends RefCounted
 
 var ratio: float = 1 # For transformer stuff
+var phaseShift: float = 0.0 # rad, for delta-wye shifts
 var upstream
 var downstream
 var closed = true

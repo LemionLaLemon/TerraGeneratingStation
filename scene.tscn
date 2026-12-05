@@ -207,6 +207,14 @@ paper_label_text = "Divertor Loop Temperature"
 unit_text = "DEG C"
 metadata/_custom_type_script = "uid://doddov2e23i40"
 
+[sub_resource type="Resource" id="Resource_aobm4"]
+script = ExtResource("13_akxrc")
+expression = "MainSteam.getSteamFlow()"
+label_text = "STEAM FLOW"
+paper_label_text = "Steam Header Flow"
+unit_text = "kg/s"
+metadata/_custom_type_script = "uid://doddov2e23i40"
+
 [sub_resource type="Resource" id="Resource_8j1ou"]
 script = ExtResource("13_akxrc")
 expression = "TerraTokamak.getPressure()"
@@ -3152,7 +3160,7 @@ chart_max = 20.0
 
 [node name="VAC_dx1002" parent="ControlRoom/Vacuums" unique_id=771894092 instance=ExtResource("12_5c1cw")]
 transform = Transform3D(-0.935425, 0.138185, -0.325399, -7.45058e-09, 0.920443, 0.390877, 0.353525, 0.365636, -0.861005, 0.87843823, 0.4955084, 0.08670573)
-channels = Array[ExtResource("13_akxrc")]([SubResource("Resource_7842m"), SubResource("Resource_jrtx1")])
+channels = Array[ExtResource("13_akxrc")]([SubResource("Resource_7842m"), SubResource("Resource_jrtx1"), SubResource("Resource_aobm4")])
 dx_ID = "PRIM (GROUP 3)"
 chart_max = 360.0
 
@@ -4280,7 +4288,7 @@ page = ExtResource("13_gu47o")
 updateEvery = 0.25
 
 [node name="T_CenterLeft_dx_1000" parent="ControlRoom/Templates" unique_id=327565034 instance=ExtResource("12_5c1cw")]
-transform = Transform3D(-1, 0, 0, 0, 0.929358, 0.36918, 0, 0.36918, -0.929358, 0.132206, 0.445982, 0.108517)
+transform = Transform3D(-1, 0, 0, 0, 0.929358, 0.36918, 0, 0.36918, -0.929358, 0.539206, 0.445982, 0.108517)
 channels = Array[ExtResource("13_akxrc")]([SubResource("Resource_gu47o"), SubResource("Resource_8hm71"), SubResource("Resource_223my"), SubResource("Resource_1q4c1")])
 dx_ID = "BLSP (GROUP 1)"
 updateEvery = 0.25
@@ -4288,37 +4296,54 @@ chart_max = 5.0
 
 [node name="T_CenterLeft_edgewisegauge" parent="ControlRoom/Templates" unique_id=820510823 instance=ExtResource("18_8j1ou")]
 transform = Transform3D(-1, 0, 0, 0, 0.36918, -0.929358, 0, -0.929358, -0.36918, 0.0263557, 0.407648, 0.204613)
-expression = "TerraTokamak.getPressure() / 10"
-maxValue = 11000.0
-majorStep = 2200.0
-minorDivisions = 10
-unit = "P  a A                x  1  0"
+expression = "MainTurbine.getMw()"
+maxValue = 250.0
+majorStep = 20.0
+minorDivisions = 4
+unit = "MEGAWATTS"
 
-[node name="T_CenterLeft_controller" parent="ControlRoom/Templates" unique_id=1951326200 instance=ExtResource("30_otx46")]
-transform = Transform3D(-1, 0, 0, 0, 0.36918, -0.929358, 0, -0.929358, -0.36918, 0.243355, 0.427047, 0.118145)
-controllerName = "TFMagnetController"
-maxValue = 13000.0
-majorStep = 1000.0
-minorDivisions = 2
-unit = "A  M  P  E  R  E"
+[node name="T_CenterLeft_edgewisegauge2" parent="ControlRoom/Templates" unique_id=1875642747 instance=ExtResource("18_8j1ou")]
+transform = Transform3D(-1, 0, 0, 0, 0.36918, -0.929358, 0, -0.929358, -0.36918, 0.0623557, 0.407648, 0.204613)
+expression = "MainTurbine.getPhase()"
+minValue = -360.0
+maxValue = 360.0
+majorStep = 60.0
+minorDivisions = 6
+unit = "DEGREES"
+
+[node name="T_CenterLeft_edgewisegauge3" parent="ControlRoom/Templates" unique_id=178891529 instance=ExtResource("18_8j1ou")]
+transform = Transform3D(-1, 0, 0, 0, 0.36918, -0.929358, 0, -0.929358, -0.36918, 0.1343557, 0.407648, 0.204613)
+expression = "MainTurbine.getRpm()"
+maxValue = 1900.0
+majorStep = 200.0
+minorDivisions = 4
+unit = "RPM"
 
 [node name="T_CenterLeft_sbm" parent="ControlRoom/Templates" unique_id=2064888036 instance=ExtResource("21_302uq")]
-transform = Transform3D(-1, 0, 0, 0, 0.969121, -0.246585, 0, -0.246585, -0.969121, 0.13015, 0.0856476, -0.299175)
+transform = Transform3D(-1, 0, 0, 0, 0.969121, -0.246585, 0, -0.246585, -0.969121, -0.05684997, 0.13422483, -0.10825815)
+breakerName = "GeneratorSyncBreaker"
+
+[node name="pilotlamp" parent="ControlRoom/Templates/T_CenterLeft_sbm" unique_id=1412853690 instance=ExtResource("18_iss77")]
+transform = Transform3D(1, 0, -1.589321e-08, -7.45058e-09, 1, 2.235178e-08, -1.3909089e-08, -7.4505797e-09, 1, -5.9876095e-07, 0.0062027, -0.04499809)
+condition = "MainTurbine.getSynced()"
+
+[node name="T_CenterLeft_sbm2" parent="ControlRoom/Templates" unique_id=459364116 instance=ExtResource("21_302uq")]
+transform = Transform3D(-1, 0, 0, 0, 0.969121, -0.246585, 0, -0.246585, -0.969121, 0.53415006, 0.13422483, -0.10825815)
 breakerName = "Accel32x"
 
 [node name="T_CenterLeft_valvecontrol" parent="ControlRoom/Templates" unique_id=779371244 instance=ExtResource("17_iss77")]
-transform = Transform3D(0, 0, -1, 0.246585, 0.969121, 0, 0.969121, -0.246585, 0, 0.131378, 0.101257, -0.237827)
-breakerName = "SeparatorRecirculationIsolationValve"
+transform = Transform3D(0, 0, -1, 0.246585, 0.969121, 0, 0.969121, -0.246585, 0, 0.33537802, 0.1323267, -0.11571776)
+breakerName = "TurbineStopValve"
 
-[node name="pilotlamp" parent="ControlRoom/Templates/T_CenterLeft_valvecontrol" unique_id=1443918697 instance=ExtResource("18_iss77")]
-transform = Transform3D(-5.96046e-08, 1.49012e-08, -1, 0, 1, -1.49012e-08, 1, 7.45058e-09, 0, 0.0149994, -0.000312805, 0)
-condition = "SeparatorRecirculationIsolationValve.isOpen()"
+[node name="T_CenterLeft_valvecontrol2" parent="ControlRoom/Templates" unique_id=1190550075 instance=ExtResource("17_iss77")]
+transform = Transform3D(0, 0, -1, 0.246585, 0.969121, 0, 0.969121, -0.246585, 0, 0.25937802, 0.1323267, -0.11571776)
+breakerName = "TurbineControlValve"
 
 [node name="T_CenterLeft_transformer_winding" parent="ControlRoom/Templates" unique_id=646906278 instance=ExtResource("8_73fnb")]
-transform = Transform3D(-1, 0, 0, 0, 0.969121, -0.246585, 0, -0.246585, -0.969121, 0.12838, 0.110381, -0.201969)
+transform = Transform3D(-1, 0, 0, 0, 0.969121, -0.246585, 0, -0.246585, -0.969121, 0.48038003, 0.110381, -0.201969)
 
 [node name="T_CenterLeft_label" type="CSGBox3D" parent="ControlRoom/Templates" unique_id=4539812]
-transform = Transform3D(1, 0, 0, 0, 0.969121, 0.246585, 0, -0.246585, 0.969121, 0.130878, 0.120112, -0.165749)
+transform = Transform3D(1, 0, 0, 0, 0.969121, 0.246585, 0, -0.246585, 0.969121, 0.510878, 0.120112, -0.165749)
 size = Vector3(0.065, 0.001, 0.015)
 material = SubResource("StandardMaterial3D_xlvrw")
 
@@ -4337,18 +4362,57 @@ text = "T-000"
 horizontal_alignment = 0
 
 [node name="T_CenterLeft_collaredbutton" parent="ControlRoom/Templates" unique_id=8551900 instance=ExtResource("25_xb05w")]
-transform = Transform3D(-1, 0, 0, 0, 0.969121, -0.246585, 0, -0.246585, -0.969121, 0.130379, 0.139262, -0.139153)
+transform = Transform3D(-1, 0, 0, 0, 0.969121, -0.246585, 0, -0.246585, -0.969121, -0.28162104, 0.139262, -0.139153)
 breakerName = "TFMagnetTripRelay"
 
 [node name="T_CenterLeft_16mm_pushbutton" parent="ControlRoom/Templates" unique_id=281089634 instance=ExtResource("11_fy5k1")]
-transform = Transform3D(0, 0, -1, 0.246585, 0.969121, 0, 0.969121, -0.246585, 0, 0.130379, 0.135779, -0.10215)
-breakerName = "BananaConveyorBreaker"
+transform = Transform3D(0, 0, -1, 0.246585, 0.969121, 0, 0.969121, -0.246585, 0, 0.19137901, 0.135779, -0.10215)
+breakerName = "TurbineStopButton"
+
+[node name="T_CenterLeft_16mm_pushbutton2" parent="ControlRoom/Templates" unique_id=1427436941 instance=ExtResource("11_fy5k1")]
+transform = Transform3D(0, 0, -1, 0.246585, 0.969121, 0, 0.969121, -0.246585, 0, 0.17037901, 0.135779, -0.10215)
+breakerName = "Turbine500Button"
+
+[node name="T_CenterLeft_16mm_pushbutton3" parent="ControlRoom/Templates" unique_id=592555999 instance=ExtResource("11_fy5k1")]
+transform = Transform3D(0, 0, -1, 0.246585, 0.969121, 0, 0.969121, -0.246585, 0, 0.14937901, 0.135779, -0.10215)
+breakerName = "Turbine1000Button"
+
+[node name="T_CenterLeft_16mm_pushbutton4" parent="ControlRoom/Templates" unique_id=1674030693 instance=ExtResource("11_fy5k1")]
+transform = Transform3D(0, 0, -1, 0.246585, 0.969121, 0, 0.969121, -0.246585, 0, 0.12837902, 0.135779, -0.10215)
+breakerName = "Turbine1500Button"
+
+[node name="T_CenterLeft_16mm_pushbutton5" parent="ControlRoom/Templates" unique_id=730049539 instance=ExtResource("11_fy5k1")]
+transform = Transform3D(0, 0, -1, 0.246585, 0.969121, 0, 0.969121, -0.246585, 0, 0.108379014, 0.135779, -0.10215)
+breakerName = "Turbine1800Button"
+
+[node name="T_CenterLeft_controller2" parent="ControlRoom/Templates" unique_id=751792108 instance=ExtResource("30_otx46")]
+transform = Transform3D(-1, 0, 4.371139e-08, -1.0778573e-08, 0.969121, -0.246585, -4.2361624e-08, -0.246585, -0.969121, 0.010379791, 0.12802601, -0.100177765)
+controllerName = "TurbineController"
+maxValue = 200.0
+majorStep = 20.0
+minorDivisions = 4
+unit = "MEGAWATTS"
 
 [node name="T_CenterLeft_16mm_round_pushbutton" parent="ControlRoom/Templates" unique_id=999201569 instance=ExtResource("26_pou65")]
-transform = Transform3D(0, 0, -1, 0.246585, 0.969121, 0, 0.969121, -0.246585, 0, 0.130379, 0.145454, -0.0684967)
-breakerName = "TFMagnetTripRelay"
+transform = Transform3D(0, 0, -1, 0.246585, 0.969121, 0, 0.969121, -0.246585, 0, 0.12837902, 0.1289328, -0.13342781)
+breakerName = "TurbineResetButton"
 
-[node name="T_CenterLeft_16mm_round_pushbutton2" parent="ControlRoom/Templates" unique_id=1554447329 instance=ExtResource("26_pou65")]
+[node name="T_CenterLeft_16mm_round_pushbutton7" parent="ControlRoom/Templates" unique_id=1554447329 instance=ExtResource("26_pou65")]
+transform = Transform3D(0, 0, -1, 0.246585, 0.969121, 0, 0.969121, -0.246585, 0, 0.12837902, 0.14422107, -0.07334231)
+breakerName = "TurbineSpeedLowerButton"
+buttonColor = Color(0.9843137, 0.9843137, 0.9843137, 1)
+
+[node name="T_CenterLeft_16mm_round_pushbutton8" parent="ControlRoom/Templates" unique_id=1164512000 instance=ExtResource("26_pou65")]
+transform = Transform3D(0, 0, -1, 0.246585, 0.969121, 0, 0.969121, -0.246585, 0, 0.108379014, 0.14422107, -0.07334231)
+breakerName = "TurbineSpeedRaiseButton"
+buttonColor = Color(0.9823597, 0.9823597, 0.9823597, 1)
+
+[node name="T_CenterLeft_16mm_round_pushbutton6" parent="ControlRoom/Templates" unique_id=1970327343 instance=ExtResource("26_pou65")]
+transform = Transform3D(0, 0, -1, 0.246585, 0.969121, 0, 0.969121, -0.246585, 0, 0.10737902, 0.1289328, -0.13342781)
+breakerName = "TurbineTripButton"
+buttonColor = Color(1, 0.26666668, 0.38039216, 1)
+
+[node name="T_CenterLeft_16mm_round_pushbutton2" parent="ControlRoom/Templates" unique_id=827205523 instance=ExtResource("26_pou65")]
 transform = Transform3D(0, 0, -1, 0.246585, 0.969121, 0, 0.969121, -0.246585, 0, -0.564621, 0.1318922, -0.12179947)
 breakerName = "K13A"
 buttonColor = Color(0.9999998, 0.26642674, 0.38052243, 1)
@@ -4379,7 +4443,7 @@ equipmentTag = "RPS System B Reset"
 description = "Closes Reactor Protection System Relay K13B"
 
 [node name="T_CenterLeft_singlepilotlamp" parent="ControlRoom/Templates" unique_id=862843676 instance=ExtResource("20_wncyr")]
-transform = Transform3D(0, 0, -1, 0.246585, 0.969121, 0, 0.969121, -0.246585, 0, 0.131378, 0.154837, -0.0358009)
+transform = Transform3D(0, 0, -1, 0.246585, 0.969121, 0, 0.969121, -0.246585, 0, 0.49237803, 0.154837, -0.0358009)
 condition = "TFMagnetTripRelay.isClosed()"
 
 [node name="T_CenterLeft_singlepilotlamp2" parent="ControlRoom/Templates" unique_id=2082629573 instance=ExtResource("20_wncyr")]
@@ -4389,11 +4453,6 @@ condition = "K13A.isClosed()"
 [node name="T_CenterLeft_singlepilotlamp3" parent="ControlRoom/Templates" unique_id=789984894 instance=ExtResource("20_wncyr")]
 transform = Transform3D(0, 0, -1, 0.246585, 0.969121, 0, 0.969121, -0.246585, 0, -0.6236229, 0.1511383, -0.040340424)
 condition = "K13B.isClosed()"
-
-[node name="T_CenterLeft_line" type="CSGBox3D" parent="ControlRoom/Templates" unique_id=344105696]
-transform = Transform3D(1, 0, 0, 0, 0.969121, 0.246585, 0, -0.246585, 0.969121, 0.105881, 0.155689, -0.0259285)
-size = Vector3(0.005, 0.001, 0.0335547)
-material = SubResource("StandardMaterial3D_73fnb")
 
 [node name="T_CenterLeft_label2" type="CSGBox3D" parent="ControlRoom" unique_id=176799754]
 transform = Transform3D(1, 0, 0, 0, 0.969121, 0.246585, 0, -0.246585, 0.969121, -0.5541229, 0.17066193, -0.03207779)
@@ -4520,7 +4579,7 @@ horizontal_alignment = 0
 transform = Transform3D(-2.98023e-08, 0, -1, 0, 1, 1.49012e-08, 1, -7.45058e-09, -5.96046e-08, 0.0149994, 0.0062027, 1.90735e-06)
 condition = "NeutralBeamD.energized()"
 
-[node name="16mm_pushbutton20" parent="ControlRoom/Neutral Beams" unique_id=1427436941 instance=ExtResource("11_fy5k1")]
+[node name="16mm_pushbutton20" parent="ControlRoom/Neutral Beams" unique_id=1642964197 instance=ExtResource("11_fy5k1")]
 transform = Transform3D(0.343916, -0.0818558, -0.935425, 0.231543, 0.972825, -7.45058e-09, 0.910005, -0.216591, 0.353523, -38.78546, 8.638077, -45.730984)
 breakerName = "GasPuffingBBreaker"
 equipmentTag = "Gas Puff B Breaker"
@@ -4660,7 +4719,7 @@ outline_modulate = Color(0, 0, 0, 0)
 text = "C-NBB"
 horizontal_alignment = 0
 
-[node name="controller8" parent="ControlRoom/Neutral Beams" unique_id=751792108 instance=ExtResource("30_otx46")]
+[node name="controller8" parent="ControlRoom/Neutral Beams" unique_id=699093712 instance=ExtResource("30_otx46")]
 transform = Transform3D(-0.935426, -0.0818558, -0.343916, -7.45058e-09, 0.972825, -0.231543, 0.353523, -0.216591, -0.910005, -38.854286, 8.6191845, -45.716267)
 controllerName = "GasPuffingBController"
 maxValue = 8.0

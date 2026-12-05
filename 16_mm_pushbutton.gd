@@ -35,6 +35,12 @@ func _ready():
 	collideArea.input_event.connect(_on_input_event)
 	_setColor()
 
+# lamp follows the breaker so plant logic (radio groups, auto-reset) can drive it
+func _process(_dt):
+	if breaker != null and breaker.isClosed() != closed:
+		closed = breaker.isClosed()
+		_setColor()
+
 func _on_input_event(camera, event, pos, normal, shape_idx):
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		held = true

@@ -189,6 +189,28 @@ var FeedwaterPumpB
 var FeedwaterPumpABreaker
 var FeedwaterPumpBBreaker
 
+# Turbine Systems
+var MainTurbine
+var TurbineStopValveBreaker
+var TurbineStopValve
+var TurbineControlValveBreaker
+var TurbineControlValve
+var TurbineController # control (governor) valve
+
+var TurbineStopButton
+var Turbine500Button
+var Turbine1000Button
+var Turbine1500Button
+var Turbine1800Button
+var TurbineTripButton
+var TurbineResetButton
+var TurbineSpeedRaiseButton
+var speedLamps = [false, false, false, false, false] # what the speed radio group last drove
+const TRIM_RPM = 1.0 # per press
+var TurbineSpeedLowerButton
+
+var BusN
+var GeneratorSyncBreaker
 
 # Radwaste
 var EquipmentDrainCollectorTank
@@ -553,12 +575,51 @@ func _ready():
 	links.append(MainSteam)
 	links.append(HighPressureFeedwaterHeater)
 	
+	# Turbine Systems
+	BusN = Bus.new(25000, 60, true) # generator terminals, Columbia: 25 kV
+	BusN.setEnergized(false)
+	BusN.voltage = 0.0
+	GeneratorSyncBreaker = Breaker.new(BusN, null, false)
+	GeneratorSyncBreaker.loads.append(func(): return MainTurbine.getKw())
+	TurbineStopValveBreaker = Breaker.new(BusB, null, false)
+	TurbineControlValveBreaker = Breaker.new(BusB, null, false)
+	TurbineStopValve = MotorOperatedValve.new(TurbineStopValveBreaker, 5.0)
+	TurbineControlValve = MotorOperatedValve.new(TurbineControlValveBreaker, 7.0) # FSAR 10.2.1: 7s full stroke
+	var TurbineLink = Link.new(MainSteam, Condenser, 250.0)
+	TurbineLink.coefficient = 250.0 / sqrt(7.9e6)
+	TurbineLink.gates.append(TurbineStopValve)
+	TurbineLink.gates.append(TurbineControlValve)
+	MainTurbine = TurbineGenerator.new(MainSteam, TurbineLink)
+	TurbineController = PIDController.new(TurbineControlValve, "demand", MainTurbine, "governorPv", 1, 0.025, 0.0025, 0.0) # PV and setpoint in MW
+	TurbineController.setAuto()
+	MainTurbine.grid = Grid
+	MainTurbine.bus = BusN
+	MainTurbine.stopValve = TurbineStopValve
+	MainTurbine.controlValve = TurbineControlValve
+	MainTurbine.controlController = TurbineController
+	links.append(Grid) # grid phase
+	links.append(BusN)
+	links.append(TurbineStopValve)
+	links.append(TurbineControlValve)
+	links.append(TurbineLink)
+	links.append(MainTurbine) # supervises the controllers, so before them
+	links.append(TurbineController)
+	
+	TurbineStopButton = Breaker.new(BusB, null, false)
+	Turbine500Button = Breaker.new(BusB, null, false)
+	Turbine1000Button = Breaker.new(BusB, null, false)
+	Turbine1500Button = Breaker.new(BusB, null, false)
+	Turbine1800Button = Breaker.new(BusB, null, false)
+	TurbineResetButton = Breaker.new(BusB, null, false)
+	TurbineTripButton = Breaker.new(BusB, null, false)
+	TurbineSpeedRaiseButton = Breaker.new(BusB, null, false)
+	TurbineSpeedLowerButton = Breaker.new(BusB, null, false)
 	
 	print("Ready")
 	print(TerraTokamak.MajorRadius)
 	print(TerraTokamak.MinorRadius)
 	print(TerraTokamak.AspectRatio)
-	print(TerraTokamak.Elongation )
+	print(TerraTokamak.Elongation)
 
 func _physics_process(dt):
 	if Accel32x.isClosed():
@@ -640,6 +701,40 @@ func _physics_process(dt):
 			NeutralBeamCBreaker.open()
 		if NeutralBeamDBreaker.isClosed():
 			NeutralBeamDBreaker.open()
+	
+	# Turbine
+	# speed select: latching square buttons act as a radio group, the lit one is the current target.
+	# 1800 stays lit across the trim band so trimming for sync doesn't drop the lamp.
+	var speedButtons = [TurbineStopButton, Turbine500Button, Turbine1000Button, Turbine1500Button, Turbine1800Button]
+	var speedValues = [0.0, 500.0, 1000.0, 1500.0, MainTurbine.getRatedRpm()]
+	for i in range(speedButtons.size()):
+		if speedButtons[i].isClosed() and not speedLamps[i]:
+			MainTurbine.commandSpeed(speedValues[i]) # ignored while synchronized, the lamps just snap back
+	for i in range(speedButtons.size()):
+		var lit = absf(MainTurbine.speedTarget - speedValues[i]) < 0.5
+		if i == 4:
+			lit = MainTurbine.speedTarget >= 0.95 * speedValues[4]
+		speedLamps[i] = lit
+		if lit:
+			speedButtons[i].close()
+		else:
+			speedButtons[i].open()
+	if TurbineTripButton.isClosed():
+		TurbineTripButton.open()
+		MainTurbine.trip()
+	if TurbineResetButton.isClosed():
+		TurbineResetButton.open()
+		MainTurbine.reset()
+	if TurbineSpeedRaiseButton.isClosed():
+		TurbineSpeedRaiseButton.open()
+		MainTurbine.commandTrim(TRIM_RPM)
+	if TurbineSpeedLowerButton.isClosed():
+		TurbineSpeedLowerButton.open()
+		MainTurbine.commandTrim(-TRIM_RPM)
+	if GeneratorSyncBreaker.isClosed() and not MainTurbine.updateBreaker(true):
+		GeneratorSyncBreaker.open()
+	elif GeneratorSyncBreaker.isOpen():
+		MainTurbine.updateBreaker(false)
 	
 	# Stepping
 	RPS.step(dt)

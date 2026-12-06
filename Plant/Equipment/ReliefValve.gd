@@ -14,6 +14,6 @@ func _init(Source, Setpoint, TravelTime = 1.0):
 func step(dt):
 	if source.getPressure() >= setpoint:
 		lifted = true
-	elif source.getPressure <= setpoint * (1.0 - blowdown):
+	elif source.getPressure() <= setpoint * (1.0 - blowdown):
 		lifted = false
 	position = move_toward(position, 1.0 if lifted else 0.0, dt / travelTime)

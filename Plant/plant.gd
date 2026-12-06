@@ -174,7 +174,7 @@ var DPHBBreaker
 # Containers are the nodes, exchangers (heat) and pumps/links (water) are the edges
 var SGSecondary # boiling side of the steam generator (SteamGenerator)
 var MainSteam # steam header (SteamHeader)
-var Condenser
+var MainCondenser
 var LowPressureFeedwater # between the condensate pumps and the feedwater pumps
 var HighPressureFeedwater # between the feedwater pumps and the SG
 var SG # Steam Generator: PrimaryHeatLoop -> SGSecondary
@@ -196,6 +196,13 @@ var TurbineStopValve
 var TurbineControlValveBreaker
 var TurbineControlValve
 var TurbineController # control (governor) valve
+
+var TerraLake
+var CondenserCW
+var CondCircPumpABreaker
+var CondCircPumpBBreaker
+var CondCircPumpA
+var CondCircPumpB
 
 var TurbineStopButton
 var Turbine500Button
@@ -447,7 +454,13 @@ func _ready():
 	links.append(VSMagnetController)
 	
 	# Primary Systems
-	TerraTokamak = Tokamak.new(8, Units.CtoK(AMBIENT_TEMPERATURE), Units.PsitoPa(30), TFMagnet, EFMagnet, CSMagnet, VSMagnet, Plant.get_tree().current_scene.find_child("PlasmaVolume", true, false).get_active_material(0), {Common.Materials.D2: 0.0003}) # Common.Materials.Air: 21400, 
+	var plasma_mat = null
+	var scene = get_tree().current_scene
+	if scene:
+		var pv = scene.find_child("PlasmaVolume", true, false)
+		if pv:
+			plasma_mat = pv.get_active_material(0)
+	TerraTokamak = Tokamak.new(8, Units.CtoK(AMBIENT_TEMPERATURE), Units.PsitoPa(30), TFMagnet, EFMagnet, CSMagnet, VSMagnet, plasma_mat, {Common.Materials.D2: 0.0003}) # Common.Materials.Air: 21400, 
 	
 	# cringe controller needs tokamak
 	CSMagnetController = PIDController.new(CSMagnet, "setpoint", CSMagnet, "current", 10000, 0, 0, 0)
@@ -595,18 +608,36 @@ func _ready():
 
 	# Secondary Loop Systems
 	# Nodes (placeholder sizes, all full of water)
-	Condenser = GenericContainer.new(0, Units.CtoK(AMBIENT_TEMPERATURE), 100.0, {Common.Materials.H2O: 59892.0})
+	TerraLake = Lake.new()
+	CondCircPumpABreaker = Breaker.new(BusA, null, false)
+	CondCircPumpBBreaker = Breaker.new(BusB, null, false)
+	CondenserCW = GenericContainer.new(1.0, TerraLake.getTemperature(), 75.0, {Common.Materials.H2O: 74865.0})
+	CondCircPumpA = Pump.new(TerraLake, CondenserCW, 6000.0, CondCircPumpABreaker, 12.0)
+	CondCircPumpA.coefficient = 1600.0
+	CondCircPumpA.ratedKw = 750.0
+	CondCircPumpB = Pump.new(TerraLake, CondenserCW, 6000.0, CondCircPumpBBreaker, 12.0)
+	CondCircPumpB.coefficient = 1600.0
+	CondCircPumpB.ratedKw = 750.0
+	var CWReturn = Link.new(CondenserCW, TerraLake, 10600.0)
+	CWReturn.coefficient = 10600.0
+	MainCondenser = Condenser.new(0, Units.CtoK(AMBIENT_TEMPERATURE), 100.0, {Common.Materials.H2O: 59892.0}, CondenserCW, 3.0e7)
 	LowPressureFeedwater = GenericContainer.new(0, Units.CtoK(AMBIENT_TEMPERATURE), 20.0, {Common.Materials.H2O: 11978.0})
 	HighPressureFeedwater = GenericContainer.new(8, Units.CtoK(AMBIENT_TEMPERATURE), 20.0, {Common.Materials.H2O: 11978.0}) # above SGSecondary so the feed Link has head
 	MainSteam = SteamHeader.new(5, Units.CtoK(AMBIENT_TEMPERATURE), 8.0e6, 200.0)
 	SGSecondary = SteamGenerator.new(5, Units.CtoK(AMBIENT_TEMPERATURE), MainSteam, 80.0, {Common.Materials.H2O: 39928.0})
 
+	MainCondenser.pumps = [CondCircPumpA, CondCircPumpB]
+	links.append(CondCircPumpA)
+	links.append(CondCircPumpB)
+	links.append(MainCondenser)
+	links.append(CWReturn)
+	
 	# Water path: Condenser -> LP feedwater -> HP feedwater -> SG
 	CondensatePumpABreaker = Breaker.new(BusA, null, false)
 	CondensatePumpBBreaker = Breaker.new(BusB, null, false)
-	CondensatePumpA = Pump.new(Condenser, LowPressureFeedwater, 150.0, CondensatePumpABreaker, 60.0)
+	CondensatePumpA = Pump.new(MainCondenser, LowPressureFeedwater, 150.0, CondensatePumpABreaker, 60.0)
 	CondensatePumpA.coefficient = 20.0
-	CondensatePumpB = Pump.new(Condenser, LowPressureFeedwater, 150.0, CondensatePumpBBreaker, 60.0)
+	CondensatePumpB = Pump.new(MainCondenser, LowPressureFeedwater, 150.0, CondensatePumpBBreaker, 60.0)
 	CondensatePumpB.coefficient = 20.0
 	FeedwaterPumpABreaker = Breaker.new(BusA, null, false)
 	FeedwaterPumpBBreaker = Breaker.new(BusB, null, false)
@@ -643,7 +674,7 @@ func _ready():
 	TurbineControlValveBreaker = Breaker.new(BusB, null, false)
 	TurbineStopValve = MotorOperatedValve.new(TurbineStopValveBreaker, 5.0)
 	TurbineControlValve = MotorOperatedValve.new(TurbineControlValveBreaker, 7.0) # FSAR 10.2.1: 7s full stroke
-	var TurbineLink = Link.new(MainSteam, Condenser, 300.0)
+	var TurbineLink = Link.new(MainSteam, MainCondenser, 300.0)
 	TurbineLink.coefficient = 300.0 / sqrt(7.9e6)
 	TurbineLink.gates.append(TurbineStopValve)
 	TurbineLink.gates.append(TurbineControlValve)
@@ -663,14 +694,14 @@ func _ready():
 	links.append(MainTurbine) # supervises the controllers, so before them
 	links.append(TurbineController)
 	
-	var BypassLinkA = Link.new(MainSteam, Condenser, 20.0)
-	var BypassLinkB = Link.new(MainSteam, Condenser, 20.0)
-	var BypassLinkC = Link.new(MainSteam, Condenser, 20.0)
-	var BypassLinkD = Link.new(MainSteam, Condenser, 20.0)
-	BypassLinkA.coefficient = 20.0 / sqrt(7.9e6)
-	BypassLinkB.coefficient = 20.0 / sqrt(7.9e6)
-	BypassLinkC.coefficient = 20.0 / sqrt(7.9e6)
-	BypassLinkD.coefficient = 20.0 / sqrt(7.9e6)
+	var BypassLinkA = Link.new(MainSteam, MainCondenser, 60.0)
+	var BypassLinkB = Link.new(MainSteam, MainCondenser, 60.0)
+	var BypassLinkC = Link.new(MainSteam, MainCondenser, 60.0)
+	var BypassLinkD = Link.new(MainSteam, MainCondenser, 60.0)
+	BypassLinkA.coefficient = 60.0 / sqrt(7.9e6)
+	BypassLinkB.coefficient = 60.0 / sqrt(7.9e6)
+	BypassLinkC.coefficient = 60.0 / sqrt(7.9e6)
+	BypassLinkD.coefficient = 60.0 / sqrt(7.9e6)
 	var BPVSupply = Breaker.new(BusB, null, true)
 	BPVA = MotorOperatedValve.new(BPVSupply, 1.5, true)
 	BPVA.close()

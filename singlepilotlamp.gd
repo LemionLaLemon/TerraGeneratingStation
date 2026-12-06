@@ -22,6 +22,7 @@ func _process(dt):
 	if condition == "":
 		lamp.get_surface_override_material(0).albedo_color = Color("7d7d7d")
 		lamp.get_surface_override_material(0).emission_enabled = false
+		return
 
 	var on = bool(expr.execute([], Plant))
 	lamp.get_surface_override_material(0).albedo_color = Color("FFFFFF") if on else Color("7d7d7d")

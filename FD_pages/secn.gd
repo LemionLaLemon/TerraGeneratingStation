@@ -9,11 +9,11 @@ func refresh():
 	$P706RPM.text = Common.sig((Plant.FeedwaterPumpA.getRpm()), 4)
 	$P707RPM.text = Common.sig((Plant.FeedwaterPumpB.getRpm()), 4)
 	
-	$COND100LEVEL.text = Common.sig((Plant.Condenser.fill_fraction() * 2), 4)
+	$COND100LEVEL.text = Common.sig((Plant.MainCondenser.fill_fraction() * 2), 4)
 	
 	$P704.texture = PUMP_CLOSED if Plant.CondensatePumpA.energized() else PUMP_TRIPPED
 	$P705.texture = PUMP_CLOSED if Plant.CondensatePumpB.energized() else PUMP_TRIPPED
 	$P706.texture = PUMP_CLOSED if Plant.FeedwaterPumpA.energized() else PUMP_TRIPPED
 	$P707.texture = PUMP_CLOSED if Plant.FeedwaterPumpB.energized() else PUMP_TRIPPED
 
-	$COND100BAR.set_value(Plant.Condenser.fill_fraction())
+	$COND100BAR.set_value(Plant.MainCondenser.fill_fraction())

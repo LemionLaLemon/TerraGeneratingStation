@@ -120,6 +120,24 @@ static func Tsat(pressurePa: float) -> float:
 	var k = 650.17534844798 + D
 	return (k - sqrt(k * k - 4.0 * (-0.23855557567849 + 650.17534844798 * D))) / 2.0
 
+static func Psat(temperatureK: float) -> float:
+	var tMin = Tsat(611.657)
+	var tMax = Tsat(22.064e6)
+	var t = clamp(temperatureK, tMin, tMax)
+	var lo = 611.657
+	var hi = 22.064e6
+	for i in range(64):
+		var mid = sqrt(lo * hi) # geometric mean (pressure spans orders of magnitude)
+		if Tsat(mid) < t:
+			lo = mid
+		else:
+			hi = mid
+	if t <= tMin:
+		return 611.657
+	if t >= tMax:
+		return 22.064e6
+	return sqrt(lo * hi)
+
 static func sig(v: float, digits: int = 4) -> String:
 	var a = abs(v)
 	if a >= pow(10, digits):

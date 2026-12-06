@@ -19,10 +19,10 @@ func _ready() -> void:
 		meshes[node] = list
 
 func pick():
-	var camera = get_viewport().get_camera_3d()
+	var camera = CameraRig.ray_camera()
 	if camera == null:
 		return null
-	var mouse = get_viewport().get_mouse_position()
+	var mouse = CameraRig.mouse_position()
 	var from = camera.project_ray_origin(mouse)
 	var to = from + camera.project_ray_normal(mouse) * 5.0 # meters
 	var query = PhysicsRayQueryParameters3D.create(from, to)

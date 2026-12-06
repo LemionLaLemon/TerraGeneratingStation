@@ -101,15 +101,20 @@ func _process(dt):
 		modeShown = controller.auto
 		_pressButton(auto, modeShown)
 		_pressButton(man, not modeShown)
-	var dir = int(raiseHeld) - int(lowerHeld)
-	if dir != 0:
-		controller.setDemand(clamp(controller.getDemand() + dir * rate * (maxValue - minValue) * dt, minValue, maxValue))
 	var a = controller.getActual()
 	actShown = a if is_nan(actShown) else lerp(actShown, float(a), 1.0 - exp(-response * dt))
 	setActual(actShown)
 	var d = controller.getDemand()
 	demShown = d if is_nan(demShown) else lerp(demShown, float(d), 1.0 - exp(-response * dt))
 	setDemand(demShown)
+
+# held raise/lower is integrated per physics tick so a recorded take replays to exactly the same setpoint
+func _physics_process(dt):
+	if Engine.is_editor_hint() or controller == null:
+		return
+	var dir = int(raiseHeld) - int(lowerHeld)
+	if dir != 0:
+		controller.setDemand(clamp(controller.getDemand() + dir * rate * (maxValue - minValue) * dt, minValue, maxValue))
 
 func _setupButton(btn, handler):
 	restY[btn] = btn.position.y

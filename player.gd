@@ -53,19 +53,19 @@ func _input(event):
 			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 			rmbLock = false
 	
-	if event is InputEventMouseButton and event.pressed and Input.is_key_pressed(KEY_E):
+	if event is InputEventMouseButton and event.pressed and CameraRig.key(KEY_E):
 		if event.button_index == MOUSE_BUTTON_WHEEL_UP:
 			cameraFOVZoomed = max(cameraFOVZoomed * 0.85, zoomMin)
 		elif event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
 			cameraFOVZoomed = min(cameraFOVZoomed / 0.85, cameraFOVNormal)
 	if event is InputEventMouseButton and event.button_index != MOUSE_BUTTON_RIGHT and hovered:
-		hovered.input_event.emit(cam, event, hitPos, hitNormal, 0)
+		hovered.input_event.emit(CameraRig.ray_camera(), event, hitPos, hitNormal, 0)
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT and Arm.visible:
 		_pokeArm()
 
 func _process(dt):
 	var captured = Input.mouse_mode == Input.MOUSE_MODE_CAPTURED and not rmbLock
-	var rmb = Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT)
+	var rmb = CameraRig.mouse_button(MOUSE_BUTTON_RIGHT)
 	var show = captured and rmb
 	if show and not Arm.visible:
 		_swingArm()
@@ -74,10 +74,10 @@ func _process(dt):
 
 func _physics_process(dt):
 	var dir = Vector3.ZERO
-	if Input.is_physical_key_pressed(KEY_W): dir -= transform.basis.z
-	if Input.is_physical_key_pressed(KEY_S): dir += transform.basis.z
-	if Input.is_physical_key_pressed(KEY_A): dir -= transform.basis.x
-	if Input.is_physical_key_pressed(KEY_D): dir += transform.basis.x
+	if CameraRig.phys_key(KEY_W): dir -= transform.basis.z
+	if CameraRig.phys_key(KEY_S): dir += transform.basis.z
+	if CameraRig.phys_key(KEY_A): dir -= transform.basis.x
+	if CameraRig.phys_key(KEY_D): dir += transform.basis.x
 	dir = dir.normalized()
 	velocity.x = dir.x * speed
 	velocity.z = dir.z * speed
@@ -86,7 +86,7 @@ func _physics_process(dt):
 	move_and_slide()
 	
 	var target = cameraFOVNormal
-	if Input.is_key_pressed(KEY_E):
+	if CameraRig.key(KEY_E):
 		target = cameraFOVZoomed
 	else:
 		cameraFOVZoomed = zoomDefault
@@ -94,11 +94,12 @@ func _physics_process(dt):
 	cam.fov = lerp(cam.fov, target, 1.0 - exp(-10.0 * dt))
 	
 	var obj = null
-	var pos = get_viewport().get_mouse_position()
+	var pos = CameraRig.mouse_position()
 	if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		pos = get_viewport().get_visible_rect().size / 2
-	var from = cam.project_ray_origin(pos)
-	var q = PhysicsRayQueryParameters3D.create(from, from + cam.project_ray_normal(pos) * reach)
+	var ac = CameraRig.ray_camera() # live camera normally; the first-person one when replaying a take from a fixed angle
+	var from = ac.project_ray_origin(pos)
+	var q = PhysicsRayQueryParameters3D.create(from, from + ac.project_ray_normal(pos) * reach)
 	q.exclude = [get_rid()]
 	q.collision_mask = 1
 	var hit = get_world_3d().direct_space_state.intersect_ray(q)

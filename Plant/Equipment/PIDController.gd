@@ -39,7 +39,7 @@ func setDemand(v):
 		out = clamp(v / multiply, -1.0, 1.0)
 
 func getDemand():
-	return setpoint if auto else out * multiply
+	return setpoint
 
 func getActual():
 	return controllingEquipment.get(controllingProperty)
@@ -49,7 +49,6 @@ func step(dt):
 	if not auto:
 		_i = out
 		_prev = pv
-		setpoint = pv
 		controlEquipment.set(controlProperty, out * multiply)
 		return
 	var e = setpoint - pv

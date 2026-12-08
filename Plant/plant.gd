@@ -687,7 +687,7 @@ func _ready():
 	TurbineLink.gates.append(TurbineStopValve)
 	TurbineLink.gates.append(TurbineControlValve)
 	MainTurbine = TurbineGenerator.new(MainSteam, TurbineLink, K20)
-	TurbineController = PIDController.new(TurbineControlValve, "demand", MainTurbine, "governorPv", 1, 0.025, 0.0025, 0.0) # PV and setpoint in MW
+	TurbineController = PIDController.new(TurbineControlValve, "demand", MainTurbine, "governorPv", 1, 1.0, 0.0, 0.0) # PV and setpoint in MW
 	MainTurbine.grid = Grid
 	MainTurbine.bus = BusN
 	MainTurbine.stopValve = TurbineStopValve
@@ -718,10 +718,10 @@ func _ready():
 	BPVC.close()
 	BPVD = MotorOperatedValve.new(BPVSupply, 1.5, true)
 	BPVD.close()
-	BPVAController = PIDController.new(BPVA, "demand", BPVA, "position", 1.0, 0, 0, 0)
-	BPVBController = PIDController.new(BPVB, "demand", BPVB, "position", 1.0, 0, 0, 0)
-	BPVCController = PIDController.new(BPVC, "demand", BPVC, "position", 1.0, 0, 0, 0)
-	BPVDController = PIDController.new(BPVD, "demand", BPVD, "position", 1.0, 0, 0, 0)
+	BPVAController = PIDController.new(BPVA, "demand", MainSteam, "pressureMPa", 1.0, -4.0, -0.1, 0)
+	BPVBController = PIDController.new(BPVB, "demand", MainSteam, "pressureMPa", 1.0, -4.0, -0.1, 0)
+	BPVCController = PIDController.new(BPVC, "demand", MainSteam, "pressureMPa", 1.0, -4.0, -0.1, 0)
+	BPVDController = PIDController.new(BPVD, "demand", MainSteam, "pressureMPa", 1.0, -4.0, -0.1, 0)
 	links.append(BPVA)
 	links.append(BPVAController)
 	BypassLinkA.gates.append(BPVA)
@@ -738,6 +738,14 @@ func _ready():
 	links.append(BypassLinkB)
 	links.append(BypassLinkC)
 	links.append(BypassLinkD)
+	BPVAController.setAuto()
+	BPVAController.setDemand(7.45)
+	BPVBController.setAuto()
+	BPVBController.setDemand(7.45)
+	BPVCController.setAuto()
+	BPVCController.setDemand(7.45)
+	BPVDController.setAuto()
+	BPVDController.setDemand(7.45)
 	
 	TurbineStopButton = Breaker.new(BusB, null, false)
 	Turbine500Button = Breaker.new(BusB, null, false)
@@ -803,10 +811,10 @@ func _physics_process(dt):
 		NeutralBeamCBreaker.close()
 		NeutralBeamDBreaker.close()
 		GasPuffingAController.auto = true
-		GasPuffingAController.setpoint = 2.3
+		GasPuffingAController.setpoint = 2.5
 		GasPuffingABreaker.close()
 		GasPuffingBController.auto = true
-		GasPuffingBController.setpoint = 2.3
+		GasPuffingBController.setpoint = 2.5
 		GasPuffingBBreaker.close()
 	for link in links:
 		link.step(dt)

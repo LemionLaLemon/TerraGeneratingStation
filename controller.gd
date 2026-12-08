@@ -12,6 +12,12 @@ var minorLen = 25
 var majorWidth = 6
 var minorWidth = 3
 
+var posTickBase = 144
+var posTickStart = 983 # y of 0
+var posTickEnd = 38 # y of 100
+var posMajorStep = 20.0
+var posMinorDivisions = 4
+
 var fontSize = 36
 var tickFontSize = 22
 
@@ -69,10 +75,14 @@ var setpoint: float = 50.0:
 
 @onready var demNeedle = $DEMNEEDLE
 @onready var actNeedle = $ACTNEEDLE
+@onready var posNeedle = $POSNEEDLE
 @onready var scaleView = $ScaleView
+@onready var posScaleView = $PosScaleView
 @onready var demUnitView = $DemUnitView
 @onready var actUnitView = $ActUnitView
+@onready var posUnitView = $PosUnitView
 @onready var ticks = $ScaleView/Ticks
+@onready var posTicks = $PosScaleView/Ticks
 @onready var demUnitLabel = $DemUnitView/Label
 @onready var actUnitLabel = $ActUnitView/Label
 
@@ -88,6 +98,9 @@ func _ready():
 	ticks.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	if not ticks.draw.is_connected(drawTicks):
 		ticks.draw.connect(drawTicks)
+	posTicks.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	if not posTicks.draw.is_connected(drawPosTicks):
+		posTicks.draw.connect(drawPosTicks)
 	demUnitLabel.add_theme_font_size_override("font_size", fontSize)
 	actUnitLabel.add_theme_font_size_override("font_size", fontSize)
 	refreshViews()
@@ -107,6 +120,7 @@ func _process(dt):
 	var d = controller.getDemand()
 	demShown = d if is_nan(demShown) else lerp(demShown, float(d), 1.0 - exp(-response * dt))
 	setDemand(demShown)
+	setPos(clamp(controller.out, 0.0, 1.0))
 
 # held raise/lower is integrated per physics tick so a recorded take replays to exactly the same setpoint
 func _physics_process(dt):
@@ -114,8 +128,10 @@ func _physics_process(dt):
 		return
 	var dir = int(raiseHeld) - int(lowerHeld)
 	if dir != 0:
-		controller.setDemand(clamp(controller.getDemand() + dir * rate * (maxValue - minValue) * dt, minValue, maxValue))
-
+		if controller.auto:
+			controller.setDemand(clamp(controller.getDemand() + dir * rate * (maxValue - minValue) * dt, minValue, maxValue))
+		else:
+			controller.out = clamp(controller.out + dir * rate * dt, 0.0, 1.0)
 func _setupButton(btn, handler):
 	restY[btn] = btn.position.y
 	var body = btn.get_node("StaticBody3D")
@@ -178,6 +194,12 @@ func setDemand(v):
 		return
 	demNeedle.rotation_degrees.x = needleAngle(v)
 
+func setPos(v):
+	# v is the controlled device's position, 0..1 (the scale reads v * 100)
+	if not is_node_ready():
+		return
+	posNeedle.rotation_degrees.x = lerp(minNeedleAngle, maxNeedleAngle, clamp(v, 0.0, 1.0))
+
 func setActual(v):
 	if not is_node_ready():
 		return
@@ -198,10 +220,13 @@ func refreshViews():
 	demUnitLabel.text = verticalText(unit + "_DEM")
 	actUnitLabel.text = verticalText(unit + "_ACT")
 	ticks.queue_redraw()
+	posTicks.queue_redraw()
 	await get_tree().process_frame
 	scaleView.render_target_update_mode = SubViewport.UPDATE_ONCE
+	posScaleView.render_target_update_mode = SubViewport.UPDATE_ONCE
 	demUnitView.render_target_update_mode = SubViewport.UPDATE_ONCE
 	actUnitView.render_target_update_mode = SubViewport.UPDATE_ONCE
+	posUnitView.render_target_update_mode = SubViewport.UPDATE_ONCE
 
 func drawTicks():
 	var font = ticks.get_theme_default_font()
@@ -220,3 +245,21 @@ func drawTicks():
 			ticks.draw_string(font, Vector2(tickBase - majorLen - 6 - w, (y + h / 2) + 8), text, HORIZONTAL_ALIGNMENT_LEFT, -1, fontSize, Color.BLACK)
 		else:
 			ticks.draw_line(Vector2(tickBase - minorLen, y), Vector2(tickBase, y), Color.BLACK, minorWidth)
+
+func drawPosTicks():
+	var font = posTicks.get_theme_default_font()
+	var minorStep = posMajorStep / posMinorDivisions
+	var count = int(floor(100.0 / minorStep + 0.0001))
+	for i in range(count + 1):
+		var v = minorStep * i
+		var y = posTickStart - (posTickStart - posTickEnd) * v / 100.0
+		if i % posMinorDivisions == 0:
+			posTicks.draw_line(Vector2(posTickBase - majorLen, y), Vector2(posTickBase, y), Color.BLACK, majorWidth)
+			var text = "%d" % int(round(v))
+			var w = font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, fontSize).x
+			var h = font.get_ascent(tickFontSize) - font.get_descent(tickFontSize)
+			posTicks.draw_set_transform(Vector2(posTickBase - majorLen - 6 - w / 2.0, y), -PI / 2.0, Vector2.ONE)
+			posTicks.draw_string(font, Vector2(-w / 2.0, h / 2 + 8), text, HORIZONTAL_ALIGNMENT_LEFT, -1, fontSize, Color.BLACK)
+			posTicks.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+		else:
+			posTicks.draw_line(Vector2(posTickBase - minorLen, y), Vector2(posTickBase, y), Color.BLACK, minorWidth)

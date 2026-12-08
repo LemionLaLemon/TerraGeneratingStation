@@ -1,0 +1,14 @@
+[remap]
+
+importer="pdfium_gde.pdf"
+type="PDFDocument"
+uid="uid://2qavhbmgniwu"
+path="res://.godot/imported/ARP-601.pdf-46d4d857564bcd4e865c81fdac6cd3f2.res"
+
+[deps]
+
+source_file="res://Documents/Annunciator Response Procedures/ARP-601.pdf"
+dest_files=["res://.godot/imported/ARP-601.pdf-46d4d857564bcd4e865c81fdac6cd3f2.res"]
+
+[params]
+

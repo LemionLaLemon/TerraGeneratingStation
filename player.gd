@@ -30,6 +30,9 @@ func _ready():
 	get_viewport().size_changed.connect(_fitArm)
 	_fitArm()
 
+func _overUI() -> bool:
+	return Input.mouse_mode == Input.MOUSE_MODE_VISIBLE and get_viewport().gui_get_hovered_control() != null
+
 func _input(event):
 	if event is InputEventKey and event.pressed and event.keycode == KEY_ESCAPE:
 		%SettingsMenu.close() if %SettingsMenu.menu_open else %SettingsMenu.open()
@@ -40,6 +43,9 @@ func _input(event):
 		cam.rotate_x(-event.relative.y * mouse_sens)
 		cam.rotation.x = clamp(cam.rotation.x, deg_to_rad(-89), deg_to_rad(89))
 
+	if event is InputEventKey and event.pressed and event.keycode == KEY_TAB:
+		await %DocumentationMenu.close() if %DocumentationMenu.menu_open else %DocumentationMenu.open()
+		
 	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_F:
 		if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
@@ -59,7 +65,7 @@ func _input(event):
 			cameraFOVZoomed = max(cameraFOVZoomed * 0.85, zoomMin)
 		elif event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
 			cameraFOVZoomed = min(cameraFOVZoomed / 0.85, cameraFOVNormal)
-	if event is InputEventMouseButton and event.button_index != MOUSE_BUTTON_RIGHT and hovered:
+	if event is InputEventMouseButton and event.button_index != MOUSE_BUTTON_RIGHT and hovered and not _overUI():
 		hovered.input_event.emit(CameraRig.ray_camera(), event, hitPos, hitNormal, 0)
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT and Arm.visible:
 		_pokeArm()
@@ -108,7 +114,7 @@ func _physics_process(dt):
 	q.exclude = [get_rid()]
 	q.collision_mask = 1
 	var hit = get_world_3d().direct_space_state.intersect_ray(q)
-	if hit:
+	if hit and not _overUI():
 		obj = hit.collider
 		hitPos = hit.position
 		hitNormal = hit.normal

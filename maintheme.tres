@@ -147,6 +147,9 @@ content_margin_left = 5.0
 content_margin_right = 5.0
 bg_color = Color(0.105044745, 0.10504476, 0.105044745, 1)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rbwp4"]
+bg_color = Color(0.15686275, 0.16078432, 0.16470589, 1)
+
 [resource]
 Button/fonts/font = ExtResource("1_7o5h2")
 Button/styles/focus = SubResource("StyleBoxFlat_nglji")
@@ -178,3 +181,4 @@ TabContainer/styles/panel = SubResource("StyleBoxFlat_2tj81")
 TabContainer/styles/tab_hovered = SubResource("StyleBoxFlat_cr5tn")
 TabContainer/styles/tab_selected = SubResource("StyleBoxFlat_4jpai")
 TabContainer/styles/tab_unselected = SubResource("StyleBoxFlat_8q4af")
+Tree/styles/panel = SubResource("StyleBoxFlat_rbwp4")

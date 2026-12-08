@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://cny185keopqid" path="res://Settings.tscn" id="1_d7xdh"]
 [ext_resource type="Script" uid="uid://ci0fc4prf16l8" path="res://spawn_banana.gd" id="1_nxogm"]
+[ext_resource type="PackedScene" uid="uid://u8l4tiye6cgy" path="res://Documentation.tscn" id="2_64rb0"]
 [ext_resource type="PackedScene" uid="uid://sjyn56p4d1dk" path="res://imported/banana.tscn" id="2_3253y"]
 [ext_resource type="Script" uid="uid://d3e3uh72vtldr" path="res://world_environment.gd" id="3_8f3uq"]
 [ext_resource type="Script" uid="uid://blpg3i0sttkeq" path="res://hover.gd" id="4_g4bmd"]
@@ -385,12 +386,19 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_i6j5g")
 
+[node name="DocumentationLayer" type="CanvasLayer" parent="." unique_id=1382246772]
+
+[node name="DocumentationMenu" parent="DocumentationLayer" unique_id=938150995 instance=ExtResource("2_64rb0")]
+unique_name_in_owner = true
+z_index = 5
+
 [node name="SettingsLayer" type="CanvasLayer" parent="." unique_id=57596466]
 layer = 10
 
 [node name="SettingsMenu" parent="SettingsLayer" unique_id=1907314515 instance=ExtResource("1_d7xdh")]
 unique_name_in_owner = true
 z_index = 10
+mouse_filter = 2
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1183010833]
 environment = SubResource("Environment_m7jmp")

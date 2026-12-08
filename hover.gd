@@ -18,6 +18,9 @@ func _ready() -> void:
 			list.append(node)
 		meshes[node] = list
 
+func _overUI() -> bool:
+	return Input.mouse_mode == Input.MOUSE_MODE_VISIBLE and get_viewport().gui_get_hovered_control() != null
+
 func pick():
 	var camera = CameraRig.ray_camera()
 	if camera == null:
@@ -56,6 +59,8 @@ func update_tooltip():
 func _physics_process(delta: float) -> void:
 	var settings_menu = get_tree().current_scene.get_node_or_null("%SettingsMenu")
 	if settings_menu and settings_menu.menu_open:
+		return
+	if _overUI():
 		return
 	var target = pick()
 	if target != hovered:

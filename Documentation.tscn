@@ -1,5 +1,27 @@
 [gd_scene format=3 uid="uid://u8l4tiye6cgy"]
 
+[ext_resource type="Script" uid="uid://bpqc3qifxaedc" path="res://documentation.gd" id="1_i4rbw"]
+[ext_resource type="Theme" uid="uid://d17lk21s72jyy" path="res://maintheme.tres" id="2_s6uo2"]
+[ext_resource type="Texture2D" uid="uid://cblokwd1gl1vl" path="res://imported/pin_disabled.png" id="3_u5mka"]
+[ext_resource type="Texture2D" uid="uid://cs7m0aqrc5g15" path="res://imported/pin_enabled.png" id="4_30ma4"]
+[ext_resource type="Texture2D" uid="uid://7mjhdkdeigec" path="res://imported/close.png" id="5_30ma4"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_i4rbw"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.2175605, 0.21756047, 0.21756047, 1)
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_73m6o"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.23529412, 0.23529412, 0.23529412, 1)
+corner_detail = 5
+
 [node name="Documentation" type="Control" unique_id=938150995]
 layout_mode = 3
 anchors_preset = 15
@@ -7,3 +29,97 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_i4rbw")
+
+[node name="Tree" type="Tree" parent="." unique_id=1649699165]
+z_index = 1
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.05
+anchor_bottom = 0.95
+offset_right = 280.0
+grow_vertical = 2
+focus_mode = 0
+theme = ExtResource("2_s6uo2")
+theme_override_font_sizes/font_size = 12
+theme_override_font_sizes/title_button_font_size = 12
+auto_tooltip = false
+
+[node name="Document" type="Panel" parent="." unique_id=1205721408]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.05
+anchor_right = 0.636
+anchor_bottom = 0.95
+offset_left = 300.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_i4rbw")
+
+[node name="ScrollContainer" type="ScrollContainer" parent="Document" unique_id=938737070]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1.0
+offset_top = 24.0
+offset_right = -1.0
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_scroll_mode = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Document/ScrollContainer" unique_id=1458148554]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="TopBar" type="Panel" parent="Document" unique_id=446732145]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+grow_horizontal = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_73m6o")
+
+[node name="MarginContainer" type="MarginContainer" parent="Document/TopBar" unique_id=14535129]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Document/TopBar/MarginContainer" unique_id=1375335417]
+layout_mode = 2
+
+[node name="Pin" type="TextureButton" parent="Document/TopBar/MarginContainer/HBoxContainer" unique_id=1252662647]
+custom_minimum_size = Vector2(16, 16)
+custom_maximum_size = Vector2(16, 16)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+toggle_mode = true
+texture_normal = ExtResource("3_u5mka")
+texture_pressed = ExtResource("4_30ma4")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Control" type="Control" parent="Document/TopBar/MarginContainer/HBoxContainer" unique_id=682230491]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Close" type="TextureButton" parent="Document/TopBar/MarginContainer/HBoxContainer" unique_id=1427693932]
+custom_minimum_size = Vector2(16, 16)
+custom_maximum_size = Vector2(16, 16)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+toggle_mode = true
+texture_normal = ExtResource("5_30ma4")
+ignore_texture_size = true
+stretch_mode = 5
+
+[connection signal="toggled" from="Document/TopBar/MarginContainer/HBoxContainer/Pin" to="." method="_on_pin_toggled"]
+[connection signal="pressed" from="Document/TopBar/MarginContainer/HBoxContainer/Close" to="." method="_on_close_pressed"]

@@ -1,0 +1,227 @@
+[gd_scene format=3 uid="uid://du5n5b0repe8q"]
+
+[ext_resource type="Script" uid="uid://d4c4c2hndw7am" path="res://FD_pages/turb.gd" id="1_ks6en"]
+[ext_resource type="Texture2D" uid="uid://2k8cse0h34qw" path="res://imported/FD-TURB.png" id="2_ks6en"]
+[ext_resource type="FontFile" uid="uid://dh04hvxxdo5mk" path="res://external/VCR_OSD_MONO_1.001.ttf" id="3_bty8h"]
+[ext_resource type="Texture2D" uid="uid://bbuqn68sj1v0w" path="res://imported/VALVE_CLOSED.png" id="6_8lme0"]
+
+[node name="Turb" type="Control" unique_id=2039524964]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ks6en")
+
+[node name="Background" type="TextureRect" parent="." unique_id=609474308]
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 480.0
+texture = ExtResource("2_ks6en")
+
+[node name="CONTROLVALVEPOS" type="Label" parent="." unique_id=727552960]
+layout_mode = 0
+offset_left = 97.0
+offset_top = 56.0
+offset_right = 124.0
+offset_bottom = 68.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_bty8h")
+theme_override_font_sizes/font_size = 12
+text = "100"
+horizontal_alignment = 2
+
+[node name="BPVAPOS" type="Label" parent="." unique_id=384204082]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 268.0
+offset_right = 35.0
+offset_bottom = 280.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_bty8h")
+theme_override_font_sizes/font_size = 12
+text = "100"
+horizontal_alignment = 2
+
+[node name="BPVBPOS" type="Label" parent="." unique_id=1884230597]
+layout_mode = 0
+offset_left = 35.0
+offset_top = 268.0
+offset_right = 60.0
+offset_bottom = 280.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_bty8h")
+theme_override_font_sizes/font_size = 12
+text = "100"
+horizontal_alignment = 2
+
+[node name="BPVCPOS" type="Label" parent="." unique_id=107904157]
+layout_mode = 0
+offset_left = 59.0
+offset_top = 268.0
+offset_right = 84.0
+offset_bottom = 280.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_bty8h")
+theme_override_font_sizes/font_size = 12
+text = "100"
+horizontal_alignment = 2
+
+[node name="BPVDPOS" type="Label" parent="." unique_id=1623769874]
+layout_mode = 0
+offset_left = 83.0
+offset_top = 268.0
+offset_right = 108.0
+offset_bottom = 280.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_bty8h")
+theme_override_font_sizes/font_size = 12
+text = "100"
+horizontal_alignment = 2
+
+[node name="MTRPM" type="Label" parent="." unique_id=142882256]
+layout_mode = 0
+offset_left = 536.0
+offset_top = 176.0
+offset_right = 586.0
+offset_bottom = 188.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_bty8h")
+theme_override_font_sizes/font_size = 12
+text = "1600.0"
+horizontal_alignment = 2
+
+[node name="GENHZ" type="Label" parent="." unique_id=1291587509]
+layout_mode = 0
+offset_left = 503.0
+offset_top = 309.0
+offset_right = 622.0
+offset_bottom = 321.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_bty8h")
+theme_override_font_sizes/font_size = 12
+text = "1600.0"
+horizontal_alignment = 2
+
+[node name="GENMW" type="Label" parent="." unique_id=1381469649]
+layout_mode = 0
+offset_left = 503.0
+offset_top = 334.0
+offset_right = 622.0
+offset_bottom = 346.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_bty8h")
+theme_override_font_sizes/font_size = 12
+text = "1600.0"
+horizontal_alignment = 2
+
+[node name="GENDEG" type="Label" parent="." unique_id=532715693]
+layout_mode = 0
+offset_left = 503.0
+offset_top = 321.0
+offset_right = 622.0
+offset_bottom = 333.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_bty8h")
+theme_override_font_sizes/font_size = 12
+text = "1600.0"
+horizontal_alignment = 2
+
+[node name="DEHPSIG" type="Label" parent="." unique_id=115356279]
+layout_mode = 0
+offset_left = 535.0
+offset_top = 57.0
+offset_right = 585.0
+offset_bottom = 69.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_bty8h")
+theme_override_font_sizes/font_size = 12
+text = "1600.0"
+horizontal_alignment = 2
+
+[node name="DEHRPM" type="Label" parent="." unique_id=418017761]
+layout_mode = 0
+offset_left = 535.0
+offset_top = 69.0
+offset_right = 585.0
+offset_bottom = 81.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_bty8h")
+theme_override_font_sizes/font_size = 12
+text = "1600.0"
+horizontal_alignment = 2
+
+[node name="DEHMW" type="Label" parent="." unique_id=156099407]
+layout_mode = 0
+offset_left = 535.0
+offset_top = 81.0
+offset_right = 585.0
+offset_bottom = 93.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_bty8h")
+theme_override_font_sizes/font_size = 12
+text = "1600.0"
+horizontal_alignment = 2
+
+[node name="P_105_RPM" type="Label" parent="." unique_id=1543453346]
+layout_mode = 0
+offset_left = 358.0
+offset_top = 233.0
+offset_right = 399.0
+offset_bottom = 245.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_bty8h")
+theme_override_font_sizes/font_size = 12
+text = "1600"
+horizontal_alignment = 2
+
+[node name="STOPVALVE" type="TextureRect" parent="." unique_id=509970003]
+layout_mode = 0
+offset_left = 54.0
+offset_top = 30.0
+offset_right = 79.0
+offset_bottom = 56.0
+rotation = 1.5708
+texture = ExtResource("6_8lme0")
+
+[node name="CONTROLVALVE" type="TextureRect" parent="." unique_id=1083672190]
+layout_mode = 0
+offset_left = 124.0
+offset_top = 30.0
+offset_right = 149.0
+offset_bottom = 56.0
+rotation = 1.5708
+texture = ExtResource("6_8lme0")
+
+[node name="BPVD" type="TextureRect" parent="." unique_id=154183204]
+layout_mode = 0
+offset_left = 84.0
+offset_top = 226.0
+offset_right = 109.0
+offset_bottom = 252.0
+texture = ExtResource("6_8lme0")
+
+[node name="BPVC" type="TextureRect" parent="." unique_id=1838758424]
+layout_mode = 0
+offset_left = 60.0
+offset_top = 226.0
+offset_right = 85.0
+offset_bottom = 252.0
+texture = ExtResource("6_8lme0")
+
+[node name="BPVB" type="TextureRect" parent="." unique_id=75498874]
+layout_mode = 0
+offset_left = 36.0
+offset_top = 226.0
+offset_right = 61.0
+offset_bottom = 252.0
+texture = ExtResource("6_8lme0")
+
+[node name="BPVA" type="TextureRect" parent="." unique_id=369262583]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 226.0
+offset_right = 37.0
+offset_bottom = 252.0
+texture = ExtResource("6_8lme0")

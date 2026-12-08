@@ -48,6 +48,9 @@
 [ext_resource type="PackedScene" uid="uid://d0arb2b0en4jb" path="res://FD_pages/prim.tscn" id="34_p7oqj"]
 [ext_resource type="PackedScene" uid="uid://cfq4aeh1xvl8c" path="res://FD_pages/secn.tscn" id="35_aobm4"]
 [ext_resource type="PackedScene" uid="uid://bvulhe8hfgefk" path="res://sevensegmentmodule.tscn" id="35_iloo5"]
+[ext_resource type="PackedScene" uid="uid://du5n5b0repe8q" path="res://FD_pages/turb.tscn" id="36_i1h86"]
+[ext_resource type="PackedScene" uid="uid://b2a2d3wjif4ni" path="res://FD_pages/cond.tscn" id="37_8cdvh"]
+[ext_resource type="PackedScene" uid="uid://c6pnenbud22wb" path="res://FD_pages/prim2.tscn" id="38_52eb8"]
 [ext_resource type="PackedScene" uid="uid://h4pq2pgqqyw2" path="res://valvesymbol.tscn" id="41_jrtx1"]
 [ext_resource type="Shader" uid="uid://u4bgdppbif02" path="res://plasma.gdshader" id="plasma_shader"]
 
@@ -4359,9 +4362,79 @@ page = ExtResource("13_gu47o")
 updateEvery = 0.25
 
 [node name="T_CenterLeft_FD2" parent="ControlRoom/Templates" unique_id=376263298 instance=ExtResource("12_akxrc")]
-transform = Transform3D(1, 0, 0, 0, 0.36918, 0.929358, 0, -0.929358, 0.36918, -1.3782921, 0.2627592, 0.035736084)
-page = ExtResource("13_gu47o")
+transform = Transform3D(1, 0, 0, 0, 0.36918, 0.929358, 0, -0.929358, 0.36918, -1.408292, 0.2627592, 0.035736084)
+page = ExtResource("36_i1h86")
 updateEvery = 0.25
+
+[node name="Label2" type="CSGBox3D" parent="ControlRoom/Templates/T_CenterLeft_FD2" unique_id=1432451514]
+transform = Transform3D(1, -1.19209e-07, 3.42727e-07, 0, 0.999999, 0, 0, -2.98023e-07, 1, 7.62768e-06, 0.0254707, -0.0950002)
+size = Vector3(0.1, 0.001, 0.015)
+material = SubResource("StandardMaterial3D_xlvrw")
+
+[node name="Label3D" type="Label3D" parent="ControlRoom/Templates/T_CenterLeft_FD2/Label2" unique_id=438962724]
+transform = Transform3D(-0.032, 4.83187e-09, 2.11208e-16, 0, -1.39876e-09, 0.032, 4.83187e-09, 0.032, 1.39876e-09, 1.15965e-09, 0.00104, 0.00768)
+modulate = Color(0, 0, 0, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "TURBINE GENERATOR
+FLOW DIAGRAM"
+vertical_alignment = 0
+
+[node name="Label3D2" type="Label3D" parent="ControlRoom/Templates/T_CenterLeft_FD2/Label2" unique_id=924516171]
+transform = Transform3D(-0.022, 3.32191e-09, 1.45205e-16, 0, -9.61651e-10, 0.022, 3.32191e-09, 0.022, 9.61651e-10, 0.0486768, 0.00104, -0.00414001)
+modulate = Color(0, 0, 0, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "FD-TURB"
+horizontal_alignment = 0
+
+[node name="T_CenterLeft_FD3" parent="ControlRoom/Templates" unique_id=2099641204 instance=ExtResource("12_akxrc")]
+transform = Transform3D(1, 0, 0, 0, 0.36918, 0.929358, 0, -0.929358, 0.36918, -1.1182921, 0.2627592, 0.035736084)
+page = ExtResource("37_8cdvh")
+updateEvery = 0.25
+
+[node name="Label2" type="CSGBox3D" parent="ControlRoom/Templates/T_CenterLeft_FD3" unique_id=2126034063]
+transform = Transform3D(1, -1.19209e-07, 3.42727e-07, 0, 0.999999, 0, 0, -2.98023e-07, 1, 7.62768e-06, 0.0254707, -0.0950002)
+size = Vector3(0.1, 0.001, 0.015)
+material = SubResource("StandardMaterial3D_xlvrw")
+
+[node name="Label3D" type="Label3D" parent="ControlRoom/Templates/T_CenterLeft_FD3/Label2" unique_id=453348207]
+transform = Transform3D(-0.032, 4.83187e-09, 2.11208e-16, 0, -1.39876e-09, 0.032, 4.83187e-09, 0.032, 1.39876e-09, 1.15965e-09, 0.00104, 0.00768)
+modulate = Color(0, 0, 0, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "CONDENSATE SYSTEM
+FLOW DIAGRAM"
+vertical_alignment = 0
+
+[node name="Label3D2" type="Label3D" parent="ControlRoom/Templates/T_CenterLeft_FD3/Label2" unique_id=296977505]
+transform = Transform3D(-0.022, 3.32191e-09, 1.45205e-16, 0, -9.61651e-10, 0.022, 3.32191e-09, 0.022, 9.61651e-10, 0.0486768, 0.00104, -0.00414001)
+modulate = Color(0, 0, 0, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "FD-COND"
+horizontal_alignment = 0
+
+[node name="T_CenterLeft_FD4" parent="ControlRoom/Templates" unique_id=1716163869 instance=ExtResource("12_akxrc")]
+transform = Transform3D(1, 0, 0, 0, 0.36918, 0.929358, 0, -0.929358, 0.36918, -0.82829213, 0.2627592, 0.035736084)
+page = ExtResource("38_52eb8")
+updateEvery = 0.25
+
+[node name="Label2" type="CSGBox3D" parent="ControlRoom/Templates/T_CenterLeft_FD4" unique_id=1579716359]
+transform = Transform3D(1, -1.19209e-07, 3.42727e-07, 0, 0.999999, 0, 0, -2.98023e-07, 1, 7.62768e-06, 0.0254707, -0.0950002)
+size = Vector3(0.1, 0.001, 0.015)
+material = SubResource("StandardMaterial3D_xlvrw")
+
+[node name="Label3D" type="Label3D" parent="ControlRoom/Templates/T_CenterLeft_FD4/Label2" unique_id=517281711]
+transform = Transform3D(-0.032, 4.83187e-09, 2.11208e-16, 0, -1.39876e-09, 0.032, 4.83187e-09, 0.032, 1.39876e-09, 1.15965e-09, 0.00104, 0.00768)
+modulate = Color(0, 0, 0, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "PRIMARY LOOP
+FLOW DIAGRAM"
+vertical_alignment = 0
+
+[node name="Label3D2" type="Label3D" parent="ControlRoom/Templates/T_CenterLeft_FD4/Label2" unique_id=1119386844]
+transform = Transform3D(-0.022, 3.32191e-09, 1.45205e-16, 0, -9.61651e-10, 0.022, 3.32191e-09, 0.022, 9.61651e-10, 0.0486768, 0.00104, -0.00414001)
+modulate = Color(0, 0, 0, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "FD-PRIM2"
+horizontal_alignment = 0
 
 [node name="T_CenterLeft_dx_1000" parent="ControlRoom/Templates" unique_id=327565034 instance=ExtResource("12_5c1cw")]
 transform = Transform3D(-1, 0, 0, 0, 0.929358, 0.36917996, 0, 0.36917996, -0.929358, 0.53920746, 0.44598198, 0.10851669)

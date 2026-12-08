@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://c6pnenbud22wb"]
+
+[ext_resource type="Script" uid="uid://cqf3k0ibxi6j4" path="res://FD_pages/prim_2.gd" id="1_4bkfx"]
+[ext_resource type="Texture2D" uid="uid://d1dmvq3t6wn0i" path="res://imported/FD-PRIM2.png" id="2_4bkfx"]
+[ext_resource type="FontFile" uid="uid://dh04hvxxdo5mk" path="res://external/VCR_OSD_MONO_1.001.ttf" id="3_p3kth"]
+[ext_resource type="Texture2D" uid="uid://o77n1vsebl6y" path="res://imported/PUMP_TRIPPED.png" id="4_tj1l7"]
+
+[node name="Prim2" type="Control" unique_id=2039524964]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_4bkfx")
+
+[node name="Background" type="TextureRect" parent="." unique_id=609474308]
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 480.0
+texture = ExtResource("2_4bkfx")
+
+[node name="P706RPM" type="Label" parent="." unique_id=727552960]
+layout_mode = 0
+offset_left = 545.0
+offset_top = 314.0
+offset_right = 599.0
+offset_bottom = 325.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_p3kth")
+theme_override_font_sizes/font_size = 12
+text = "1600.0"
+horizontal_alignment = 2
+
+[node name="P707RPM" type="Label" parent="." unique_id=1690371755]
+layout_mode = 0
+offset_left = 545.0
+offset_top = 370.0
+offset_right = 599.0
+offset_bottom = 381.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_p3kth")
+theme_override_font_sizes/font_size = 12
+text = "1600.0"
+horizontal_alignment = 2
+
+[node name="P706" type="TextureRect" parent="." unique_id=1226835426]
+layout_mode = 0
+offset_left = 500.0
+offset_top = 343.0
+offset_right = 528.0
+offset_bottom = 367.0
+texture = ExtResource("4_tj1l7")
+flip_h = true
+
+[node name="P707" type="TextureRect" parent="." unique_id=1027097783]
+layout_mode = 0
+offset_left = 500.0
+offset_top = 399.0
+offset_right = 528.0
+offset_bottom = 423.0
+texture = ExtResource("4_tj1l7")
+flip_h = true

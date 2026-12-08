@@ -1,6 +1,27 @@
-[gd_scene format=4 uid="uid://cnwyobikxos4a"]
+[gd_scene format=3 uid="uid://cnwyobikxos4a"]
 
 [ext_resource type="FontFile" uid="uid://bs2q3cg21550s" path="res://external/OpenSans_SemiBold.woff2" id="1_opensans"]
+
+[sub_resource type="FontFile" id="FontFile_73m6o"]
+cache/0/variation_coordinates = {}
+cache/0/face_index = 0
+cache/0/embolden = 0.0
+cache/0/transform = Transform2D(1, 0, 0, 1, 0, 0)
+cache/0/spacing_top = 0
+cache/0/spacing_bottom = 0
+cache/0/spacing_space = 0
+cache/0/spacing_glyph = 0
+cache/0/baseline_offset = 0.0
+cache/0/16/0/ascent = 0.0
+cache/0/16/0/descent = 0.0
+cache/0/16/0/underline_position = 0.0
+cache/0/16/0/underline_thickness = 0.0
+cache/0/16/0/scale = 1.0
+cache/0/12/0/ascent = 0.0
+cache/0/12/0/descent = 0.0
+cache/0/12/0/underline_position = 0.0
+cache/0/12/0/underline_thickness = 0.0
+cache/0/12/0/scale = 1.0
 
 [sub_resource type="LabelSettings" id="LabelSettings_c1lg8"]
 line_spacing = 0.0
@@ -35,6 +56,7 @@ alignment = 2
 [node name="Equipment" type="Label" parent="VBoxContainer" unique_id=872593086]
 layout_mode = 2
 size_flags_horizontal = 0
+theme_override_fonts/font = SubResource("FontFile_73m6o")
 text = "SomeReallyLongName"
 label_settings = SubResource("LabelSettings_c1lg8")
 

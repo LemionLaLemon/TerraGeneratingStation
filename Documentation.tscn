@@ -33,6 +33,7 @@ mouse_filter = 2
 script = ExtResource("1_i4rbw")
 
 [node name="Tree" type="Tree" parent="." unique_id=1649699165]
+visible = false
 z_index = 1
 custom_minimum_size = Vector2(300, 0)
 layout_mode = 1
@@ -48,6 +49,7 @@ theme_override_font_sizes/title_button_font_size = 12
 auto_tooltip = false
 
 [node name="Document" type="Panel" parent="." unique_id=1205721408]
+visible = false
 layout_mode = 1
 anchors_preset = -1
 anchor_top = 0.05

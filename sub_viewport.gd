@@ -7,4 +7,4 @@ func _ready() -> void:
 func apply():
 	var plasma = Settings.get_setting("Graphics", "Plasma")
 	disable_3d = not plasma
-	render_target_update_mode = SubViewport.UPDATE_DISABLED if plasma else SubViewport.UPDATE_WHEN_VISIBLE
+	render_target_update_mode = SubViewport.UPDATE_DISABLED if not plasma else SubViewport.UPDATE_WHEN_VISIBLE

@@ -255,6 +255,9 @@ var K13A
 var K13B
 var K14A
 var K14B
+
+# Turbine
+var K20 # Reverse Power Trip Relay
 var RPS
 
 # Interlock Variables
@@ -468,6 +471,8 @@ func _ready():
 	CSDischargeButton = Breaker.new(BusC, null, false)
 	CSPrechargeButton = Breaker.new(BusC, null, false)
 	EFMagnetController = PIDController.new(EFMagnet, "setpoint", TerraTokamak, "plasmaShift", 10000, -3000.0, 0, 0.0)
+	EFMagnetController.setAuto()
+	EFMagnetController.setDemand(0.0) # Shift M
 	links.append(EFMagnetController)
 	
 	# Neutral Beams
@@ -665,9 +670,12 @@ func _ready():
 	links.append(HighPressureFeedwaterHeater)
 	
 	# Turbine Systems
-	BusN = Bus.new(25000, 60, true) # generator terminals, Columbia: 25 kV
+	BusN = Bus.new(25000, 60, true)
 	BusN.setEnergized(false)
 	BusN.voltage = 0.0
+	
+	K20 = Breaker.new(BusA, null, true)
+	
 	GeneratorSyncBreaker = Breaker.new(BusN, null, false)
 	GeneratorSyncBreaker.loads.append(func(): return MainTurbine.getKw())
 	TurbineStopValveBreaker = Breaker.new(BusB, null, false)
@@ -678,9 +686,8 @@ func _ready():
 	TurbineLink.coefficient = 300.0 / sqrt(7.9e6)
 	TurbineLink.gates.append(TurbineStopValve)
 	TurbineLink.gates.append(TurbineControlValve)
-	MainTurbine = TurbineGenerator.new(MainSteam, TurbineLink)
+	MainTurbine = TurbineGenerator.new(MainSteam, TurbineLink, K20)
 	TurbineController = PIDController.new(TurbineControlValve, "demand", MainTurbine, "governorPv", 1, 0.025, 0.0025, 0.0) # PV and setpoint in MW
-	TurbineController.setAuto()
 	MainTurbine.grid = Grid
 	MainTurbine.bus = BusN
 	MainTurbine.stopValve = TurbineStopValve
@@ -861,10 +868,10 @@ func _physics_process(dt):
 	if TurbineSpeedLowerButton.isClosed():
 		TurbineSpeedLowerButton.open()
 		MainTurbine.commandTrim(-TRIM_RPM)
-	if GeneratorSyncBreaker.isClosed() and not MainTurbine.updateBreaker(true):
+	if GeneratorSyncBreaker.isClosed() and not MainTurbine.updateBreaker(true, dt):
 		GeneratorSyncBreaker.open()
 	elif GeneratorSyncBreaker.isOpen():
-		MainTurbine.updateBreaker(false)
+		MainTurbine.updateBreaker(false, dt)
 	
 	# Stepping
 	RPS.step(dt)

@@ -18,8 +18,8 @@ const DH_RATED = 1100.0e3 # J/kg, roughly the isentropic drop from ~7 MPa to con
 const EFF = 0.9
 const LOSS_RATED = 0.005
 const H = 4.0
-const SYNC_PHASE = 0.17 # rad, about 10 deg either side of the synchroscope noon
-const SYNC_SLIP_HZ = 0.5
+const SYNC_PHASE = 0.10 # 6 deg
+const SYNC_SLIP_HZ = 0.15
 const PULLOUT = 2.5
 const INITIAL_LOAD_MW = 10.0
 const MOTORING_TRIP_S = 3.0
@@ -47,6 +47,7 @@ var generatorPhase: float = 0.0
 var gridPhase: float = 0.0
 var deltPhase: float = 0.0
 var slipHz: float = 0.0
+var loadNoise: float = 0.0
 
 var synchronized: bool = false
 var pElec: float = 0.0
@@ -55,14 +56,17 @@ var governorRef: float = 0.0
 var motoringT: float = 0.0
 var tripReason: String = ""
 
+var reversePowerRelay 
+
 var _lastPidMode: int = 0
 
 const MODE_LOAD = 2
 const MODE_GOV_SPEED = 3
 
-func _init(Steam, SteamLink, RatedPower = 200.0e6):
+func _init(Steam, SteamLink, ReversePowerRelay, RatedPower = 200.0e6):
 	steam = Steam
 	steamLink = SteamLink
+	reversePowerRelay = ReversePowerRelay
 	ratedPower = RatedPower
 
 func trip(reason = "MANUAL"):
@@ -83,6 +87,7 @@ func reset():
 	if tripped and not synchronized and _controlPowerOk():
 		tripped = false
 		tripReason = ""
+		reversePowerRelay.close()
 
 func canSync():
 	return not tripped and excited and grid != null and grid.energized() and absf(slipHz) < SYNC_SLIP_HZ and absf(deltPhase) < SYNC_PHASE
@@ -94,7 +99,7 @@ func commandTrim(delta):
 		speedTarget = clamp(speedTarget + delta, 0.95 * RATED_RPM, 1.05 * RATED_RPM)
 
 # Called every tick with the state of the generator breaker. Returns whether it should stay closed.
-func updateBreaker(closed: bool) -> bool:
+func updateBreaker(closed: bool, dt: float) -> bool:
 	if closed and not synchronized:
 		# closing: only good inside the sync window, otherwise the generator takes a hit and trips
 		if canSync():
@@ -109,9 +114,16 @@ func updateBreaker(closed: bool) -> bool:
 		if grid == null or not grid.energized():
 			synchronized = false
 			return false
-		if tripped and pMech < 0.1 * _pLoss():
-			synchronized = false # reverse power relay
-			return false
+		if pElec < -0.5 * _pLoss():
+			motoringT += dt
+			reversePowerRelay.open()
+			if motoringT >= MOTORING_TRIP_S:
+				synchronized = false
+				trip("REVERSE POWER")
+				return false
+		else:
+			motoringT = 0.0
+			reversePowerRelay.close()
 	return closed
 
 func getMode():
@@ -214,14 +226,10 @@ func step(dt):
 	var pLoss = _pLoss()
 	if synchronized:
 		rpm = RATED_RPM * fGrid / 60.0
-		pElec = max(pMech - pLoss, 0.0)
+		
+		loadNoise += -loadNoise * dt / 5.0 + 0.5e6 * sqrt(2.0 * dt / 5.0) * randfn(0.0, 1.0)
+		pElec = pMech - pLoss + loadNoise
 		governorPv = pElec / 1.0e6 # MW
-		if pMech < 0.1 * pLoss:
-			motoringT += dt
-			if motoringT >= MOTORING_TRIP_S:
-				trip("ANTI-MOTORING")
-		else:
-			motoringT = 0.0
 	else:
 		pElec = 0.0
 		var w = rpm / RATED_RPM

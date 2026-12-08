@@ -1,12 +1,15 @@
 [gd_scene format=3 uid="uid://dpxrstjdnv05b"]
 
+[ext_resource type="PackedScene" uid="uid://cny185keopqid" path="res://Settings.tscn" id="1_d7xdh"]
 [ext_resource type="Script" uid="uid://ci0fc4prf16l8" path="res://spawn_banana.gd" id="1_nxogm"]
 [ext_resource type="PackedScene" uid="uid://sjyn56p4d1dk" path="res://imported/banana.tscn" id="2_3253y"]
+[ext_resource type="Script" uid="uid://d3e3uh72vtldr" path="res://world_environment.gd" id="3_8f3uq"]
 [ext_resource type="Script" uid="uid://blpg3i0sttkeq" path="res://hover.gd" id="4_g4bmd"]
 [ext_resource type="PackedScene" uid="uid://ckgx6i6g04d0a" path="res://blender-models/panel_symbols/transformer_winding.blend" id="8_73fnb"]
 [ext_resource type="Script" uid="uid://b5utvkg8nm2nk" path="res://player.gd" id="8_xlvrw"]
 [ext_resource type="PackedScene" uid="uid://bcqlf8d3fj51g" path="res://annunciatorpanel.tscn" id="9_5juve"]
 [ext_resource type="PackedScene" uid="uid://cyhsrtryc3eko" path="res://paneltank.tscn" id="10_7842m"]
+[ext_resource type="Script" uid="uid://ctu4omuje7nwl" path="res://sub_viewport.gd" id="10_dfda0"]
 [ext_resource type="PackedScene" uid="uid://caqjbhjp4dgvo" path="res://annunciator.tscn" id="10_fy5k1"]
 [ext_resource type="ArrayMesh" uid="uid://c7neptxkam3g4" path="res://blender-models/panelarrow.blend" id="10_hyak3"]
 [ext_resource type="PackedScene" uid="uid://dljbg2wqe42th" path="res://Annunciator_Controls.tscn" id="11_5c1cw"]
@@ -46,6 +49,13 @@
 [ext_resource type="PackedScene" uid="uid://bvulhe8hfgefk" path="res://sevensegmentmodule.tscn" id="35_iloo5"]
 [ext_resource type="PackedScene" uid="uid://h4pq2pgqqyw2" path="res://valvesymbol.tscn" id="41_jrtx1"]
 [ext_resource type="Shader" uid="uid://u4bgdppbif02" path="res://plasma.gdshader" id="plasma_shader"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_i6j5g"]
+bg_color = Color(1, 1, 1, 0.329412)
+corner_radius_top_left = 1335
+corner_radius_top_right = 1335
+corner_radius_bottom_right = 1335
+corner_radius_bottom_left = 1335
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_3253y"]
 sky_top_color = Color(0.413116, 0.483979, 0.582584, 1)
@@ -255,13 +265,6 @@ paper_label_text = "Main Steam Header Steam Fkiw"
 unit_text = "kg/s"
 metadata/_custom_type_script = "uid://doddov2e23i40"
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_i6j5g"]
-bg_color = Color(1, 1, 1, 0.329412)
-corner_radius_top_left = 1335
-corner_radius_top_right = 1335
-corner_radius_bottom_right = 1335
-corner_radius_bottom_left = 1335
-
 [sub_resource type="BoxMesh" id="BoxMesh_m514l"]
 size = Vector3(46, 24, 46)
 
@@ -336,8 +339,62 @@ shader_parameter/debug_view = 0
 
 [node name="Node3D" type="Node3D" unique_id=758603406]
 
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2051196655]
+
+[node name="Control" type="Control" parent="CanvasLayer" unique_id=2075494268]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="Arm" type="TextureRect" parent="CanvasLayer/Control" unique_id=337195033]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -1660.0
+offset_top = -800.0
+offset_right = 2436.0
+offset_bottom = 1104.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.309, 0.309)
+pivot_offset = Vector2(1660, 800)
+mouse_filter = 2
+texture = ExtResource("23_aobyt")
+
+[node name="Dot" type="Panel" parent="CanvasLayer/Control" unique_id=512086312]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -1.5
+offset_top = -1.5
+offset_right = 1.5
+offset_bottom = 1.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_i6j5g")
+
+[node name="SettingsLayer" type="CanvasLayer" parent="." unique_id=57596466]
+layer = 10
+
+[node name="SettingsMenu" parent="SettingsLayer" unique_id=1907314515 instance=ExtResource("1_d7xdh")]
+unique_name_in_owner = true
+z_index = 10
+
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1183010833]
 environment = SubResource("Environment_m7jmp")
+script = ExtResource("3_8f3uq")
 
 [node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=1881940546]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.914501, -0.15, -0.00598693)
@@ -561,6 +618,7 @@ material = SubResource("StandardMaterial3D_y2354")
 
 [node name="SubViewport" type="SubViewport" parent="ControlRoom/BigPanelCenter/InCoreCamera" unique_id=586012767]
 size = Vector2i(640, 400)
+script = ExtResource("10_dfda0")
 
 [node name="InCoreCamera" type="Camera3D" parent="ControlRoom/BigPanelCenter/InCoreCamera/SubViewport" unique_id=272935072]
 transform = Transform3D(1, 0, 0, 0, 0.946784, 0.611551, 0, -0.321869, 1.79889, 0, 19.972, 19.5388)
@@ -5899,52 +5957,6 @@ litColor = Color(0.901714, 0.181276, 0.246103, 1)
 
 [node name="Controls" parent="ControlRoom/AnnunciatorCenter" unique_id=1952960648 instance=ExtResource("11_5c1cw")]
 transform = Transform3D(0.999999, 0, 0, 0, 0.972775, 0.231748, 0, -0.231748, 0.972776, 3.39809, -2.99239, -3.65837)
-
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2051196655]
-
-[node name="Control" type="Control" parent="CanvasLayer" unique_id=2075494268]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-mouse_filter = 2
-
-[node name="Arm" type="TextureRect" parent="CanvasLayer/Control" unique_id=337195033]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -1660.0
-offset_top = -800.0
-offset_right = 2436.0
-offset_bottom = 1104.0
-grow_horizontal = 2
-grow_vertical = 2
-scale = Vector2(0.309, 0.309)
-pivot_offset = Vector2(1660, 800)
-mouse_filter = 2
-texture = ExtResource("23_aobyt")
-
-[node name="Dot" type="Panel" parent="CanvasLayer/Control" unique_id=512086312]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -1.5
-offset_top = -1.5
-offset_right = 1.5
-offset_bottom = 1.5
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_i6j5g")
 
 [node name="plant" parent="." unique_id=1225199360 instance=ExtResource("24_i6j5g")]
 

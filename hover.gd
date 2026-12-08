@@ -39,12 +39,12 @@ func set_highlight(node, state):
 	if node == null:
 		return
 	for mesh in meshes.get(node, []):
-		mesh.material_overlay = highlight if state else null
+		mesh.material_overlay = highlight if state and Settings.get_setting("Control", "Highlight") else null
 
 func update_tooltip():
 	var equipment = tooltip.get_node("VBoxContainer/Equipment")
 	var description = tooltip.get_node("VBoxContainer/Description")
-	if hovered == null or not Settings.hover_descriptions:
+	if hovered == null or not Settings.get_setting("Control", "Tooltip"):
 		tooltip.hide()
 		return
 	equipment.visible = not hovered.equipmentTag == ""
@@ -54,6 +54,9 @@ func update_tooltip():
 	tooltip.show()
 
 func _physics_process(delta: float) -> void:
+	var settings_menu = get_tree().current_scene.get_node_or_null("%SettingsMenu")
+	if settings_menu and settings_menu.menu_open:
+		return
 	var target = pick()
 	if target != hovered:
 		set_highlight(hovered, false)

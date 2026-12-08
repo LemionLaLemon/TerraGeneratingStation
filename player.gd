@@ -31,14 +31,15 @@ func _ready():
 	_fitArm()
 
 func _input(event):
+	if event is InputEventKey and event.pressed and event.keycode == KEY_ESCAPE:
+		%SettingsMenu.close() if %SettingsMenu.menu_open else %SettingsMenu.open()
+	if %SettingsMenu.menu_open:
+		return
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		rotate_y(-event.relative.x * mouse_sens)
 		cam.rotate_x(-event.relative.y * mouse_sens)
 		cam.rotation.x = clamp(cam.rotation.x, deg_to_rad(-89), deg_to_rad(89))
-		
-	if event is InputEventKey and event.pressed and event.keycode == KEY_ESCAPE:
-		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-		
+
 	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_F:
 		if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
@@ -64,6 +65,8 @@ func _input(event):
 		_pokeArm()
 
 func _process(dt):
+	if %SettingsMenu.menu_open:
+		return
 	var captured = Input.mouse_mode == Input.MOUSE_MODE_CAPTURED and not rmbLock
 	var rmb = CameraRig.mouse_button(MOUSE_BUTTON_RIGHT)
 	var show = captured and rmb
@@ -73,6 +76,8 @@ func _process(dt):
 	Dot.visible = captured and not rmb
 
 func _physics_process(dt):
+	if %SettingsMenu.menu_open:
+		return
 	var dir = Vector3.ZERO
 	if CameraRig.phys_key(KEY_W): dir -= transform.basis.z
 	if CameraRig.phys_key(KEY_S): dir += transform.basis.z

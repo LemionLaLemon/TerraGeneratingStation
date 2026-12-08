@@ -36,6 +36,10 @@ enabled=PackedStringArray("res://addons/godot_super-wakatime/plugin.cfg")
 
 interactable=""
 
+[gui]
+
+theme/custom="uid://d17lk21s72jyy"
+
 [physics]
 
 3d/physics_engine="Jolt Physics"
@@ -43,6 +47,5 @@ interactable=""
 [rendering]
 
 reflections/reflection_atlas/reflection_count=2
-
 textures/default_filters/anisotropic_filtering_level=4
 anti_aliasing/quality/msaa_3d=1

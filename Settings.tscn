@@ -1,0 +1,213 @@
+[gd_scene format=3 uid="uid://cny185keopqid"]
+
+[ext_resource type="Script" uid="uid://cqsuvrd3a2hsm" path="res://settingsmenu.gd" id="1_2fv1l"]
+[ext_resource type="Theme" uid="uid://d17lk21s72jyy" path="res://maintheme.tres" id="1_bvb5x"]
+
+[node name="Settings" type="Control" unique_id=1907314515]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_2fv1l")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=468252334]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.45490196)
+
+[node name="TabContainer" type="TabContainer" parent="." unique_id=37659216]
+custom_minimum_size = Vector2(680, 420)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -42.0
+offset_top = -20.0
+offset_right = 42.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_bvb5x")
+current_tab = 0
+
+[node name="GRAPHICS" type="TabBar" parent="TabContainer" unique_id=964262229]
+layout_mode = 2
+theme = ExtResource("1_bvb5x")
+metadata/_tab_index = 0
+metadata/_tab_name = "GRAPHICS"
+
+[node name="MarginContainer" type="MarginContainer" parent="TabContainer/GRAPHICS" unique_id=208579059]
+layout_mode = 0
+offset_right = 680.0
+offset_bottom = 397.0
+size_flags_vertical = 3
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 30
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 30
+
+[node name="Settings" type="VBoxContainer" parent="TabContainer/GRAPHICS/MarginContainer" unique_id=1286746548]
+layout_mode = 2
+
+[node name="MSAA" type="HBoxContainer" parent="TabContainer/GRAPHICS/MarginContainer/Settings" unique_id=1151482686]
+custom_minimum_size = Vector2(0, 25)
+custom_maximum_size = Vector2(-1, 25)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="TabContainer/GRAPHICS/MarginContainer/Settings/MSAA" unique_id=1319893421]
+layout_mode = 2
+theme = ExtResource("1_bvb5x")
+text = "ANTIALIASING"
+
+[node name="OptionButton" type="OptionButton" parent="TabContainer/GRAPHICS/MarginContainer/Settings/MSAA" unique_id=1766801927]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+size_flags_horizontal = 10
+mouse_default_cursor_shape = 2
+theme = ExtResource("1_bvb5x")
+selected = 1
+item_count = 4
+popup/item_0/text = "DISABLED"
+popup/item_0/id = 3
+popup/item_1/text = "MSAA x2"
+popup/item_1/id = 0
+popup/item_2/text = "MSAA x4"
+popup/item_2/id = 1
+popup/item_3/text = "MSAA x8"
+popup/item_3/id = 2
+
+[node name="SSAO" type="HBoxContainer" parent="TabContainer/GRAPHICS/MarginContainer/Settings" unique_id=504276554]
+custom_minimum_size = Vector2(0, 25)
+custom_maximum_size = Vector2(-1, 25)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="TabContainer/GRAPHICS/MarginContainer/Settings/SSAO" unique_id=881110458]
+layout_mode = 2
+theme = ExtResource("1_bvb5x")
+text = "AMBIENT OCCLUSION"
+
+[node name="OptionButton" type="OptionButton" parent="TabContainer/GRAPHICS/MarginContainer/Settings/SSAO" unique_id=1960124575]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+size_flags_horizontal = 10
+mouse_default_cursor_shape = 2
+theme = ExtResource("1_bvb5x")
+selected = 1
+item_count = 2
+popup/item_0/text = "DISABLED"
+popup/item_0/id = 0
+popup/item_1/text = "ENABLED"
+popup/item_1/id = 1
+
+[node name="PLASMA" type="HBoxContainer" parent="TabContainer/GRAPHICS/MarginContainer/Settings" unique_id=1790356308]
+custom_minimum_size = Vector2(0, 25)
+custom_maximum_size = Vector2(-1, 25)
+layout_mode = 2
+
+[node name="ANTIALIASING" type="Label" parent="TabContainer/GRAPHICS/MarginContainer/Settings/PLASMA" unique_id=1375983205]
+layout_mode = 2
+theme = ExtResource("1_bvb5x")
+text = "PLASMA RENDERING"
+
+[node name="OptionButton" type="OptionButton" parent="TabContainer/GRAPHICS/MarginContainer/Settings/PLASMA" unique_id=1126632494]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+size_flags_horizontal = 10
+mouse_default_cursor_shape = 2
+theme = ExtResource("1_bvb5x")
+selected = 1
+item_count = 2
+popup/item_0/text = "DISABLED"
+popup/item_0/id = 0
+popup/item_1/text = "ENABLED"
+popup/item_1/id = 1
+
+[node name="Save" type="Button" parent="TabContainer/GRAPHICS/MarginContainer" unique_id=807689633]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+mouse_default_cursor_shape = 2
+text = "SAVE AND CLOSE"
+
+[node name="CONTROL" type="TabBar" parent="TabContainer" unique_id=1263322570]
+visible = false
+layout_mode = 2
+theme = ExtResource("1_bvb5x")
+metadata/_tab_index = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="TabContainer/CONTROL" unique_id=822836155]
+layout_mode = 0
+offset_right = 680.0
+offset_bottom = 397.0
+size_flags_vertical = 3
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 30
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 30
+
+[node name="Settings" type="VBoxContainer" parent="TabContainer/CONTROL/MarginContainer" unique_id=1934453493]
+layout_mode = 2
+
+[node name="Highlight" type="HBoxContainer" parent="TabContainer/CONTROL/MarginContainer/Settings" unique_id=329952829]
+custom_minimum_size = Vector2(0, 25)
+custom_maximum_size = Vector2(-1, 25)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="TabContainer/CONTROL/MarginContainer/Settings/Highlight" unique_id=508411630]
+layout_mode = 2
+theme = ExtResource("1_bvb5x")
+text = "EQUIPMENT HOVER HIGHLIGHTS"
+
+[node name="OptionButton" type="OptionButton" parent="TabContainer/CONTROL/MarginContainer/Settings/Highlight" unique_id=641700427]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+size_flags_horizontal = 10
+mouse_default_cursor_shape = 2
+theme = ExtResource("1_bvb5x")
+selected = 1
+item_count = 2
+popup/item_0/text = "DISABLED"
+popup/item_0/id = 0
+popup/item_1/text = "ENABLED"
+popup/item_1/id = 1
+
+[node name="Tooltip" type="HBoxContainer" parent="TabContainer/CONTROL/MarginContainer/Settings" unique_id=693562364]
+custom_minimum_size = Vector2(0, 25)
+custom_maximum_size = Vector2(-1, 25)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="TabContainer/CONTROL/MarginContainer/Settings/Tooltip" unique_id=337246664]
+layout_mode = 2
+theme = ExtResource("1_bvb5x")
+text = "EQUIPMENT TOOLTIPS"
+
+[node name="OptionButton" type="OptionButton" parent="TabContainer/CONTROL/MarginContainer/Settings/Tooltip" unique_id=553583624]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+size_flags_horizontal = 10
+mouse_default_cursor_shape = 2
+theme = ExtResource("1_bvb5x")
+selected = 1
+item_count = 2
+popup/item_0/text = "DISABLED"
+popup/item_0/id = 0
+popup/item_1/text = "ENABLED"
+popup/item_1/id = 1
+
+[node name="Save" type="Button" parent="TabContainer/CONTROL/MarginContainer" unique_id=1921806048]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+mouse_default_cursor_shape = 2
+text = "SAVE AND CLOSE"
+
+[connection signal="pressed" from="TabContainer/GRAPHICS/MarginContainer/Save" to="." method="_on_save_pressed"]
+[connection signal="pressed" from="TabContainer/CONTROL/MarginContainer/Save" to="." method="_on_save_pressed"]

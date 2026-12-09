@@ -5,7 +5,7 @@ extends CharacterBody3D
 var gravity = 9.8
 
 @onready var cam = $Camera3D
-@onready var cameraFOVNormal = cam.fov
+@onready var cameraFOVNormal: float = cam.fov
 @onready var Arm = get_parent().get_node("CanvasLayer/Control/Arm")
 @onready var Dot = get_parent().get_node("CanvasLayer/Control/Dot")
 var cameraFOVZoomed: float = 25.0
@@ -23,6 +23,7 @@ var armShoulder = Vector2(3800, 1500)
 var armComp = Vector2.ZERO
 var armScale = Vector2.ONE
 var pokeTween
+var target = cameraFOVNormal # FOV target
 
 func _ready():
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
@@ -82,6 +83,14 @@ func _process(dt):
 		_swingArm()
 	Arm.visible = show
 	Dot.visible = captured and not rmb
+	
+	var target: float = cameraFOVNormal
+	if Input.is_action_pressed("Zoom"):
+		target = cameraFOVZoomed
+	else:
+		cameraFOVZoomed = zoomDefault
+	
+	cam.fov = lerp(cam.fov, target, 1.0 - exp(-10.0 * dt))
 
 func _physics_process(dt):
 	if %SettingsMenu.menu_open:
@@ -97,14 +106,6 @@ func _physics_process(dt):
 	if not is_on_floor():
 		velocity.y -= gravity * dt
 	move_and_slide()
-	
-	var target = cameraFOVNormal
-	if Input.is_key_pressed(KEY_E):
-		target = cameraFOVZoomed
-	else:
-		cameraFOVZoomed = zoomDefault
-	
-	cam.fov = lerp(cam.fov, target, 1.0 - exp(-10.0 * dt))
 	
 	var obj = null
 	var pos = get_viewport().get_mouse_position()

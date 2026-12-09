@@ -3,48 +3,48 @@
 [ext_resource type="FontFile" uid="uid://dh04hvxxdo5mk" path="res://external/VCR_OSD_MONO_1.001.ttf" id="1_7o5h2"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nglji"]
+content_margin_left = 5.0
+content_margin_top = 5.0
+content_margin_right = 5.0
+content_margin_bottom = 5.0
 bg_color = Color(0.12824878, 0.12824878, 0.12824878, 1)
 border_width_left = 1
 border_width_top = 1
 border_width_right = 1
 border_width_bottom = 1
-expand_margin_left = 5.0
-expand_margin_top = 5.0
-expand_margin_right = 5.0
-expand_margin_bottom = 5.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_u8pns"]
+content_margin_left = 5.0
+content_margin_top = 5.0
+content_margin_right = 5.0
+content_margin_bottom = 5.0
 bg_color = Color(0.12824878, 0.12824878, 0.12824878, 1)
 border_width_left = 1
 border_width_top = 1
 border_width_right = 1
 border_width_bottom = 1
-expand_margin_left = 5.0
-expand_margin_top = 5.0
-expand_margin_right = 5.0
-expand_margin_bottom = 5.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_c1lg8"]
+content_margin_left = 5.0
+content_margin_top = 5.0
+content_margin_right = 5.0
+content_margin_bottom = 5.0
 bg_color = Color(0, 0, 0, 1)
 border_width_left = 1
 border_width_top = 1
 border_width_right = 1
 border_width_bottom = 1
-expand_margin_left = 5.0
-expand_margin_top = 5.0
-expand_margin_right = 5.0
-expand_margin_bottom = 5.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hb08f"]
+content_margin_left = 5.0
+content_margin_top = 5.0
+content_margin_right = 5.0
+content_margin_bottom = 5.0
 bg_color = Color(0.19287801, 0.19287798, 0.19287798, 1)
 border_width_left = 1
 border_width_top = 1
 border_width_right = 1
 border_width_bottom = 1
-expand_margin_left = 5.0
-expand_margin_top = 5.0
-expand_margin_right = 5.0
-expand_margin_bottom = 5.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0jrd7"]
 content_margin_left = 4.0
@@ -70,6 +70,9 @@ expand_margin_bottom = 2.0
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_nglji"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hankf"]
+content_margin_left = 5.0
+content_margin_top = 3.0
+content_margin_bottom = 5.0
 bg_color = Color(0.11203655, 0.11203653, 0.11203653, 1)
 border_width_left = 1
 border_width_top = 1
@@ -78,6 +81,9 @@ border_width_bottom = 1
 border_color = Color(0.50736076, 0.5073607, 0.5073607, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fgu1d"]
+content_margin_left = 5.0
+content_margin_top = 3.0
+content_margin_bottom = 5.0
 bg_color = Color(0.11203655, 0.11203653, 0.11203653, 1)
 border_width_left = 1
 border_width_top = 1
@@ -86,6 +92,9 @@ border_width_bottom = 1
 border_color = Color(1, 1, 1, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_t6avc"]
+content_margin_left = 5.0
+content_margin_top = 3.0
+content_margin_bottom = 5.0
 bg_color = Color(0.11203655, 0.11203653, 0.11203653, 1)
 border_width_left = 1
 border_width_top = 1
@@ -94,6 +103,9 @@ border_width_bottom = 1
 border_color = Color(1, 1, 1, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2fv1l"]
+content_margin_left = 5.0
+content_margin_top = 3.0
+content_margin_bottom = 5.0
 bg_color = Color(0, 0, 0, 1)
 border_width_left = 1
 border_width_top = 1
@@ -102,6 +114,9 @@ border_width_bottom = 1
 border_color = Color(1, 1, 1, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hxsja"]
+content_margin_left = 5.0
+content_margin_top = 3.0
+content_margin_bottom = 5.0
 bg_color = Color(0.11203655, 0.11203653, 0.11203653, 1)
 border_width_left = 1
 border_width_top = 1

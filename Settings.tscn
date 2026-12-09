@@ -3,6 +3,59 @@
 [ext_resource type="Script" uid="uid://cqsuvrd3a2hsm" path="res://settingsmenu.gd" id="1_2fv1l"]
 [ext_resource type="Theme" uid="uid://d17lk21s72jyy" path="res://maintheme.tres" id="1_bvb5x"]
 [ext_resource type="FontFile" uid="uid://dh04hvxxdo5mk" path="res://external/VCR_OSD_MONO_1.001.ttf" id="3_mx4kw"]
+[ext_resource type="Script" uid="uid://cljityroeyphu" path="res://bind_button.gd" id="4_sfvul"]
+[ext_resource type="Texture2D" uid="uid://nsfp43uh6mi5" path="res://imported/reset.png" id="5_blqn1"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mx4kw"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[sub_resource type="InputEventKey" id="InputEventKey_sfvul"]
+device = -1
+keycode = 69
+physical_keycode = 69
+unicode = 101
+
+[sub_resource type="InputEventMouseButton" id="InputEventMouseButton_sfvul"]
+device = -1
+button_mask = 8
+position = Vector2(704.2031, 10.7265625)
+global_position = Vector2(713.2031, 58.726563)
+button_index = 4
+pressed = true
+
+[sub_resource type="InputEventMouseButton" id="InputEventMouseButton_blqn1"]
+device = -1
+button_mask = 16
+position = Vector2(546.58984, 16.632813)
+global_position = Vector2(555.58984, 64.63281)
+button_index = 5
+pressed = true
+
+[sub_resource type="InputEventKey" id="InputEventKey_j7x76"]
+device = -1
+keycode = 70
+physical_keycode = 70
+unicode = 102
+
+[sub_resource type="InputEventKey" id="InputEventKey_71mvm"]
+device = -1
+keycode = 4194306
+physical_keycode = 4194306
+
+[sub_resource type="InputEventKey" id="InputEventKey_8uskx"]
+device = -1
+keycode = 81
+physical_keycode = 81
+unicode = 113
 
 [node name="Settings" type="Control" unique_id=1907314515]
 layout_mode = 3
@@ -41,6 +94,7 @@ current_tab = 0
 
 [node name="GRAPHICS" type="TabBar" parent="TabContainer" unique_id=964262229]
 layout_mode = 2
+focus_mode = 0
 theme = ExtResource("1_bvb5x")
 metadata/_tab_index = 0
 metadata/_tab_name = "GRAPHICS"
@@ -58,6 +112,13 @@ theme_override_constants/margin_bottom = 30
 [node name="Settings" type="VBoxContainer" parent="TabContainer/GRAPHICS/MarginContainer" unique_id=1286746548]
 layout_mode = 2
 
+[node name="Label" type="Label" parent="TabContainer/GRAPHICS/MarginContainer/Settings" unique_id=1274853761]
+layout_mode = 2
+theme = ExtResource("1_bvb5x")
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_fonts/font = ExtResource("3_mx4kw")
+text = "QUALITY"
+
 [node name="MSAA" type="HBoxContainer" parent="TabContainer/GRAPHICS/MarginContainer/Settings" unique_id=1151482686]
 custom_minimum_size = Vector2(0, 25)
 custom_maximum_size = Vector2(-1, 25)
@@ -70,9 +131,10 @@ theme_override_fonts/font = ExtResource("3_mx4kw")
 text = "ANTIALIASING"
 
 [node name="OptionButton" type="OptionButton" parent="TabContainer/GRAPHICS/MarginContainer/Settings/MSAA" unique_id=1766801927]
-custom_minimum_size = Vector2(150, 0)
+custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 size_flags_horizontal = 10
+focus_mode = 0
 mouse_default_cursor_shape = 2
 theme = ExtResource("1_bvb5x")
 selected = 1
@@ -98,9 +160,10 @@ theme_override_fonts/font = ExtResource("3_mx4kw")
 text = "AMBIENT OCCLUSION"
 
 [node name="OptionButton" type="OptionButton" parent="TabContainer/GRAPHICS/MarginContainer/Settings/SSAO" unique_id=1960124575]
-custom_minimum_size = Vector2(150, 0)
+custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 size_flags_horizontal = 10
+focus_mode = 0
 mouse_default_cursor_shape = 2
 theme = ExtResource("1_bvb5x")
 selected = 1
@@ -122,9 +185,10 @@ theme_override_fonts/font = ExtResource("3_mx4kw")
 text = "PLASMA RENDERING"
 
 [node name="OptionButton" type="OptionButton" parent="TabContainer/GRAPHICS/MarginContainer/Settings/PLASMA" unique_id=1126632494]
-custom_minimum_size = Vector2(150, 0)
+custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 size_flags_horizontal = 10
+focus_mode = 0
 mouse_default_cursor_shape = 2
 theme = ExtResource("1_bvb5x")
 selected = 1
@@ -138,16 +202,18 @@ popup/item_1/id = 1
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 8
+focus_mode = 0
 mouse_default_cursor_shape = 2
 text = "SAVE AND CLOSE"
 
-[node name="CONTROL" type="TabBar" parent="TabContainer" unique_id=1263322570]
+[node name="CONTROLS" type="TabBar" parent="TabContainer" unique_id=1263322570]
 visible = false
 layout_mode = 2
+focus_mode = 0
 theme = ExtResource("1_bvb5x")
 metadata/_tab_index = 1
 
-[node name="MarginContainer" type="MarginContainer" parent="TabContainer/CONTROL" unique_id=822836155]
+[node name="MarginContainer" type="MarginContainer" parent="TabContainer/CONTROLS" unique_id=822836155]
 layout_mode = 0
 offset_right = 680.0
 offset_bottom = 397.0
@@ -157,24 +223,32 @@ theme_override_constants/margin_top = 30
 theme_override_constants/margin_right = 40
 theme_override_constants/margin_bottom = 30
 
-[node name="Settings" type="VBoxContainer" parent="TabContainer/CONTROL/MarginContainer" unique_id=1934453493]
+[node name="Settings" type="VBoxContainer" parent="TabContainer/CONTROLS/MarginContainer" unique_id=1934453493]
 layout_mode = 2
 
-[node name="Highlight" type="HBoxContainer" parent="TabContainer/CONTROL/MarginContainer/Settings" unique_id=329952829]
+[node name="Label" type="Label" parent="TabContainer/CONTROLS/MarginContainer/Settings" unique_id=1367945754]
+layout_mode = 2
+theme = ExtResource("1_bvb5x")
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_fonts/font = ExtResource("3_mx4kw")
+text = "EQUIPMENT HOVER"
+
+[node name="Highlight" type="HBoxContainer" parent="TabContainer/CONTROLS/MarginContainer/Settings" unique_id=329952829]
 custom_minimum_size = Vector2(0, 25)
 custom_maximum_size = Vector2(-1, 25)
 layout_mode = 2
 
-[node name="Label" type="Label" parent="TabContainer/CONTROL/MarginContainer/Settings/Highlight" unique_id=508411630]
+[node name="Label" type="Label" parent="TabContainer/CONTROLS/MarginContainer/Settings/Highlight" unique_id=508411630]
 layout_mode = 2
 theme = ExtResource("1_bvb5x")
 theme_override_fonts/font = ExtResource("3_mx4kw")
 text = "EQUIPMENT HOVER HIGHLIGHTS"
 
-[node name="OptionButton" type="OptionButton" parent="TabContainer/CONTROL/MarginContainer/Settings/Highlight" unique_id=641700427]
-custom_minimum_size = Vector2(150, 0)
+[node name="OptionButton" type="OptionButton" parent="TabContainer/CONTROLS/MarginContainer/Settings/Highlight" unique_id=641700427]
+custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 size_flags_horizontal = 10
+focus_mode = 0
 mouse_default_cursor_shape = 2
 theme = ExtResource("1_bvb5x")
 selected = 1
@@ -184,21 +258,22 @@ popup/item_0/id = 0
 popup/item_1/text = "ENABLED"
 popup/item_1/id = 1
 
-[node name="Tooltip" type="HBoxContainer" parent="TabContainer/CONTROL/MarginContainer/Settings" unique_id=693562364]
+[node name="Tooltip" type="HBoxContainer" parent="TabContainer/CONTROLS/MarginContainer/Settings" unique_id=693562364]
 custom_minimum_size = Vector2(0, 25)
 custom_maximum_size = Vector2(-1, 25)
 layout_mode = 2
 
-[node name="Label" type="Label" parent="TabContainer/CONTROL/MarginContainer/Settings/Tooltip" unique_id=337246664]
+[node name="Label" type="Label" parent="TabContainer/CONTROLS/MarginContainer/Settings/Tooltip" unique_id=337246664]
 layout_mode = 2
 theme = ExtResource("1_bvb5x")
 theme_override_fonts/font = ExtResource("3_mx4kw")
-text = "EQUIPMENT TOOLTIPS"
+text = "EQUIPMENT HOVER TOOLTIPS"
 
-[node name="OptionButton" type="OptionButton" parent="TabContainer/CONTROL/MarginContainer/Settings/Tooltip" unique_id=553583624]
-custom_minimum_size = Vector2(150, 0)
+[node name="OptionButton" type="OptionButton" parent="TabContainer/CONTROLS/MarginContainer/Settings/Tooltip" unique_id=553583624]
+custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 size_flags_horizontal = 10
+focus_mode = 0
 mouse_default_cursor_shape = 2
 theme = ExtResource("1_bvb5x")
 selected = 1
@@ -208,12 +283,284 @@ popup/item_0/id = 0
 popup/item_1/text = "ENABLED"
 popup/item_1/id = 1
 
-[node name="Save" type="Button" parent="TabContainer/CONTROL/MarginContainer" unique_id=1921806048]
+[node name="ZoomMode" type="HBoxContainer" parent="TabContainer/CONTROLS/MarginContainer/Settings" unique_id=1055296024]
+custom_minimum_size = Vector2(0, 25)
+custom_maximum_size = Vector2(-1, 25)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="TabContainer/CONTROLS/MarginContainer/Settings/ZoomMode" unique_id=1789283284]
+layout_mode = 2
+theme = ExtResource("1_bvb5x")
+theme_override_fonts/font = ExtResource("3_mx4kw")
+text = "ZOOM MODE"
+
+[node name="OptionButton" type="OptionButton" parent="TabContainer/CONTROLS/MarginContainer/Settings/ZoomMode" unique_id=653225452]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_horizontal = 10
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme = ExtResource("1_bvb5x")
+selected = 0
+item_count = 2
+popup/item_0/text = "HELD"
+popup/item_0/id = 0
+popup/item_1/text = "TOGGLED"
+popup/item_1/id = 1
+
+[node name="Panel" type="Panel" parent="TabContainer/CONTROLS/MarginContainer/Settings" unique_id=2096214819]
+custom_minimum_size = Vector2(0, 1)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_mx4kw")
+
+[node name="Label2" type="Label" parent="TabContainer/CONTROLS/MarginContainer/Settings" unique_id=1643001201]
+layout_mode = 2
+theme = ExtResource("1_bvb5x")
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_fonts/font = ExtResource("3_mx4kw")
+text = "INPUT MAP"
+
+[node name="Zoom" type="HBoxContainer" parent="TabContainer/CONTROLS/MarginContainer/Settings" unique_id=1290134241]
+custom_minimum_size = Vector2(0, 25)
+custom_maximum_size = Vector2(-1, 25)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="TabContainer/CONTROLS/MarginContainer/Settings/Zoom" unique_id=656082733]
+layout_mode = 2
+theme = ExtResource("1_bvb5x")
+theme_override_fonts/font = ExtResource("3_mx4kw")
+text = "ZOOM"
+
+[node name="BindButton" type="Button" parent="TabContainer/CONTROLS/MarginContainer/Settings/Zoom" unique_id=1712562594]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_horizontal = 10
+focus_mode = 0
+mouse_default_cursor_shape = 2
+text = "PRESS A KEY"
+alignment = 0
+script = ExtResource("4_sfvul")
+default = SubResource("InputEventKey_sfvul")
+
+[node name="Reset" type="TextureButton" parent="TabContainer/CONTROLS/MarginContainer/Settings/Zoom/BindButton" unique_id=1548541038]
+visible = false
+custom_minimum_size = Vector2(25, 25)
+custom_maximum_size = Vector2(25, 25)
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_left = -28.0
+offset_right = -3.0
+grow_vertical = 2
+offset_transform_enabled = true
+focus_mode = 0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("5_blqn1")
+ignore_texture_size = true
+stretch_mode = 4
+
+[node name="Zoom_In" type="HBoxContainer" parent="TabContainer/CONTROLS/MarginContainer/Settings" unique_id=2123009933]
+custom_minimum_size = Vector2(0, 25)
+custom_maximum_size = Vector2(-1, 25)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="TabContainer/CONTROLS/MarginContainer/Settings/Zoom_In" unique_id=1970387206]
+layout_mode = 2
+theme = ExtResource("1_bvb5x")
+theme_override_fonts/font = ExtResource("3_mx4kw")
+text = "ZOOM ADJUST IN"
+
+[node name="BindButton" type="Button" parent="TabContainer/CONTROLS/MarginContainer/Settings/Zoom_In" unique_id=1286565363]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_horizontal = 10
+focus_mode = 0
+mouse_default_cursor_shape = 2
+text = "PRESS A KEY"
+alignment = 0
+script = ExtResource("4_sfvul")
+default = SubResource("InputEventMouseButton_sfvul")
+
+[node name="Reset" type="TextureButton" parent="TabContainer/CONTROLS/MarginContainer/Settings/Zoom_In/BindButton" unique_id=1280101292]
+visible = false
+custom_minimum_size = Vector2(25, 25)
+custom_maximum_size = Vector2(25, 25)
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_left = -28.0
+offset_right = -3.0
+grow_vertical = 2
+offset_transform_enabled = true
+focus_mode = 0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("5_blqn1")
+ignore_texture_size = true
+stretch_mode = 4
+
+[node name="Zoom_Out" type="HBoxContainer" parent="TabContainer/CONTROLS/MarginContainer/Settings" unique_id=359913612]
+custom_minimum_size = Vector2(0, 25)
+custom_maximum_size = Vector2(-1, 25)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="TabContainer/CONTROLS/MarginContainer/Settings/Zoom_Out" unique_id=2059194889]
+layout_mode = 2
+theme = ExtResource("1_bvb5x")
+theme_override_fonts/font = ExtResource("3_mx4kw")
+text = "ZOOM ADJUST OUT"
+
+[node name="BindButton" type="Button" parent="TabContainer/CONTROLS/MarginContainer/Settings/Zoom_Out" unique_id=949769038]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_horizontal = 10
+focus_mode = 0
+mouse_default_cursor_shape = 2
+text = "PRESS A KEY"
+alignment = 0
+script = ExtResource("4_sfvul")
+default = SubResource("InputEventMouseButton_blqn1")
+
+[node name="Reset" type="TextureButton" parent="TabContainer/CONTROLS/MarginContainer/Settings/Zoom_Out/BindButton" unique_id=1246209950]
+visible = false
+custom_minimum_size = Vector2(25, 25)
+custom_maximum_size = Vector2(25, 25)
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_left = -28.0
+offset_right = -3.0
+grow_vertical = 2
+offset_transform_enabled = true
+focus_mode = 0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("5_blqn1")
+ignore_texture_size = true
+stretch_mode = 4
+
+[node name="Release Cursor" type="HBoxContainer" parent="TabContainer/CONTROLS/MarginContainer/Settings" unique_id=276599948]
+custom_minimum_size = Vector2(0, 25)
+custom_maximum_size = Vector2(-1, 25)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="TabContainer/CONTROLS/MarginContainer/Settings/Release Cursor" unique_id=835031165]
+layout_mode = 2
+theme = ExtResource("1_bvb5x")
+theme_override_fonts/font = ExtResource("3_mx4kw")
+text = "TOGGLE CURSOR LOCK"
+
+[node name="BindButton" type="Button" parent="TabContainer/CONTROLS/MarginContainer/Settings/Release Cursor" unique_id=235700064]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_horizontal = 10
+focus_mode = 0
+mouse_default_cursor_shape = 2
+text = "PRESS A KEY"
+alignment = 0
+script = ExtResource("4_sfvul")
+default = SubResource("InputEventKey_j7x76")
+
+[node name="Reset" type="TextureButton" parent="TabContainer/CONTROLS/MarginContainer/Settings/Release Cursor/BindButton" unique_id=596344068]
+visible = false
+custom_minimum_size = Vector2(25, 25)
+custom_maximum_size = Vector2(25, 25)
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_left = -28.0
+offset_right = -3.0
+grow_vertical = 2
+offset_transform_enabled = true
+focus_mode = 0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("5_blqn1")
+ignore_texture_size = true
+stretch_mode = 4
+
+[node name="Documentation" type="HBoxContainer" parent="TabContainer/CONTROLS/MarginContainer/Settings" unique_id=22402840]
+custom_minimum_size = Vector2(0, 25)
+custom_maximum_size = Vector2(-1, 25)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="TabContainer/CONTROLS/MarginContainer/Settings/Documentation" unique_id=176330958]
+layout_mode = 2
+theme = ExtResource("1_bvb5x")
+theme_override_fonts/font = ExtResource("3_mx4kw")
+text = "OPEN DOCUMENTS"
+
+[node name="BindButton" type="Button" parent="TabContainer/CONTROLS/MarginContainer/Settings/Documentation" unique_id=752762414]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_horizontal = 10
+focus_mode = 0
+mouse_default_cursor_shape = 2
+text = "PRESS A KEY"
+alignment = 0
+script = ExtResource("4_sfvul")
+default = SubResource("InputEventKey_71mvm")
+
+[node name="Reset" type="TextureButton" parent="TabContainer/CONTROLS/MarginContainer/Settings/Documentation/BindButton" unique_id=1528588492]
+visible = false
+custom_minimum_size = Vector2(25, 25)
+custom_maximum_size = Vector2(25, 25)
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_left = -28.0
+offset_right = -3.0
+grow_vertical = 2
+offset_transform_enabled = true
+focus_mode = 0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("5_blqn1")
+ignore_texture_size = true
+stretch_mode = 4
+
+[node name="Pin Document" type="HBoxContainer" parent="TabContainer/CONTROLS/MarginContainer/Settings" unique_id=819504562]
+custom_minimum_size = Vector2(0, 25)
+custom_maximum_size = Vector2(-1, 25)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="TabContainer/CONTROLS/MarginContainer/Settings/Pin Document" unique_id=1773400515]
+layout_mode = 2
+theme = ExtResource("1_bvb5x")
+theme_override_fonts/font = ExtResource("3_mx4kw")
+text = "PIN DOCUMENTS"
+
+[node name="BindButton" type="Button" parent="TabContainer/CONTROLS/MarginContainer/Settings/Pin Document" unique_id=786437770]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_horizontal = 10
+focus_mode = 0
+mouse_default_cursor_shape = 2
+text = "PRESS A KEY"
+alignment = 0
+script = ExtResource("4_sfvul")
+default = SubResource("InputEventKey_8uskx")
+
+[node name="Reset" type="TextureButton" parent="TabContainer/CONTROLS/MarginContainer/Settings/Pin Document/BindButton" unique_id=1095778111]
+visible = false
+custom_minimum_size = Vector2(25, 25)
+custom_maximum_size = Vector2(25, 25)
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_left = -28.0
+offset_right = -3.0
+grow_vertical = 2
+offset_transform_enabled = true
+focus_mode = 0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("5_blqn1")
+ignore_texture_size = true
+stretch_mode = 4
+
+[node name="Save" type="Button" parent="TabContainer/CONTROLS/MarginContainer" unique_id=1921806048]
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 8
+focus_mode = 0
 mouse_default_cursor_shape = 2
 text = "SAVE AND CLOSE"
 
 [connection signal="pressed" from="TabContainer/GRAPHICS/MarginContainer/Save" to="." method="_on_save_pressed"]
-[connection signal="pressed" from="TabContainer/CONTROL/MarginContainer/Save" to="." method="_on_save_pressed"]
+[connection signal="pressed" from="TabContainer/CONTROLS/MarginContainer/Save" to="." method="_on_save_pressed"]

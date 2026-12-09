@@ -5,6 +5,19 @@ var menu_open: bool = false
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	hide()
+	for row in $TabContainer/CONTROLS/MarginContainer/Settings.get_children():
+		var b = row.find_child("BindButton", true, false)
+		if b == null:
+			continue
+		var action = row.name
+		if b.default == null:
+			var events = ProjectSettings.get_setting("input/" + action, {}).get("events", [])
+			if events.size() > 0:
+				b.default = events[0]
+		var saved = Settings.get_setting("Binds", action, {})
+		b.set_value(Settings.dict_to_event(saved) if not saved.is_empty() else b.default)
+		b.value_changed.connect(func(e):
+			Settings.save_setting("Binds", action, Settings.event_to_dict(e)))
 
 func open():
 	show()
@@ -34,8 +47,13 @@ func save_all() -> void:
 	Settings.save_setting("Graphics", "Plasma", Bool_Options[PlasmaSelected])
 	
 	# Control
-	var HighlightSelected = $TabContainer/CONTROL/MarginContainer/Settings/Highlight/OptionButton.selected
-	Settings.save_setting("Control", "Highlight", Bool_Options[HighlightSelected])
+	var HighlightSelected = $TabContainer/CONTROLS/MarginContainer/Settings/Highlight/OptionButton.selected
+	Settings.save_setting("Controls", "Highlight", Bool_Options[HighlightSelected])
 	
-	var TooltipSelected = $TabContainer/CONTROL/MarginContainer/Settings/Tooltip/OptionButton.selected
-	Settings.save_setting("Control", "Tooltip", Bool_Options[TooltipSelected])
+	var TooltipSelected = $TabContainer/CONTROLS/MarginContainer/Settings/Tooltip/OptionButton.selected
+	Settings.save_setting("Controls", "Tooltip", Bool_Options[TooltipSelected])
+	
+	var ZoomToggleSelected = $TabContainer/CONTROLS/MarginContainer/Settings/ZoomMode/OptionButton.selected
+	Settings.save_setting("Controls", "ToggleZoom", Bool_Options[TooltipSelected])
+	
+	

@@ -42,12 +42,12 @@ func set_highlight(node, state):
 	if node == null:
 		return
 	for mesh in meshes.get(node, []):
-		mesh.material_overlay = highlight if state and Settings.get_setting("Control", "Highlight") else null
+		mesh.material_overlay = highlight if state and Settings.get_setting("Controls", "Highlight") else null
 
 func update_tooltip():
 	var equipment = tooltip.get_node("VBoxContainer/Equipment")
 	var description = tooltip.get_node("VBoxContainer/Description")
-	if hovered == null or not Settings.get_setting("Control", "Tooltip"):
+	if hovered == null or not Settings.get_setting("Controls", "Tooltip"):
 		tooltip.hide()
 		return
 	equipment.visible = not hovered.equipmentTag == ""

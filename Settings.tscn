@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cqsuvrd3a2hsm" path="res://settingsmenu.gd" id="1_2fv1l"]
 [ext_resource type="Theme" uid="uid://d17lk21s72jyy" path="res://maintheme.tres" id="1_bvb5x"]
+[ext_resource type="FontFile" uid="uid://dh04hvxxdo5mk" path="res://external/VCR_OSD_MONO_1.001.ttf" id="3_mx4kw"]
 
 [node name="Settings" type="Control" unique_id=1907314515]
 layout_mode = 3
@@ -65,6 +66,7 @@ layout_mode = 2
 [node name="Label" type="Label" parent="TabContainer/GRAPHICS/MarginContainer/Settings/MSAA" unique_id=1319893421]
 layout_mode = 2
 theme = ExtResource("1_bvb5x")
+theme_override_fonts/font = ExtResource("3_mx4kw")
 text = "ANTIALIASING"
 
 [node name="OptionButton" type="OptionButton" parent="TabContainer/GRAPHICS/MarginContainer/Settings/MSAA" unique_id=1766801927]
@@ -92,6 +94,7 @@ layout_mode = 2
 [node name="Label" type="Label" parent="TabContainer/GRAPHICS/MarginContainer/Settings/SSAO" unique_id=881110458]
 layout_mode = 2
 theme = ExtResource("1_bvb5x")
+theme_override_fonts/font = ExtResource("3_mx4kw")
 text = "AMBIENT OCCLUSION"
 
 [node name="OptionButton" type="OptionButton" parent="TabContainer/GRAPHICS/MarginContainer/Settings/SSAO" unique_id=1960124575]
@@ -115,6 +118,7 @@ layout_mode = 2
 [node name="ANTIALIASING" type="Label" parent="TabContainer/GRAPHICS/MarginContainer/Settings/PLASMA" unique_id=1375983205]
 layout_mode = 2
 theme = ExtResource("1_bvb5x")
+theme_override_fonts/font = ExtResource("3_mx4kw")
 text = "PLASMA RENDERING"
 
 [node name="OptionButton" type="OptionButton" parent="TabContainer/GRAPHICS/MarginContainer/Settings/PLASMA" unique_id=1126632494]
@@ -164,6 +168,7 @@ layout_mode = 2
 [node name="Label" type="Label" parent="TabContainer/CONTROL/MarginContainer/Settings/Highlight" unique_id=508411630]
 layout_mode = 2
 theme = ExtResource("1_bvb5x")
+theme_override_fonts/font = ExtResource("3_mx4kw")
 text = "EQUIPMENT HOVER HIGHLIGHTS"
 
 [node name="OptionButton" type="OptionButton" parent="TabContainer/CONTROL/MarginContainer/Settings/Highlight" unique_id=641700427]
@@ -187,6 +192,7 @@ layout_mode = 2
 [node name="Label" type="Label" parent="TabContainer/CONTROL/MarginContainer/Settings/Tooltip" unique_id=337246664]
 layout_mode = 2
 theme = ExtResource("1_bvb5x")
+theme_override_fonts/font = ExtResource("3_mx4kw")
 text = "EQUIPMENT TOOLTIPS"
 
 [node name="OptionButton" type="OptionButton" parent="TabContainer/CONTROL/MarginContainer/Settings/Tooltip" unique_id=553583624]

@@ -33,14 +33,13 @@ mouse_filter = 2
 script = ExtResource("1_i4rbw")
 
 [node name="Tree" type="Tree" parent="." unique_id=1649699165]
-visible = false
 z_index = 1
 custom_minimum_size = Vector2(300, 0)
 layout_mode = 1
 anchors_preset = -1
 anchor_top = 0.05
 anchor_bottom = 0.95
-offset_right = 280.0
+offset_left = -300.0
 grow_vertical = 2
 focus_mode = 0
 theme = ExtResource("2_s6uo2")
@@ -49,13 +48,13 @@ theme_override_font_sizes/title_button_font_size = 12
 auto_tooltip = false
 
 [node name="Document" type="Panel" parent="." unique_id=1205721408]
-visible = false
 layout_mode = 1
 anchors_preset = -1
 anchor_top = 0.05
 anchor_right = 0.636
 anchor_bottom = 0.95
-offset_left = 300.0
+offset_left = -432.0
+offset_right = -732.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_i4rbw")
 
 [node name="ScrollContainer" type="ScrollContainer" parent="Document" unique_id=938737070]
@@ -102,6 +101,7 @@ layout_mode = 2
 custom_minimum_size = Vector2(16, 16)
 custom_maximum_size = Vector2(16, 16)
 layout_mode = 2
+focus_mode = 0
 mouse_default_cursor_shape = 2
 toggle_mode = true
 texture_normal = ExtResource("3_u5mka")
@@ -117,6 +117,7 @@ size_flags_horizontal = 3
 custom_minimum_size = Vector2(16, 16)
 custom_maximum_size = Vector2(16, 16)
 layout_mode = 2
+focus_mode = 0
 mouse_default_cursor_shape = 2
 toggle_mode = true
 texture_normal = ExtResource("5_30ma4")

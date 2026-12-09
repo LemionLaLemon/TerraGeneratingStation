@@ -19,7 +19,7 @@ func _ready():
 	ringbackAlarm.play(fmod(Time.get_ticks_msec(), 800.0) / 1000.0)
 
 func _process(dt):
-	var ms = CameraRig.game_ms() # game clock, so a movie render flashes at the right rate
+	var ms = Time.get_ticks_msec()
 	var fast = int(ms / 250) % 2 == 0
 	var slow = int(ms / 500) % 2 == 0
 	horn = false

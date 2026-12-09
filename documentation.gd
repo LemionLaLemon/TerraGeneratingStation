@@ -1,27 +1,37 @@
 extends Control
 
-var menu_open: bool = true
+var menu_open: bool = false
 var pinned: bool = false
 
 @onready var DocumentTree = $Tree
 @onready var Document = $Document
 
 func _ready():
+	$Document/ScrollContainer.resized.connect(fit_pages)
 	DocumentTree.hide_root = true
 	var root = DocumentTree.create_item()
 	_add_folder(root, "res://Documents")
 	DocumentTree.item_edited.connect(_on_item_edited)
+	
+	get_viewport().size_changed.connect(func():
+		await get_tree().process_frame
+		fit_pages()
+	)
 
-func open():
-	var treeTween = create_tween()
+func open(ignore_tree: bool = false):
 	menu_open = true
-	DocumentTree.position = Vector2(-DocumentTree.size.x, DocumentTree.position.y)
-	DocumentTree.visible = true
+	if not ignore_tree:
+		var treeTween = create_tween()
+		DocumentTree.position = Vector2(-DocumentTree.size.x, DocumentTree.position.y)
+		DocumentTree.visible = true
+		treeTween.tween_property(DocumentTree, "position", Vector2(0, DocumentTree.position.y), 0.15)
+		treeTween.set_trans(Tween.TRANS_CUBIC)
+		treeTween.set_ease(Tween.EASE_OUT)
+	var DocumentTween = create_tween()
 	Document.visible = true
-	treeTween.tween_property(DocumentTree, "position", Vector2(0, DocumentTree.position.y), 0.15)
-	treeTween.tween_property(Document, "position", Vector2(DocumentTree.size.x, DocumentTree.position.y), 0.15)
-	treeTween.set_trans(Tween.TRANS_CUBIC)
-	treeTween.set_ease(Tween.EASE_OUT)
+	DocumentTween.tween_property(Document, "position", Vector2(0.0 if ignore_tree else DocumentTree.size.x, DocumentTree.position.y), 0.15)
+	DocumentTween.set_trans(Tween.TRANS_CUBIC)
+	DocumentTween.set_ease(Tween.EASE_OUT)
 
 func close():
 	menu_open = false
@@ -62,6 +72,11 @@ func _add_folder(parent: TreeItem, path: String):
 		item.set_metadata(0, path.path_join(file))
 		item.set_selectable(0, false)
 
+func fit_pages():
+	var w = $Document/ScrollContainer.size.x - $Document/ScrollContainer.get_v_scroll_bar().size.x
+	for rect in $Document/ScrollContainer/VBoxContainer.get_children():
+		rect.custom_minimum_size = Vector2(0, w * rect.get_meta("aspect"))
+
 func _on_item_edited():
 	var item = DocumentTree.get_edited()
 	var documetContainer = $Document/ScrollContainer/VBoxContainer
@@ -76,13 +91,13 @@ func _on_item_edited():
 	var doc = load(item.get_metadata(0))
 	for i in doc.get_page_count():
 		var rect = TextureRect.new()
-		rect.expand_mode = TextureRect.EXPAND_FIT_WIDTH_PROPORTIONAL
+		rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		var img = doc.get_page(i).render_to_image(1.5)
 		rect.texture = ImageTexture.create_from_image(img)
-		var w = $Document/ScrollContainer.size.x - $Document/ScrollContainer.get_v_scroll_bar().size.x
-		rect.custom_minimum_size = Vector2(0, w * img.get_height() / img.get_width())
+		rect.set_meta("aspect", float(img.get_height()) / img.get_width())
 		documetContainer.add_child(rect)
+	fit_pages()
 	$Document.visible = true
 
 func _on_close_pressed() -> void:
@@ -90,3 +105,9 @@ func _on_close_pressed() -> void:
 
 func _on_pin_toggled(toggled_on: bool) -> void:
 	pinned = toggled_on
+
+func toggle_pin_document():
+	pinned = not pinned
+	Document.get_node("TopBar/MarginContainer/HBoxContainer/Pin").button_pressed = pinned
+	if not pinned:
+		close()

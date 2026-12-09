@@ -4356,11 +4356,6 @@ horizontal_alignment = 0
 
 [node name="Templates" type="Node3D" parent="ControlRoom" unique_id=1673048076]
 
-[node name="T_CenterLeft_FD" parent="ControlRoom/Templates" unique_id=1297497323 instance=ExtResource("12_akxrc")]
-transform = Transform3D(1, 0, 0, 0, 0.36918, 0.929358, 0, -0.929358, 0.36918, 0.127705, 0.262759, 0.0357361)
-page = ExtResource("13_gu47o")
-updateEvery = 0.25
-
 [node name="T_CenterLeft_FD2" parent="ControlRoom/Templates" unique_id=376263298 instance=ExtResource("12_akxrc")]
 transform = Transform3D(1, 0, 0, 0, 0.36918, 0.929358, 0, -0.929358, 0.36918, -1.408292, 0.2627592, 0.035736084)
 page = ExtResource("36_i1h86")
@@ -4435,12 +4430,6 @@ modulate = Color(0, 0, 0, 1)
 outline_modulate = Color(0, 0, 0, 0)
 text = "FD-PRIM2"
 horizontal_alignment = 0
-
-[node name="T_CenterLeft_dx_1000" parent="ControlRoom/Templates" unique_id=327565034 instance=ExtResource("12_5c1cw")]
-transform = Transform3D(-1, 0, 0, 0, 0.929358, 0.36917996, 0, 0.36917996, -0.929358, 0.53920746, 0.44598198, 0.10851669)
-dx_ID = "TURB"
-updateEvery = 0.25
-chart_max = 5.0
 
 [node name="T_CenterLeft_dx_1001" parent="ControlRoom/Templates" unique_id=1706490326 instance=ExtResource("12_5c1cw")]
 transform = Transform3D(-1, 0, 0, 0, 0.929358, 0.36917996, 0, 0.36917996, -0.929358, -0.90579224, 0.48098183, 0.12351608)
@@ -4893,29 +4882,6 @@ horizontal_alignment = 0
 transform = Transform3D(-2.98023e-08, 0, -1, 0, 1, 1.49012e-08, 1, -7.45058e-09, -5.96046e-08, 0.0149994, 0.00388336, 1.90735e-06)
 floatCondition = "TurbineStopValve.getPosition()"
 
-[node name="T_CenterLeft_label" type="CSGBox3D" parent="ControlRoom/Templates" unique_id=4539812]
-transform = Transform3D(1, 0, 0, 0, 0.969121, 0.246585, 0, -0.246585, 0.969121, 0.510878, 0.120112, -0.165749)
-size = Vector3(0.065, 0.001, 0.015)
-material = SubResource("StandardMaterial3D_xlvrw")
-
-[node name="Label3D" type="Label3D" parent="ControlRoom/Templates/T_CenterLeft_label" unique_id=1568532324]
-transform = Transform3D(-0.032, 4.83187e-09, 2.11208e-16, 0, -1.39876e-09, 0.032, 4.83187e-09, 0.032, 1.39876e-09, 1.15965e-09, 0.00104, 0.00768)
-modulate = Color(0, 0, 0, 1)
-outline_modulate = Color(0, 0, 0, 0)
-text = "TEMPLATE"
-vertical_alignment = 0
-
-[node name="Label3D2" type="Label3D" parent="ControlRoom/Templates/T_CenterLeft_label" unique_id=497591257]
-transform = Transform3D(-0.022, 3.32191e-09, 1.45205e-16, 0, -9.61651e-10, 0.022, 3.32191e-09, 0.022, 9.61651e-10, 0.0309443, 0.00104, -0.00414001)
-modulate = Color(0, 0, 0, 1)
-outline_modulate = Color(0, 0, 0, 0)
-text = "T-000"
-horizontal_alignment = 0
-
-[node name="T_CenterLeft_collaredbutton" parent="ControlRoom/Templates" unique_id=8551900 instance=ExtResource("25_xb05w")]
-transform = Transform3D(-1, 0, 0, 0, 0.969121, -0.246585, 0, -0.246585, -0.969121, -0.28162104, 0.139262, -0.139153)
-breakerName = "TFMagnetTripRelay"
-
 [node name="T_CenterLeft_16mm_pushbutton6" parent="ControlRoom/Templates" unique_id=1427436941 instance=ExtResource("11_fy5k1")]
 transform = Transform3D(0, 0, -1, 0.246585, 0.969121, 0, 0.969121, -0.246585, 0, -1.2266197, 0.13577938, -0.10214996)
 breakerName = "TurbineStopButton"
@@ -5310,10 +5276,6 @@ breakerName = "K13B"
 signalName = "reset_b"
 equipmentTag = "RPS System B Reset"
 description = "Closes Reactor Protection System Relay K13B"
-
-[node name="T_CenterLeft_singlepilotlamp" parent="ControlRoom/Templates" unique_id=862843676 instance=ExtResource("20_wncyr")]
-transform = Transform3D(0, 0, -1, 0.246585, 0.969121, 0, 0.969121, -0.246585, 0, 0.49237803, 0.154837, -0.0358009)
-condition = "TFMagnetTripRelay.isClosed()"
 
 [node name="T_CenterLeft_singlepilotlamp4" parent="ControlRoom/Templates" unique_id=1260058715 instance=ExtResource("20_wncyr")]
 transform = Transform3D(0, 0, -1, 0.246585, 0.969121, 0, 0.969121, -0.246585, 0, -1.5356206, 0.12647937, -0.14724985)

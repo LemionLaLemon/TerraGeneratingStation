@@ -33,40 +33,42 @@ func _ready():
 func _overUI() -> bool:
 	return Input.mouse_mode == Input.MOUSE_MODE_VISIBLE and get_viewport().gui_get_hovered_control() != null
 
-func _input(event):
-	if event is InputEventKey and event.pressed and event.keycode == KEY_ESCAPE:
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("Settings"):
 		%SettingsMenu.close() if %SettingsMenu.menu_open else %SettingsMenu.open()
+	
 	if %SettingsMenu.menu_open:
 		return
-	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
-		rotate_y(-event.relative.x * mouse_sens)
-		cam.rotate_x(-event.relative.y * mouse_sens)
-		cam.rotation.x = clamp(cam.rotation.x, deg_to_rad(-89), deg_to_rad(89))
-
-	if event is InputEventKey and event.pressed and event.keycode == KEY_TAB:
+	
+	if event.is_action_pressed("Documentation"):
 		await %DocumentationMenu.close() if %DocumentationMenu.menu_open else %DocumentationMenu.open()
-		
-	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_F:
+	
+	if event.is_action_pressed("Release Cursor"):
 		if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 		else:
 			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-			
-	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_RIGHT:
-		if event.pressed and Input.mouse_mode == Input.MOUSE_MODE_VISIBLE:
-			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-			rmbLock = true
-		elif not event.pressed and rmbLock:
-			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-			rmbLock = false
 	
-	if event is InputEventMouseButton and event.pressed and CameraRig.key(KEY_E):
-		if event.button_index == MOUSE_BUTTON_WHEEL_UP:
-			cameraFOVZoomed = max(cameraFOVZoomed * 0.85, zoomMin)
-		elif event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
-			cameraFOVZoomed = min(cameraFOVZoomed / 0.85, cameraFOVNormal)
+	if event.is_action_pressed("Zoom_In"):
+		cameraFOVZoomed = max(cameraFOVZoomed * 0.85, zoomMin)
+	if event.is_action_pressed("Zoom_Out"):
+		cameraFOVZoomed = min(cameraFOVZoomed / 0.85, cameraFOVNormal)
+	
+	if event.is_action_pressed("Pin Document"):
+		%DocumentationMenu.toggle_pin_document()
+
+func _input(event):
+	if %SettingsMenu.menu_open:
+		return
+	
+	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+		var s = mouse_sens * cam.fov / cameraFOVNormal
+		rotate_y(-event.relative.x * s)
+		cam.rotate_x(-event.relative.y * s)
+		cam.rotation.x = clamp(cam.rotation.x, deg_to_rad(-89), deg_to_rad(89))
+	
 	if event is InputEventMouseButton and event.button_index != MOUSE_BUTTON_RIGHT and hovered and not _overUI():
-		hovered.input_event.emit(CameraRig.ray_camera(), event, hitPos, hitNormal, 0)
+		hovered.input_event.emit(cam, event, hitPos, hitNormal, 0)
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT and Arm.visible:
 		_pokeArm()
 
@@ -74,7 +76,7 @@ func _process(dt):
 	if %SettingsMenu.menu_open:
 		return
 	var captured = Input.mouse_mode == Input.MOUSE_MODE_CAPTURED and not rmbLock
-	var rmb = CameraRig.mouse_button(MOUSE_BUTTON_RIGHT)
+	var rmb = Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT)
 	var show = captured and rmb
 	if show and not Arm.visible:
 		_swingArm()
@@ -85,10 +87,10 @@ func _physics_process(dt):
 	if %SettingsMenu.menu_open:
 		return
 	var dir = Vector3.ZERO
-	if CameraRig.phys_key(KEY_W): dir -= transform.basis.z
-	if CameraRig.phys_key(KEY_S): dir += transform.basis.z
-	if CameraRig.phys_key(KEY_A): dir -= transform.basis.x
-	if CameraRig.phys_key(KEY_D): dir += transform.basis.x
+	if Input.is_physical_key_pressed(KEY_W): dir -= transform.basis.z
+	if Input.is_physical_key_pressed(KEY_S): dir += transform.basis.z
+	if Input.is_physical_key_pressed(KEY_A): dir -= transform.basis.x
+	if Input.is_physical_key_pressed(KEY_D): dir += transform.basis.x
 	dir = dir.normalized()
 	velocity.x = dir.x * speed
 	velocity.z = dir.z * speed
@@ -97,7 +99,7 @@ func _physics_process(dt):
 	move_and_slide()
 	
 	var target = cameraFOVNormal
-	if CameraRig.key(KEY_E):
+	if Input.is_key_pressed(KEY_E):
 		target = cameraFOVZoomed
 	else:
 		cameraFOVZoomed = zoomDefault
@@ -105,12 +107,11 @@ func _physics_process(dt):
 	cam.fov = lerp(cam.fov, target, 1.0 - exp(-10.0 * dt))
 	
 	var obj = null
-	var pos = CameraRig.mouse_position()
+	var pos = get_viewport().get_mouse_position()
 	if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		pos = get_viewport().get_visible_rect().size / 2
-	var ac = CameraRig.ray_camera() # live camera normally; the first-person one when replaying a take from a fixed angle
-	var from = ac.project_ray_origin(pos)
-	var q = PhysicsRayQueryParameters3D.create(from, from + ac.project_ray_normal(pos) * reach)
+	var from = cam.project_ray_origin(pos)
+	var q = PhysicsRayQueryParameters3D.create(from, from + cam.project_ray_normal(pos) * reach)
 	q.exclude = [get_rid()]
 	q.collision_mask = 1
 	var hit = get_world_3d().direct_space_state.intersect_ray(q)

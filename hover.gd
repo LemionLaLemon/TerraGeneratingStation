@@ -22,10 +22,10 @@ func _overUI() -> bool:
 	return Input.mouse_mode == Input.MOUSE_MODE_VISIBLE and get_viewport().gui_get_hovered_control() != null
 
 func pick():
-	var camera = CameraRig.ray_camera()
+	var camera = get_viewport().get_camera_3d()
 	if camera == null:
 		return null
-	var mouse = CameraRig.mouse_position()
+	var mouse = get_viewport().get_mouse_position()
 	var from = camera.project_ray_origin(mouse)
 	var to = from + camera.project_ray_normal(mouse) * 5.0 # meters
 	var query = PhysicsRayQueryParameters3D.create(from, to)

@@ -266,51 +266,6 @@ var CSRate: float = 0.0
 
 var links = []
 
-# Settling: the plant counts as settled once nothing in it is moving for SETTLE_HOLD_S of sim time
-const SETTLE_CHECK_S = 0.5 # sim seconds between samples
-const SETTLE_HOLD_S = 5.0 # sim seconds of calm required
-const SETTLE_FLOW_KGS = 0.01 # total |flow| over every Link
-const SETTLE_DTEMP_KS = 1.0e-4 # largest |dT/dt| of any container
-const SETTLE_DMASS_KGS = 1.0e-3 # largest |dm/dt| of any container
-var settledFor: float = 0.0
-var _settleClock: float = 0.0
-var _settleSnap = {}
-
-# Call once per physics tick with the (accelerated) sim dt
-func _updateSettle(dt):
-	_settleClock += dt
-	if _settleClock < SETTLE_CHECK_S:
-		return
-	var span = _settleClock
-	_settleClock = 0.0
-	var flow = 0.0
-	var worstT = 0.0
-	var worstM = 0.0
-	var snap = {}
-	for l in links:
-		if l is Link:
-			flow += absf(l.flow_kgs)
-		if l is GenericContainer:
-			var m = l.total_mass()
-			snap[l] = [l.temperature, m]
-			if _settleSnap.has(l):
-				worstT = max(worstT, absf(l.temperature - _settleSnap[l][0]) / span)
-				worstM = max(worstM, absf(m - _settleSnap[l][1]) / span)
-	var firstSample = _settleSnap.is_empty()
-	_settleSnap = snap
-	if firstSample or flow > SETTLE_FLOW_KGS or worstT > SETTLE_DTEMP_KS or worstM > SETTLE_DMASS_KGS:
-		settledFor = 0.0
-	else:
-		settledFor += span
-
-# True once the plant has been quiet for SETTLE_HOLD_S. Never true while something is
-# deliberately running (e.g. IC mode with pumps and the plasma going), by design.
-func isSettled() -> bool:
-	return settledFor >= SETTLE_HOLD_S
-
-func getSettleProgress() -> float:
-	return clamp(settledFor / SETTLE_HOLD_S, 0.0, 1.0)
-
 func _ready():
 	print(Common.Info[Common.Materials.Water].Density)
 	Grid = Bus.new(230_000, 60, true)
@@ -771,7 +726,6 @@ func _physics_process(dt):
 		
 	if Accel64x.isClosed():
 		dt = dt * 64
-	_updateSettle(dt)
 		
 	if GridBO.isClosed():
 		Grid.setEnergized(false)

@@ -1,6 +1,7 @@
 extends Control
 
 var menu_open: bool = false
+var mouse_mode_before_open
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -22,13 +23,14 @@ func _ready() -> void:
 func open():
 	show()
 	menu_open = true
+	mouse_mode_before_open = Input.mouse_mode
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
 func close():
 	save_all()
 	hide()
 	menu_open = false
-	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	Input.mouse_mode = mouse_mode_before_open
 
 func _on_save_pressed():
 	close()

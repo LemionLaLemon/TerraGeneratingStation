@@ -26,7 +26,8 @@ var pokeTween
 var target = cameraFOVNormal # FOV target
 
 func _ready():
-	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	if %Loading.bypassLoading and OS.is_debug_build():
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	get_viewport().physics_object_picking = false
 	get_viewport().size_changed.connect(_fitArm)
 	_fitArm()

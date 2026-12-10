@@ -29,6 +29,7 @@ mouse_filter = 2
 layout_mode = 1
 offset_top = -80.0
 offset_right = 200.0
+mouse_filter = 2
 theme_override_constants/separation = -4
 alignment = 2
 
@@ -49,11 +50,13 @@ offset_top = 3.0
 offset_bottom = -2.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 texture = SubResource("GradientTexture2D_c1lg8")
 expand_mode = 1
 
 [node name="Description" type="RichTextLabel" parent="VBoxContainer" unique_id=846661734]
 layout_mode = 2
+mouse_filter = 2
 theme_override_colors/default_color = Color(0.83031857, 0.8303185, 0.8303185, 1)
 theme_override_constants/line_separation = -4
 theme_override_fonts/bold_font = SubResource("FontVariation_xjyfd")
@@ -76,5 +79,6 @@ anchor_bottom = 1.0
 offset_top = 2.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 texture = SubResource("GradientTexture2D_c1lg8")
 expand_mode = 1

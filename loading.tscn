@@ -1,0 +1,141 @@
+[gd_scene format=3 uid="uid://bhbtxgo8acfum"]
+
+[ext_resource type="Script" uid="uid://dmi7sfeyxki3k" path="res://loading.gd" id="1_ecfth"]
+[ext_resource type="FontFile" uid="uid://dh04hvxxdo5mk" path="res://external/VCR_OSD_MONO_1.001.ttf" id="2_1l04a"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gov4d"]
+content_margin_left = 2.0
+content_margin_top = 2.0
+content_margin_right = 2.0
+content_margin_bottom = 2.0
+bg_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 100
+corner_radius_top_right = 100
+corner_radius_bottom_right = 100
+corner_radius_bottom_left = 100
+corner_detail = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1l04a"]
+content_margin_left = 2.0
+content_margin_top = 2.0
+content_margin_right = 2.0
+content_margin_bottom = 2.0
+bg_color = Color(0.15202168, 0.15202168, 0.15202168, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+corner_detail = 6
+
+[node name="Loading" type="Control" unique_id=1865358053 node_paths=PackedStringArray("bar", "label", "hide_when_done")]
+clip_contents = true
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ecfth")
+bar = NodePath("MarginContainer/ProgressBar")
+label = NodePath("MarginContainer/ProgressBar/Label")
+hide_when_done = NodePath("MarginContainer/ProgressBar")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=507636504]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ColorRect" unique_id=28868545]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -295.5
+offset_top = -135.0
+offset_right = 295.5
+offset_bottom = 135.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="ColorRect/VBoxContainer" unique_id=363640336]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_fonts/font = ExtResource("2_1l04a")
+theme_override_font_sizes/font_size = 42
+text = "Terra Generating Station"
+
+[node name="Control" type="Control" parent="ColorRect/VBoxContainer" unique_id=1738446204]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+
+[node name="Start" type="Button" parent="ColorRect/VBoxContainer" unique_id=1635092444]
+layout_mode = 2
+theme_override_font_sizes/font_size = 38
+disabled = true
+text = "START (LOADING)"
+
+[node name="Button2" type="Button" parent="ColorRect/VBoxContainer" unique_id=275135519]
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 38
+disabled = true
+text = "JOIN LOBBY"
+
+[node name="Settings" type="Button" parent="ColorRect/VBoxContainer" unique_id=2051074866]
+layout_mode = 2
+theme_override_font_sizes/font_size = 38
+text = "SETTINGS"
+
+[node name="Control3" type="Control" parent="ColorRect/VBoxContainer" unique_id=1798906799]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+
+[node name="Quit" type="Button" parent="ColorRect/VBoxContainer" unique_id=2044948563]
+layout_mode = 2
+theme_override_font_sizes/font_size = 38
+text = "QUIT"
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1126954319]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -20.0
+grow_horizontal = 2
+grow_vertical = 0
+offset_transform_position = Vector2(0, -30)
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="ProgressBar" type="ProgressBar" parent="MarginContainer" unique_id=552485221]
+custom_minimum_size = Vector2(0, 10)
+custom_maximum_size = Vector2(-1, 10)
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_styles/background = SubResource("StyleBoxFlat_gov4d")
+theme_override_styles/fill = SubResource("StyleBoxFlat_1l04a")
+show_percentage = false
+
+[node name="Label" type="Label" parent="MarginContainer/ProgressBar" unique_id=379799442]
+layout_mode = 1
+offset_right = 210.0
+offset_bottom = 20.0
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, -15)
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_fonts/font = ExtResource("2_1l04a")
+theme_override_font_sizes/font_size = 9
+text = "AWAIT \"Plant Rendering\" settle"
+
+[connection signal="pressed" from="ColorRect/VBoxContainer/Start" to="." method="_on_start_pressed"]
+[connection signal="pressed" from="ColorRect/VBoxContainer/Settings" to="." method="_on_settings_pressed"]
+[connection signal="pressed" from="ColorRect/VBoxContainer/Quit" to="." method="_on_quit_pressed"]

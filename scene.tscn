@@ -402,7 +402,6 @@ layer = 5
 [node name="Loading" parent="LoadingLayer" unique_id=1865358053 instance=ExtResource("4_5l17q")]
 unique_name_in_owner = true
 z_index = 100
-bypassLoading = true
 
 [node name="SettingsLayer" type="CanvasLayer" parent="." unique_id=57596466]
 layer = 10

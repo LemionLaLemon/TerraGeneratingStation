@@ -8,7 +8,21 @@
 <img alt="Control Room Layout" src="readme-images/layout.png"/ >
 
 ## What is Terra Generating Station?
-Terra Generating Station is a nuclear fusion power plant utilising a Tokamak design reactor. 
+Terra Generating Station is a nuclear fusion power plant utilising a Tokamak design reactor. Its turbine-generator system is rated for 1800 RPM 60 Hz (4-pole) and 220 MWe.
+
+## What's the scope of the simulation?
+VERY VERY high level, none of the controls or physics are accurate. It is all "Close Enough" approximation, and was intentionally simplified.
+
+Areas inaccurate are:
+- Generator excitation
+- Condenser Vacuum
+- Heat Exchanger and Steam Generator Level
+- The Girdler Process
+- Nearly everything about the feedwater system
+- The electrical system (Simplified to 4 AC buses with control power always functioning or tied to the same bus as the equipment)
+- Central Solenoid controls
+- Basically all of the magnets 
+- Plasma simulation (very basic lumped sum model, no simulation of 2d sections)
 
 A video of Terra Generating Station's first grid synchronization can be found [here](https://youtu.be/ku258L1RANY)
 
@@ -46,6 +60,9 @@ A video of Terra Generating Station's first grid synchronization can be found [h
 - Run up and synchronization of the Turbine-Generator
 - P602 Mimic panel
 - Settings
+    - Graphics settings
+    - The horrible horrible audio settings
+    - Keybinds 
 - Loading and start screen
 - Documents menu
 

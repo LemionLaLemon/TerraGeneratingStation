@@ -1193,6 +1193,25 @@ text = "TK-110 DEUTERIUM TANK"
 font_size = 50
 vertical_alignment = 0
 
+[node name="paneltank2" parent="ControlRoom/BigPanelLeft" unique_id=1984012647 instance=ExtResource("10_7842m")]
+transform = Transform3D(-0.93358034, -0.35836807, -1.5664762e-08, -3.5527137e-15, 4.371139e-08, -1, 0.35836807, -0.93358034, -4.0808096e-08, 3.5414963, 2.0749996, 2.6248984)
+expression = "DeuteriumTank.fill_fraction()"
+maxValue = 1.0
+previewValue = 0.5
+
+[node name="Label2" type="CSGBox3D" parent="ControlRoom/BigPanelLeft/paneltank2" unique_id=1584794313]
+transform = Transform3D(-4.0000014, 5.9604645e-07, 3.496912e-07, 5.9604645e-07, 4.0000014, -8.526513e-14, -3.496911e-07, 8.81073e-13, -4, -1.9073486e-06, 7.6293945e-06, -0.35200024)
+size = Vector3(0.1, 0.001, 0.015)
+material = SubResource("StandardMaterial3D_xlvrw")
+
+[node name="Label3D" type="Label3D" parent="ControlRoom/BigPanelLeft/paneltank2/Label2" unique_id=585094802]
+transform = Transform3D(-0.032, 4.83187e-09, 2.11208e-16, 0, -1.39876e-09, 0.032, 4.83187e-09, 0.032, 1.39876e-09, 7.489411e-10, 0.0010400001, 0.0049599996)
+modulate = Color(0, 0, 0, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "TK-110 DEUTERIUM TANK"
+font_size = 50
+vertical_alignment = 0
+
 [node name="CSGBox3D2" type="CSGBox3D" parent="ControlRoom/BigPanelLeft" unique_id=976789982]
 transform = Transform3D(0.9335804, 0, 0.35836795, 0, 1, 0, -0.35836795, 0, 0.9335804, 1.9537468, 2.2634993, 3.2350311)
 size = Vector3(1.041, 0.024999999, 0.005)
@@ -4829,6 +4848,21 @@ horizontal_alignment = 0
 [node name="T_CenterLeft_sbm2" parent="ControlRoom/Templates" unique_id=459364116 instance=ExtResource("21_302uq")]
 transform = Transform3D(-1, 0, 0, 0, 0.969121, -0.246585, 0, -0.246585, -0.969121, 0.53415006, 0.13422483, -0.10825815)
 breakerName = "Accel32x"
+equipmentTag = "Sim Time Acceleration (x32)"
+description = "Multiplies dt by 32 internally"
+
+[node name="Label2" type="CSGBox3D" parent="ControlRoom/Templates/T_CenterLeft_sbm2" unique_id=2026122789]
+transform = Transform3D(-1, -2.9802298e-08, 1.589321e-08, -2.9802298e-08, 1, -5.96047e-08, 7.351369e-08, -1.4901198e-08, -1, 7.946602e-11, 0.0009999997, -0.050000004)
+size = Vector3(0.065, 0.001, 0.015)
+material = SubResource("StandardMaterial3D_xlvrw")
+
+[node name="Label3D" type="Label3D" parent="ControlRoom/Templates/T_CenterLeft_sbm2/Label2" unique_id=556622211]
+transform = Transform3D(-0.032, 4.83187e-09, 2.11208e-16, 0, -1.39876e-09, 0.032, 4.83187e-09, 0.032, 1.39876e-09, 1.15965e-09, 0.00104, 0.00768)
+modulate = Color(0, 0, 0, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "SIM TIME ACCELERATION
+x32"
+vertical_alignment = 0
 
 [node name="T_CenterLeft_valvecontrol" parent="ControlRoom/Templates" unique_id=779371244 instance=ExtResource("17_iss77")]
 transform = Transform3D(0, 0, -1, 0.246585, 0.969121, 0, 0.969121, -0.246585, 0, -1.2266197, 0.10816097, -0.21069336)

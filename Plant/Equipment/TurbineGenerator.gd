@@ -174,7 +174,7 @@ func _slamValves():
 		controlController.out = 0.0
 		controlController._i = 0.0
 
-func _supervise(dt):
+func _supervise(_dt):
 	# loss of DEH control power trips the turbine, valves fail shut
 	if not tripped and not _controlPowerOk():
 		trip("LOSS OF DEH POWER")

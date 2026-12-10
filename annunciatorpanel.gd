@@ -18,7 +18,7 @@ func _ready():
 	ringbackAlarm.volume_db = -80.0
 	ringbackAlarm.play(fmod(Time.get_ticks_msec(), 800.0) / 1000.0)
 
-func _process(dt):
+func _process(_dt):
 	var ms = Time.get_ticks_msec()
 	var fast = int(ms / 250) % 2 == 0
 	var slow = int(ms / 500) % 2 == 0

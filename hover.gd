@@ -56,7 +56,7 @@ func update_tooltip():
 	description.text = hovered.description
 	tooltip.show()
 
-func _physics_process(delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 	var settings_menu = get_tree().current_scene.get_node_or_null("%SettingsMenu")
 	if settings_menu and settings_menu.menu_open:
 		return

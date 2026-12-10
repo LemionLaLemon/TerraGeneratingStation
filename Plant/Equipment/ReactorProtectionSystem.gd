@@ -41,7 +41,7 @@ func isClosed() -> bool:
 				BTripped = true
 	return BTripped
 
-func step(dt):
+func step(_dt):
 	if relays["RPSA"].isOpen() and relays["RPSB"].isOpen() and not rpsTripLatch:
 		rpsTripLatch = true
 		Plant.TerraTokamak.add(Common.Materials.Ar, 0.004)

@@ -19,8 +19,8 @@ func fill_fraction():
 func total_mass():
 	return 0.0
 
-func add(stuff, amount, temp = temperature):
+func add(_stuff, amount, _temp = temperature):
 	return amount
 
-func take(stuff, amount):
+func take(_stuff, amount):
 	return amount

@@ -53,7 +53,7 @@ func _press(dx):
 	tween = create_tween().set_parallel(true)
 	tween.tween_property(solid, "position:y", normalSolidHeight - dx, 0.06)
 
-func _on_input_event(camera, event, pos, normal, shape_idx):
+func _on_input_event(_camera, event, _pos, _normal, _shape_idx):
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		held = true
 		sound.play()

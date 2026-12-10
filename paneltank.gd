@@ -24,7 +24,7 @@ func _ready():
 	expr.parse(expression)
 	setValue(previewValue)
 
-func _process(dt):
+func _process(_dt):
 	if Engine.is_editor_hint():
 		return
 	var v = expr.execute([], Plant)

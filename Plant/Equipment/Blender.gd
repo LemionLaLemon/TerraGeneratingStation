@@ -11,7 +11,7 @@ const AllowedRecipes = [
 	Common.Materials.Banana
 ]
 
-func _init(Elevation, Temperature, Supply, Volume = 1.0, Rate = 2, RatedRpm = 3600, AllowedRecipes = [Common.Materials.Banana], Contents = {}):
+func _init(Elevation, Temperature, Supply, Volume = 1.0, Rate = 2, RatedRpm = 3600, _AllowedRecipes = [Common.Materials.Banana], Contents = {}):
 	super(Elevation, Temperature, Volume, Contents)
 	self.rate_kgs = Rate
 	self.supply = Supply

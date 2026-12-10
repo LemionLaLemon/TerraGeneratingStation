@@ -150,20 +150,20 @@ func _pressButton(btn, down):
 func _isLeftPress(event):
 	return event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT
 
-func _onAuto(camera, event, pos, normal, shape_idx):
+func _onAuto(_camera, event, _pos, _normal, _shape_idx):
 	if _isLeftPress(event) and controller:
 		controller.setAuto()
 
-func _onMan(camera, event, pos, normal, shape_idx):
+func _onMan(_camera, event, _pos, _normal, _shape_idx):
 	if _isLeftPress(event) and controller:
 		controller.setManual()
 
-func _onRaise(camera, event, pos, normal, shape_idx):
+func _onRaise(_camera, event, _pos, _normal, _shape_idx):
 	if _isLeftPress(event):
 		raiseHeld = true
 		_pressButton(raise, true)
 
-func _onLower(camera, event, pos, normal, shape_idx):
+func _onLower(_camera, event, _pos, _normal, _shape_idx):
 	if _isLeftPress(event):
 		lowerHeld = true
 		_pressButton(lower, true)

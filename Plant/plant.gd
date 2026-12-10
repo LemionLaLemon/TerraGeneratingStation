@@ -642,7 +642,7 @@ func _ready():
 	TurbineLink.gates.append(TurbineStopValve)
 	TurbineLink.gates.append(TurbineControlValve)
 	MainTurbine = TurbineGenerator.new(MainSteam, TurbineLink, K20)
-	TurbineController = PIDController.new(TurbineControlValve, "demand", MainTurbine, "governorPv", 1, 1.0, 0.0, 0.0) # PV and setpoint in MW
+	TurbineController = PIDController.new(TurbineControlValve, "demand", MainTurbine, "governorPv", 1, 0.05, 0.0, 0.0) # PV and setpoint in MW
 	MainTurbine.grid = Grid
 	MainTurbine.bus = BusN
 	MainTurbine.stopValve = TurbineStopValve
@@ -656,10 +656,10 @@ func _ready():
 	links.append(MainTurbine) # supervises the controllers, so before them
 	links.append(TurbineController)
 	
-	var BypassLinkA = Link.new(MainSteam, MainCondenser, 60.0)
-	var BypassLinkB = Link.new(MainSteam, MainCondenser, 60.0)
-	var BypassLinkC = Link.new(MainSteam, MainCondenser, 60.0)
-	var BypassLinkD = Link.new(MainSteam, MainCondenser, 60.0)
+	var BypassLinkA = Link.new(MainSteam, MainCondenser, 90.0)
+	var BypassLinkB = Link.new(MainSteam, MainCondenser, 90.0)
+	var BypassLinkC = Link.new(MainSteam, MainCondenser, 90.0)
+	var BypassLinkD = Link.new(MainSteam, MainCondenser, 90.0)
 	BypassLinkA.coefficient = 60.0 / sqrt(7.9e6)
 	BypassLinkB.coefficient = 60.0 / sqrt(7.9e6)
 	BypassLinkC.coefficient = 60.0 / sqrt(7.9e6)
@@ -694,13 +694,13 @@ func _ready():
 	links.append(BypassLinkC)
 	links.append(BypassLinkD)
 	BPVAController.setAuto()
-	BPVAController.setDemand(7.45)
+	BPVAController.setDemand(6.50)
 	BPVBController.setAuto()
-	BPVBController.setDemand(7.45)
+	BPVBController.setDemand(6.50)
 	BPVCController.setAuto()
-	BPVCController.setDemand(7.45)
+	BPVCController.setDemand(6.50)
 	BPVDController.setAuto()
-	BPVDController.setDemand(7.45)
+	BPVDController.setDemand(6.50)
 	
 	TurbineStopButton = Breaker.new(BusB, null, false)
 	Turbine500Button = Breaker.new(BusB, null, false)

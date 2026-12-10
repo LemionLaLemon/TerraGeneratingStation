@@ -20,6 +20,7 @@ config/icon="res://icon.svg"
 Plant="*res://Plant/plant.gd"
 Hover="*uid://blpg3i0sttkeq"
 Settings="*uid://dkxyl6vvba2uo"
+TurbineTrace="*res://turbine_trace.gd"
 
 [display]
 

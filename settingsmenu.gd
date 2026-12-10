@@ -6,6 +6,7 @@ var mouse_mode_before_open
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	hide()
+	$TabContainer/CONTROLS/MarginContainer/Settings/ZoomMode/OptionButton.selected = 1 if Settings.get_setting("Controls", "ToggleZoom", false) else 0
 	for row in $TabContainer/CONTROLS/MarginContainer/Settings.get_children():
 		var b = row.find_child("BindButton", true, false)
 		if b == null:
@@ -56,6 +57,6 @@ func save_all() -> void:
 	Settings.save_setting("Controls", "Tooltip", Bool_Options[TooltipSelected])
 	
 	var ZoomToggleSelected = $TabContainer/CONTROLS/MarginContainer/Settings/ZoomMode/OptionButton.selected
-	Settings.save_setting("Controls", "ToggleZoom", Bool_Options[TooltipSelected])
+	Settings.save_setting("Controls", "ToggleZoom", Bool_Options[ZoomToggleSelected])
 	
 	

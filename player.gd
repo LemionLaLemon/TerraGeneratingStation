@@ -25,12 +25,19 @@ var armScale = Vector2.ONE
 var pokeTween
 var target = cameraFOVNormal # FOV target
 
+@onready var toggleZoom = Settings.get_setting("Controls", "ToggleZoom", false)
+var zoomToggled: bool = false
+
 func _ready():
 	if %Loading.bypassLoading and OS.is_debug_build():
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	get_viewport().physics_object_picking = false
 	get_viewport().size_changed.connect(_fitArm)
 	_fitArm()
+	Settings.setting_changed.connect(func():
+		toggleZoom = Settings.get_setting("Controls", "ToggleZoom", false)
+		zoomToggled = false
+	)
 
 func _overUI() -> bool:
 	return Input.mouse_mode == Input.MOUSE_MODE_VISIBLE and get_viewport().gui_get_hovered_control() != null
@@ -50,6 +57,9 @@ func _unhandled_input(event: InputEvent) -> void:
 			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 		else:
 			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	
+	if toggleZoom and event.is_action_pressed("Zoom"):
+		zoomToggled = not zoomToggled
 	
 	if event.is_action_pressed("Zoom_In"):
 		cameraFOVZoomed = max(cameraFOVZoomed * 0.85, zoomMin)
@@ -86,11 +96,12 @@ func _process(dt):
 	Dot.visible = captured and not rmb
 	
 	var target: float = cameraFOVNormal
-	if Input.is_action_pressed("Zoom"):
+	var wantZoom = zoomToggled if toggleZoom else Input.is_action_pressed("Zoom")
+	if wantZoom:
 		target = cameraFOVZoomed
-	else:
-		cameraFOVZoomed = zoomDefault
-	
+	if not toggleZoom and not wantZoom:
+		cameraFOVZoomed = zoomDefault # hold mode: back to default level on release
+
 	cam.fov = lerp(cam.fov, target, 1.0 - exp(-10.0 * dt))
 
 func _physics_process(dt):

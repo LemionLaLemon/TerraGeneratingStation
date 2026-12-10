@@ -9,7 +9,9 @@ extends RefCounted
 # No bypass valves here; steam the turbine will not take is somebody else's problem.
 
 const RATED_RPM = 1800.0 # we love 60hz
-const ACCEL_RPM_S = 15.0
+const RAMP_MAX_RPM_S = 15.0 # original ramp rate
+const RAMP_MIN_RPM_S = 2.0
+const RAMP_EASE = 0.3 # 1/s, ramp rate = distance to target * this, within the limits above
 const OPC_FRAC = 1.03
 const OPC_RESET_FRAC = 1.01
 const TRIP_FRAC = 1.10
@@ -60,6 +62,7 @@ var reversePowerRelay
 
 var _lastPidMode: int = 0
 
+const SPEED_KI = 0.02 # integral in speed mode, clears the offset left by the bumpless transfer
 const MODE_LOAD = 2
 const MODE_GOV_SPEED = 3
 
@@ -204,7 +207,7 @@ func _supervise(_dt):
 		controlController.setpoint = governorRef
 	if opc:
 		controlValve.position = 0.0
-	controlController.ki = 0.0001 if mode == MODE_LOAD else 0.0
+	controlController.ki = 0.0001 if mode == MODE_LOAD else SPEED_KI
 
 func step(dt):
 	if dt <= 0.0:
@@ -217,7 +220,9 @@ func step(dt):
 		speedRef = rpm
 		_slamValves()
 	else:
-		speedRef = move_toward(speedRef, speedTarget, ACCEL_RPM_S * dt)
+		# fast ramp, easing off near the target so the rotor doesn't coast past it (valve stroke is 7s)
+		var rate = clampf(absf(speedTarget - speedRef) * RAMP_EASE, RAMP_MIN_RPM_S, RAMP_MAX_RPM_S)
+		speedRef = move_toward(speedRef, speedTarget, rate * dt)
 	var pFactor = 0.8 + 0.2 * clamp(steam.getPressure() / P_REF, 0.0, 1.2) # enthalpy drop only weakly depends on inlet pressure
 	# steam torque is greatest when the rotor is slow and falls off as blade speed rises, so a
 	# stopped rotor still gets pushed and power (torque * speed) goes to zero at standstill

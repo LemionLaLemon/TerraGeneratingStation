@@ -90,9 +90,10 @@ offset_bottom = 20.0
 grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("1_bvb5x")
-current_tab = 0
+current_tab = 1
 
 [node name="GRAPHICS" type="TabBar" parent="TabContainer" unique_id=964262229]
+visible = false
 layout_mode = 2
 focus_mode = 0
 theme = ExtResource("1_bvb5x")
@@ -207,7 +208,6 @@ mouse_default_cursor_shape = 2
 text = "SAVE AND CLOSE"
 
 [node name="CONTROLS" type="TabBar" parent="TabContainer" unique_id=1263322570]
-visible = false
 layout_mode = 2
 focus_mode = 0
 theme = ExtResource("1_bvb5x")

@@ -444,6 +444,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00649172, 0.0851288, 0.0187
 
 [node name="Player" type="CharacterBody3D" parent="." unique_id=2055391085]
 transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, -38.9, 9, -49.5)
+visible = false
 script = ExtResource("8_xlvrw")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Player" unique_id=400715554]
@@ -5222,7 +5223,7 @@ material = SubResource("StandardMaterial3D_xlvrw")
 transform = Transform3D(-0.032, 4.83187e-09, 2.11208e-16, 0, -1.39876e-09, 0.032, 4.83187e-09, 0.032, 1.39876e-09, 5.846575e-10, 0.0010400001, 0.0038719994)
 modulate = Color(0, 0, 0, 1)
 outline_modulate = Color(0, 0, 0, 0)
-text = "raise"
+text = "RAISE"
 vertical_alignment = 0
 
 [node name="T_CenterLeft_16mm_round_pushbutton6" parent="ControlRoom/Templates" unique_id=1970327343 instance=ExtResource("26_pou65")]
@@ -5252,8 +5253,7 @@ material = SubResource("StandardMaterial3D_yjo7n")
 transform = Transform3D(-0.0320001, -2.04891e-08, -2.56114e-09, 0, 7.91624e-09, 0.0320002, 4.65661e-09, 0.0320002, 2.14204e-08, 1.90735e-06, 0.00103188, 0.00731659)
 modulate = Color(0, 0, 0, 1)
 outline_modulate = Color(0, 0, 0, 0)
-text = "TURBINE TRIP
-INITIATE"
+text = "TURBINE TRIP"
 vertical_alignment = 0
 
 [node name="T_CenterLeft_16mm_round_pushbutton2" parent="ControlRoom/Templates" unique_id=827205523 instance=ExtResource("26_pou65")]
@@ -5881,14 +5881,14 @@ litColor = Color(0.901961, 0.180392, 0.247059, 1)
 transform = Transform3D(-0.933581, 0.32988, -0.140025, -5.96046e-08, -0.390731, -0.920505, -0.358368, -0.859365, 0.364779, -0.0286753, -0.305518, -0.62964)
 label = "BUS C
 UNDERVOLTAGE"
-condition = "BusC.getVoltage() < 0.95 * BusA.getNominalVoltage()"
+condition = "BusC.getVoltage() < 0.95 * BusC.getNominalVoltage()"
 litColor = Color(0.901961, 0.180392, 0.247059, 1)
 
 [node name="annunciator5" parent="ControlRoom/AnnunciatorRight" unique_id=577286734 instance=ExtResource("10_fy5k1")]
 transform = Transform3D(-0.933581, 0.32988, -0.140025, -5.96046e-08, -0.390731, -0.920505, -0.358368, -0.859365, 0.364779, -0.496166, -0.31012, -0.807)
 label = "BUS D
 UNDERVOLTAGE"
-condition = "BusD.getVoltage() < 0.95 * BusA.getNominalVoltage()"
+condition = "BusD.getVoltage() < 0.95 * BusD.getNominalVoltage()"
 litColor = Color(0.901961, 0.180392, 0.247059, 1)
 
 [node name="Controls" parent="ControlRoom/AnnunciatorRight" unique_id=19326444 instance=ExtResource("11_5c1cw")]
@@ -5989,9 +5989,16 @@ litColor = Color(0.9019608, 0.18039216, 0.24705882, 1)
 transform = Transform3D(-1, -8.74228e-08, 0, 3.41588e-08, -0.390731, -0.920505, 8.04731e-08, -0.920505, 0.390731, 4.21265, 0.0764914, -0.0202026)
 label = "SAFETY MARGIN
 Q95 LOW
-< 2.0"
+< 2.5"
 condition = "K2.isOpen()"
 litColor = Color(0.901714, 0.181276, 0.246103, 1)
+
+[node name="annunciator3" parent="ControlRoom/AnnunciatorCenter" unique_id=1724626045 instance=ExtResource("10_fy5k1")]
+transform = Transform3D(-1, -8.74228e-08, 0, 3.41588e-08, -0.390731, -0.920505, 8.04731e-08, -0.920505, 0.390731, 3.7126498, 0.076491416, -0.020202558)
+label = "PLASMA
+LOW DENSITY"
+condition = "K3.isOpen()"
+litColor = Color(0.9019608, 0.85882354, 0.34117648, 1)
 
 [node name="Controls" parent="ControlRoom/AnnunciatorCenter" unique_id=1952960648 instance=ExtResource("11_5c1cw")]
 transform = Transform3D(0.999999, 0, 0, 0, 0.972775, 0.231748, 0, -0.231748, 0.972776, 3.39809, -2.99239, -3.65837)

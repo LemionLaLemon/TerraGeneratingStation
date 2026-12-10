@@ -130,6 +130,10 @@ var CSDumpResistor
 var CSMagnet
 var CSMagnetTripRelay
 var CSMagnetController
+var IpController
+const IP_FLATTOP_SP = 14.0e6 # A, plasma current held by IpController after CS discharge
+const IP_KP = 3.0e-8 # tuned with beams on and EF closed at 2.2 MA; 4e-8 overshoots shift into the RPS trip
+const IP_KI = 1.5e-9
 
 # Central Solenoid
 var CB_506
@@ -422,6 +426,10 @@ func _ready():
 	
 	# cringe controller needs tokamak
 	CSMagnetController = PIDController.new(CSMagnet, "setpoint", CSMagnet, "current", 10000, 0, 0, 0)
+	# Plasma current flat-top control: while discharging, this PID drives the CS controller's output (CS current demand).
+	# It is stepped before CSMagnetController, which stays in manual and just applies the output.
+	IpController = PIDController.new(CSMagnetController, "out", TerraTokamak, "plasmaCurrent", 1, IP_KP, IP_KI, 0.0)
+	links.append(IpController)
 	links.append(CSMagnetController)
 	CSDischargeButton = Breaker.new(BusC, null, false)
 	CSPrechargeButton = Breaker.new(BusC, null, false)
@@ -569,7 +577,7 @@ func _ready():
 	# Secondary Loop Systems
 	# Nodes (placeholder sizes, all full of water)
 	TerraLake = Lake.new()
-	CondCircPumpABreaker = Breaker.new(BusA, null, false)
+	CondCircPumpABreaker = Breaker.new(BusA, null, true)
 	CondCircPumpBBreaker = Breaker.new(BusB, null, false)
 	CondenserCW = GenericContainer.new(1.0, TerraLake.getTemperature(), 75.0, {Common.Materials.H2O: 74865.0})
 	CondCircPumpA = Pump.new(TerraLake, CondenserCW, 6000.0, CondCircPumpABreaker, 12.0)
@@ -779,12 +787,19 @@ func _physics_process(dt):
 	LastCSCurr = CSMagnet.current
 	
 	if CSDischargeButton.isClosed() and CSMagnet.current <= -9990.0 and TFMagnet.getFieldT() >= 6.0 and TerraTokamak.getPressure() < 0.05 and CSRate < 5.0:
-		CSMagnetController.setDemand(10000)
+		# bumpless hand-off from the manual CS output to the plasma current controller
+		IpController.out = CSMagnetController.out
+		IpController._i = CSMagnetController.out
+		IpController.setpoint = IP_FLATTOP_SP
+		IpController.auto = true
 		CSDischargeButton.open()
 	elif CSPrechargeButton.isClosed() and TerraTokamak.plasmaCurrent <= 0.0 and CSRate < 5.0:
+		IpController.auto = false
 		CSMagnetController.setDemand(-10000)
 		CSPrechargeButton.open()
-	
+	if not IpController.auto:
+		IpController.out = CSMagnetController.out # track the manual output so the hand-off is bumpless
+
 	# Turbo Molecular Pumps
 	var tmpP = TerraTokamak.getPressure()
 	if P_204Breaker.isClosed() and (tmpP > 50.0 or (P_204.rpm < 1.0 and tmpP > 15.0)):

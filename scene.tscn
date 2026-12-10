@@ -444,7 +444,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00649172, 0.0851288, 0.0187
 
 [node name="Player" type="CharacterBody3D" parent="." unique_id=2055391085]
 transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, -38.9, 9, -49.5)
-visible = false
 script = ExtResource("8_xlvrw")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Player" unique_id=400715554]

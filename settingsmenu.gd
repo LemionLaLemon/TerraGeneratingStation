@@ -59,4 +59,8 @@ func save_all() -> void:
 	var ZoomToggleSelected = $TabContainer/CONTROLS/MarginContainer/Settings/ZoomMode/OptionButton.selected
 	Settings.save_setting("Controls", "ToggleZoom", Bool_Options[ZoomToggleSelected])
 	
+	Settings.save_setting("Sound", "Master", $TabContainer/SOUND/MarginContainer/Settings/MasterVolume/HSlider.value)
 	
+	Settings.save_setting("Sound", "Annunciators", $TabContainer/SOUND/MarginContainer/Settings/AnnunciatorVolume/HSlider.value)
+	
+	Settings.save_setting("Sound", "Controls", $TabContainer/SOUND/MarginContainer/Settings/ControlsVolume/HSlider.value)

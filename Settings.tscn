@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://cqsuvrd3a2hsm" path="res://settingsmenu.gd" id="1_2fv1l"]
 [ext_resource type="Theme" uid="uid://d17lk21s72jyy" path="res://maintheme.tres" id="1_bvb5x"]
 [ext_resource type="FontFile" uid="uid://dh04hvxxdo5mk" path="res://external/VCR_OSD_MONO_1.001.ttf" id="3_mx4kw"]
+[ext_resource type="Script" uid="uid://ckx532ny8774q" path="res://slider.gd" id="4_blqn1"]
 [ext_resource type="Script" uid="uid://cljityroeyphu" path="res://bind_button.gd" id="4_sfvul"]
 [ext_resource type="Texture2D" uid="uid://nsfp43uh6mi5" path="res://imported/reset.png" id="5_blqn1"]
 
@@ -90,10 +91,9 @@ offset_bottom = 20.0
 grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("1_bvb5x")
-current_tab = 1
+current_tab = 0
 
 [node name="GRAPHICS" type="TabBar" parent="TabContainer" unique_id=964262229]
-visible = false
 layout_mode = 2
 focus_mode = 0
 theme = ExtResource("1_bvb5x")
@@ -207,11 +207,224 @@ focus_mode = 0
 mouse_default_cursor_shape = 2
 text = "SAVE AND CLOSE"
 
-[node name="CONTROLS" type="TabBar" parent="TabContainer" unique_id=1263322570]
+[node name="SOUND" type="TabBar" parent="TabContainer" unique_id=811617476]
+visible = false
 layout_mode = 2
 focus_mode = 0
 theme = ExtResource("1_bvb5x")
 metadata/_tab_index = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="TabContainer/SOUND" unique_id=2124291442]
+layout_mode = 0
+offset_right = 680.0
+offset_bottom = 397.0
+size_flags_vertical = 3
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 30
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 30
+
+[node name="Settings" type="VBoxContainer" parent="TabContainer/SOUND/MarginContainer" unique_id=1274072992]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="TabContainer/SOUND/MarginContainer/Settings" unique_id=91306290]
+layout_mode = 2
+theme = ExtResource("1_bvb5x")
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_fonts/font = ExtResource("3_mx4kw")
+text = "SOUND"
+
+[node name="MasterVolume" type="HBoxContainer" parent="TabContainer/SOUND/MarginContainer/Settings" unique_id=917148609]
+custom_minimum_size = Vector2(0, 25)
+custom_maximum_size = Vector2(-1, 25)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="TabContainer/SOUND/MarginContainer/Settings/MasterVolume" unique_id=648924363]
+layout_mode = 2
+theme = ExtResource("1_bvb5x")
+theme_override_fonts/font = ExtResource("3_mx4kw")
+text = "MASTER VOLUME"
+
+[node name="HSlider" type="HSlider" parent="TabContainer/SOUND/MarginContainer/Settings/MasterVolume" unique_id=2038324704]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_horizontal = 10
+size_flags_vertical = 4
+value = 100.0
+script = ExtResource("4_blqn1")
+DETENT_RANGE = 0.0
+
+[node name="Label" type="Label" parent="TabContainer/SOUND/MarginContainer/Settings/MasterVolume/HSlider" unique_id=43131003]
+layout_mode = 0
+offset_left = -45.288
+offset_right = 4.329998
+offset_bottom = 23.0
+theme_override_fonts/font = ExtResource("3_mx4kw")
+text = "100"
+
+[node name="ColorRect3" type="ColorRect" parent="TabContainer/SOUND/MarginContainer/Settings/MasterVolume/HSlider" unique_id=1958606409]
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -3.0
+offset_right = 200.0
+offset_bottom = 3.0
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.5953754, 0.5953754, 0.59537536, 1)
+
+[node name="AnnunciatorVolume" type="HBoxContainer" parent="TabContainer/SOUND/MarginContainer/Settings" unique_id=961134987]
+custom_minimum_size = Vector2(0, 25)
+custom_maximum_size = Vector2(-1, 25)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="TabContainer/SOUND/MarginContainer/Settings/AnnunciatorVolume" unique_id=871293142]
+layout_mode = 2
+theme = ExtResource("1_bvb5x")
+theme_override_fonts/font = ExtResource("3_mx4kw")
+text = "ANNUNCIATOR VOLUME"
+
+[node name="HSlider" type="HSlider" parent="TabContainer/SOUND/MarginContainer/Settings/AnnunciatorVolume" unique_id=941185120]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_horizontal = 10
+size_flags_vertical = 4
+max_value = 1000.0
+value = 100.0
+exp_edit = true
+script = ExtResource("4_blqn1")
+
+[node name="ColorRect" type="ColorRect" parent="TabContainer/SOUND/MarginContainer/Settings/AnnunciatorVolume/HSlider" unique_id=338981428]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 132.071
+offset_top = -7.0
+offset_right = 133.071
+offset_bottom = 7.0
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="ColorRect2" type="ColorRect" parent="TabContainer/SOUND/MarginContainer/Settings/AnnunciatorVolume/HSlider" unique_id=1613353235]
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 133.0
+offset_top = -3.0
+offset_right = 200.0
+offset_bottom = 3.0
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 0, 0, 1)
+
+[node name="Label" type="Label" parent="TabContainer/SOUND/MarginContainer/Settings/AnnunciatorVolume/HSlider" unique_id=1164482774]
+layout_mode = 0
+offset_left = -45.288
+offset_right = 4.329998
+offset_bottom = 23.0
+theme_override_fonts/font = ExtResource("3_mx4kw")
+text = "100"
+
+[node name="ColorRect3" type="ColorRect" parent="TabContainer/SOUND/MarginContainer/Settings/AnnunciatorVolume/HSlider" unique_id=1367649824]
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -3.0
+offset_right = 133.0
+offset_bottom = 3.0
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.5953754, 0.5953754, 0.59537536, 1)
+
+[node name="ControlsVolume" type="HBoxContainer" parent="TabContainer/SOUND/MarginContainer/Settings" unique_id=300614872]
+custom_minimum_size = Vector2(0, 25)
+custom_maximum_size = Vector2(-1, 25)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="TabContainer/SOUND/MarginContainer/Settings/ControlsVolume" unique_id=461112236]
+layout_mode = 2
+theme = ExtResource("1_bvb5x")
+theme_override_fonts/font = ExtResource("3_mx4kw")
+text = "CONTROLS VOLUME"
+
+[node name="HSlider" type="HSlider" parent="TabContainer/SOUND/MarginContainer/Settings/ControlsVolume" unique_id=568296857]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_horizontal = 10
+size_flags_vertical = 4
+max_value = 10000.0
+value = 100.0
+exp_edit = true
+script = ExtResource("4_blqn1")
+
+[node name="ColorRect" type="ColorRect" parent="TabContainer/SOUND/MarginContainer/Settings/ControlsVolume/HSlider" unique_id=1657001384]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 99.0
+offset_top = -6.0
+offset_right = 100.0
+offset_bottom = 6.0
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Label" type="Label" parent="TabContainer/SOUND/MarginContainer/Settings/ControlsVolume/HSlider" unique_id=1844985136]
+layout_mode = 0
+offset_left = -45.288
+offset_right = 4.329998
+offset_bottom = 23.0
+theme_override_fonts/font = ExtResource("3_mx4kw")
+text = "100"
+
+[node name="ColorRect2" type="ColorRect" parent="TabContainer/SOUND/MarginContainer/Settings/ControlsVolume/HSlider" unique_id=1812582313]
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 99.0
+offset_top = -3.0
+offset_right = 200.0
+offset_bottom = 3.0
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 0, 0, 1)
+
+[node name="ColorRect3" type="ColorRect" parent="TabContainer/SOUND/MarginContainer/Settings/ControlsVolume/HSlider" unique_id=1799701419]
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -3.0
+offset_right = 99.0
+offset_bottom = 3.0
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.5953754, 0.5953754, 0.59537536, 1)
+
+[node name="Save" type="Button" parent="TabContainer/SOUND/MarginContainer" unique_id=961453394]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+focus_mode = 0
+mouse_default_cursor_shape = 2
+text = "SAVE AND CLOSE"
+
+[node name="CONTROLS" type="TabBar" parent="TabContainer" unique_id=1263322570]
+visible = false
+layout_mode = 2
+focus_mode = 0
+theme = ExtResource("1_bvb5x")
+metadata/_tab_index = 2
 
 [node name="MarginContainer" type="MarginContainer" parent="TabContainer/CONTROLS" unique_id=822836155]
 layout_mode = 0
@@ -563,4 +776,5 @@ mouse_default_cursor_shape = 2
 text = "SAVE AND CLOSE"
 
 [connection signal="pressed" from="TabContainer/GRAPHICS/MarginContainer/Save" to="." method="_on_save_pressed"]
+[connection signal="pressed" from="TabContainer/SOUND/MarginContainer/Save" to="." method="_on_save_pressed"]
 [connection signal="pressed" from="TabContainer/CONTROLS/MarginContainer/Save" to="." method="_on_save_pressed"]

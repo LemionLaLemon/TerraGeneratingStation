@@ -20,3 +20,4 @@ debug_color = Color(0.9855, 0.0823161, 0.21759, 0.42)
 [node name="Sound" type="AudioStreamPlayer3D" parent="." index="3" unique_id=1880925488]
 stream = ExtResource("2_vyns2")
 max_distance = 10.0
+bus = &"Controls"

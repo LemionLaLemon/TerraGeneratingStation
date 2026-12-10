@@ -41,6 +41,9 @@ func set_some_settings():
 			continue
 		InputMap.action_erase_events(action)
 		InputMap.action_add_event(action, dict_to_event(d))
+	AudioServer.set_bus_volume_db(0, linear_to_db(maxf(get_setting("Sound", "Master", 100.0), 0.0001) / 100.0))
+	AudioServer.set_bus_volume_db(1, linear_to_db(maxf(get_setting("Sound", "Annunciators", 100.0), 0.0001) / 100.0))
+	AudioServer.set_bus_volume_db(2, linear_to_db(maxf(get_setting("Sound", "Controls", 100.0), 0.0001) / 100.0))
 
 func event_to_dict(e: InputEvent) -> Dictionary:
 	if e is InputEventKey:

@@ -1,6 +1,7 @@
 [gd_resource type="Theme" format=3 uid="uid://d17lk21s72jyy"]
 
 [ext_resource type="FontFile" uid="uid://dh04hvxxdo5mk" path="res://external/VCR_OSD_MONO_1.001.ttf" id="1_7o5h2"]
+[ext_resource type="Texture2D" uid="uid://d08nchd4n5ikl" path="res://imported/slider.png" id="2_cr5tn"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tjv16"]
 content_margin_left = 5.0
@@ -56,6 +57,9 @@ border_width_left = 1
 border_width_top = 1
 border_width_right = 1
 border_width_bottom = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0ej37"]
+bg_color = Color(1, 1, 1, 0)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0jrd7"]
 content_margin_left = 4.0
@@ -183,6 +187,12 @@ Button/styles/focus = SubResource("StyleBoxFlat_nglji")
 Button/styles/hover = SubResource("StyleBoxFlat_u8pns")
 Button/styles/normal = SubResource("StyleBoxFlat_c1lg8")
 Button/styles/pressed = SubResource("StyleBoxFlat_hb08f")
+HSlider/icons/grabber = ExtResource("2_cr5tn")
+HSlider/icons/grabber_disabled = ExtResource("2_cr5tn")
+HSlider/icons/grabber_highlight = ExtResource("2_cr5tn")
+HSlider/styles/grabber_area = SubResource("StyleBoxFlat_0ej37")
+HSlider/styles/grabber_area_highlight = SubResource("StyleBoxFlat_0ej37")
+HSlider/styles/slider = SubResource("StyleBoxFlat_0ej37")
 Label/constants/shadow_outline_size = 1
 Label/font_sizes/font_size = 16
 Label/styles/focus = SubResource("StyleBoxFlat_0jrd7")

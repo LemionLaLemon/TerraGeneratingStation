@@ -16,6 +16,12 @@ var controllingEquipment
 var controllingProperty
 var multiply
 
+# Animation replication to other clients
+var holdDir: int = 0
+var demandMin: float = 0.0
+var demandMax: float = 100.0
+var holdRate: float = 0.1
+
 func _init(ControlEquipment, ControlProperty, ControllingEquipment, ControllingProperty, Multiply = 1, P = 1.0, I = 0.1, D = 1.0):
 	controlEquipment = ControlEquipment
 	controlProperty = ControlProperty
@@ -45,6 +51,10 @@ func getActual():
 	return controllingEquipment.get(controllingProperty)
 
 func step(dt):
+	if auto:
+		setDemand(clamp(getDemand() + holdDir * holdRate * (demandMax - demandMin) * dt, demandMin, demandMax))
+	else:
+		out = clamp(out + holdDir * holdRate * dt, 0.0, 1.0)
 	var pv = controllingEquipment.get(controllingProperty)
 	if not auto:
 		_i = out

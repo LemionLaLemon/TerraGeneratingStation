@@ -1,5 +1,6 @@
 class_name Breaker
 extends ElectricalLink
+var pressDir: int = 0 # Tweening replication to clients
 
 func _init(from, to, Closed = false):
 	super(from, to)

@@ -26,6 +26,10 @@ var tween
 var held: bool = false
 var topMaterial
 
+# I guess we be replicating these directly to plant...
+var down: bool = false
+var downShown: bool = false
+
 func _topMaterial():
 	if topMaterial == null:
 		var src = $Top.get_surface_override_material(0)
@@ -37,15 +41,27 @@ func _topMaterial():
 
 func _ready():
 	_topMaterial().albedo_color = buttonColor
-	collideArea.mouse_entered.connect(func(): Input.set_default_cursor_shape(Input.CURSOR_POINTING_HAND))
-	collideArea.mouse_exited.connect(func(): Input.set_default_cursor_shape(Input.CURSOR_ARROW))
-	collideArea.input_ray_pickable = true
-	collideArea.input_event.connect(_on_input_event)
-	breaker = Plant.get(breakerName)
-	if breaker == null:
-		push_error("Breaker na kaput")
 	
-	fireSignal = Plant.get(signalName)
+	if not Engine.is_editor_hint():
+		Plant.registry[equipmentTag + ".btn"] = self
+		collideArea.mouse_entered.connect(func(): Input.set_default_cursor_shape(Input.CURSOR_POINTING_HAND))
+		collideArea.mouse_exited.connect(func(): Input.set_default_cursor_shape(Input.CURSOR_ARROW))
+		collideArea.input_ray_pickable = true
+		collideArea.input_event.connect(_on_input_event)
+		breaker = Plant.get(breakerName)
+		if breaker == null:
+			push_error("Breaker na kaput")
+		
+		fireSignal = Plant.get(signalName)
+
+func _process(_dt):
+	if Engine.is_editor_hint():
+		return
+	if down != downShown:
+		downShown = down
+		_press(0.0025 if down else 0.0)
+		if down:
+			sound.play()
 
 func _press(dx):
 	if tween:
@@ -56,18 +72,17 @@ func _press(dx):
 func _on_input_event(_camera, event, _pos, _normal, _shape_idx):
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		held = true
-		sound.play()
-		_press(0.0025)
+		Plant.command(equipmentTag + ".btn", "down", [true])
 		if breaker and not pressTrip:
-			breaker.close()
+			Plant.command(breakerName, "close")
 		if breaker and pressTrip:
-			breaker.open()
-		pressed.emit()
+			Plant.command(breakerName, "open")
 		if fireSignal:
-			fireSignal.emit()
+			Plant.command(signalName, "emit")
+		pressed.emit()
 
 func _input(event):
 	if held and event is InputEventMouseButton and not event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		held = false
-		_press(0.0)
+		Plant.command(equipmentTag + ".btn", "down", [false])
 		released.emit()

@@ -3,7 +3,7 @@ extends Node3D
 @export var breakerName: String = ""
 @export var equipmentTag: String = ""
 @export_multiline var description: String = ""
-var breaker
+var breaker: MotorOperatedValve
 var closed: bool = false
 @onready var collideArea = $StaticBody3D
 @onready var sound = $Sound
@@ -23,7 +23,7 @@ func _ready():
 	breaker = Plant.get(breakerName)
 	collideArea.mouse_entered.connect(func(): Input.set_default_cursor_shape(Input.CURSOR_POINTING_HAND))
 	collideArea.mouse_exited.connect(func(): Input.set_default_cursor_shape(Input.CURSOR_ARROW))
-	if breaker == null:
+	if breaker == null and not Engine.is_editor_hint():
 		push_error("Breaker na kaput")
 		return
 		
@@ -34,9 +34,10 @@ func _ready():
 
 func _on_input_event(_camera, event, _pos, _normal, _shape_idx):
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
-		closed = not closed
 		sound.play()
-		print(breaker.isClosed())
-		breaker.close() if closed else breaker.open()
-		print(breaker.isClosed())
+		Plant.command(breakerName, "open" if closed else "close")
+
+func _process(_dt):
+	if breaker != null and breaker.isClosed() != closed:
+		closed = breaker.isClosed()
 		_press()

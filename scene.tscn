@@ -402,6 +402,7 @@ layer = 5
 [node name="Loading" parent="LoadingLayer" unique_id=1865358053 instance=ExtResource("4_5l17q")]
 unique_name_in_owner = true
 z_index = 100
+bypassLoading = true
 
 [node name="SettingsLayer" type="CanvasLayer" parent="." unique_id=57596466]
 layer = 10
@@ -1186,25 +1187,6 @@ size = Vector3(0.1, 0.001, 0.015)
 material = SubResource("StandardMaterial3D_xlvrw")
 
 [node name="Label3D" type="Label3D" parent="ControlRoom/BigPanelLeft/paneltank/Label2" unique_id=1953129693]
-transform = Transform3D(-0.032, 4.83187e-09, 2.11208e-16, 0, -1.39876e-09, 0.032, 4.83187e-09, 0.032, 1.39876e-09, 7.489411e-10, 0.0010400001, 0.0049599996)
-modulate = Color(0, 0, 0, 1)
-outline_modulate = Color(0, 0, 0, 0)
-text = "TK-110 DEUTERIUM TANK"
-font_size = 50
-vertical_alignment = 0
-
-[node name="paneltank2" parent="ControlRoom/BigPanelLeft" unique_id=1984012647 instance=ExtResource("10_7842m")]
-transform = Transform3D(-0.93358034, -0.35836807, -1.5664762e-08, -3.5527137e-15, 4.371139e-08, -1, 0.35836807, -0.93358034, -4.0808096e-08, 3.5414963, 2.0749996, 2.6248984)
-expression = "DeuteriumTank.fill_fraction()"
-maxValue = 1.0
-previewValue = 0.5
-
-[node name="Label2" type="CSGBox3D" parent="ControlRoom/BigPanelLeft/paneltank2" unique_id=1584794313]
-transform = Transform3D(-4.0000014, 5.9604645e-07, 3.496912e-07, 5.9604645e-07, 4.0000014, -8.526513e-14, -3.496911e-07, 8.81073e-13, -4, -1.9073486e-06, 7.6293945e-06, -0.35200024)
-size = Vector3(0.1, 0.001, 0.015)
-material = SubResource("StandardMaterial3D_xlvrw")
-
-[node name="Label3D" type="Label3D" parent="ControlRoom/BigPanelLeft/paneltank2/Label2" unique_id=585094802]
 transform = Transform3D(-0.032, 4.83187e-09, 2.11208e-16, 0, -1.39876e-09, 0.032, 4.83187e-09, 0.032, 1.39876e-09, 7.489411e-10, 0.0010400001, 0.0049599996)
 modulate = Color(0, 0, 0, 1)
 outline_modulate = Color(0, 0, 0, 0)
@@ -4137,6 +4119,45 @@ outline_modulate = Color(0, 0, 0, 0)
 text = "ARMED"
 horizontal_alignment = 0
 
+[node name="collaredbutton5" parent="ControlRoom/Magnets" unique_id=1218537257 instance=ExtResource("25_xb05w")]
+transform = Transform3D(-0.935426, -0.0818558, -0.343916, -7.45058e-09, 0.972825, -0.231543, 0.353523, -0.216591, -0.910005, 1.9601399, 0.103325, -0.7888226)
+breakerName = "TFMagnetTripRelay"
+equipmentTag = "Toroidal Field Magnet Fast Discharge"
+description = "Allows rapid discharge of Toroidal Field Magnet current to dump resistors"
+
+[node name="Label2" type="CSGBox3D" parent="ControlRoom/Magnets/collaredbutton5" unique_id=1891760569]
+transform = Transform3D(-1, 0, 8.9407e-08, -7.45058e-09, 1, 0, -8.9407e-08, -1.49012e-08, -1, 1.90735e-06, -0.0119991, -0.0199966)
+size = Vector3(0.065, 0.001, 0.015)
+material = SubResource("StandardMaterial3D_xlvrw")
+
+[node name="Label3D" type="Label3D" parent="ControlRoom/Magnets/collaredbutton5/Label2" unique_id=1170869577]
+transform = Transform3D(-0.032, 4.83187e-09, 2.11208e-16, 0, -1.39876e-09, 0.032, 4.83187e-09, 0.032, 1.39876e-09, 1.15965e-09, 0.00104, 0.00768)
+modulate = Color(0, 0, 0, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "TF FAST DISCHARGE"
+vertical_alignment = 0
+
+[node name="Label3D2" type="Label3D" parent="ControlRoom/Magnets/collaredbutton5/Label2" unique_id=1885835662]
+transform = Transform3D(-0.022, 3.32191e-09, 1.45205e-16, 0, -9.61651e-10, 0.022, 3.32191e-09, 0.022, 9.61651e-10, 0.0312968, 0.00104, -0.00414001)
+modulate = Color(0, 0, 0, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "RLY-501"
+horizontal_alignment = 0
+
+[node name="Label3D3" type="Label3D" parent="ControlRoom/Magnets/collaredbutton5/Label2" unique_id=337796197]
+transform = Transform3D(-0.022, 3.32191e-09, 1.45205e-16, 0, -9.61651e-10, 0.022, 3.32191e-09, 0.022, 9.61651e-10, 0.0180968, 0.00104, -0.00414001)
+modulate = Color(0, 0, 0, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "DISARMED"
+horizontal_alignment = 0
+
+[node name="Label3D4" type="Label3D" parent="ControlRoom/Magnets/collaredbutton5/Label2" unique_id=309986464]
+transform = Transform3D(-0.022, 3.32191e-09, 1.45205e-16, 0, -9.61651e-10, 0.022, 3.32191e-09, 0.022, 9.61651e-10, -0.0046732, 0.00104, -0.00414)
+modulate = Color(0, 0, 0, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "ARMED"
+horizontal_alignment = 0
+
 [node name="collaredbutton4" parent="ControlRoom/Magnets" unique_id=1418435370 instance=ExtResource("25_xb05w")]
 transform = Transform3D(-0.935426, -0.0818558, -0.343916, -7.45058e-09, 0.972825, -0.231543, 0.353523, -0.216591, -0.910005, 1.61871, 0.103325, -0.659786)
 breakerName = "VSMagnetTripRelay"
@@ -4819,7 +4840,7 @@ horizontal_alignment = 0
 transform = Transform3D(-1, 0, 0, 0, 0.969121, -0.246585, 0, -0.246585, -0.969121, -1.1168518, 0.13817024, -0.092754364)
 breakerName = "CondCircPumpBBreaker"
 equipmentTag = "Condenser Circulation Pump B Breaker"
-description = "In the CLOSED position, allows power to be fed from Bus A to the Condenser Circulation Pump "
+description = "In the CLOSED position, allows power to be fed from Bus B to the Condenser Circulation Pump "
 
 [node name="pilotlamp" parent="ControlRoom/Templates/T_CenterLeft_sbm4" unique_id=887778964 instance=ExtResource("18_iss77")]
 transform = Transform3D(1, 0, -1.589321e-08, -7.45058e-09, 1, 2.235178e-08, -1.3909089e-08, -7.4505797e-09, 1, -5.9876095e-07, 0.0062027, -0.04499809)
@@ -4894,7 +4915,7 @@ horizontal_alignment = 0
 transform = Transform3D(-2.98023e-08, 0, -1, 0, 1, 1.49012e-08, 1, -7.45058e-09, -5.96046e-08, 0.0149994, 0.00388336, 1.90735e-06)
 floatCondition = "TurbineControlValve.getPosition()"
 
-[node name="T_CenterLeft_valvecontrol3" parent="ControlRoom/Templates" unique_id=1190550075 instance=ExtResource("17_iss77")]
+[node name="T_CenterLeft_valvecontrol3" parent="ControlRoom/Templates" unique_id=1885329410 instance=ExtResource("17_iss77")]
 transform = Transform3D(0, 0, -1, 0.246585, 0.969121, 0, 0.969121, -0.246585, 0, -1.2266197, 0.09188652, -0.2746544)
 breakerName = "TurbineStopValve"
 equipmentTag = "Turbine Stop Valve"
@@ -4924,7 +4945,7 @@ horizontal_alignment = 0
 transform = Transform3D(-2.98023e-08, 0, -1, 0, 1, 1.49012e-08, 1, -7.45058e-09, -5.96046e-08, 0.0149994, 0.00388336, 1.90735e-06)
 floatCondition = "TurbineStopValve.getPosition()"
 
-[node name="T_CenterLeft_16mm_pushbutton6" parent="ControlRoom/Templates" unique_id=1427436941 instance=ExtResource("11_fy5k1")]
+[node name="T_CenterLeft_16mm_pushbutton6" parent="ControlRoom/Templates" unique_id=1063745713 instance=ExtResource("11_fy5k1")]
 transform = Transform3D(0, 0, -1, 0.246585, 0.969121, 0, 0.969121, -0.246585, 0, -1.2266197, 0.13577938, -0.10214996)
 breakerName = "TurbineStopButton"
 equipmentTag = "RPM to 0"
@@ -5046,7 +5067,7 @@ outline_modulate = Color(0, 0, 0, 0)
 text = "1800"
 vertical_alignment = 0
 
-[node name="T_CenterLeft_controller2" parent="ControlRoom/Templates" unique_id=751792108 instance=ExtResource("30_otx46")]
+[node name="T_CenterLeft_controller2" parent="ControlRoom/Templates" unique_id=398522522 instance=ExtResource("30_otx46")]
 transform = Transform3D(-1, 0, 4.371139e-08, -1.0778573e-08, 0.969121, -0.246585, -4.2361624e-08, -0.246585, -0.969121, -1.4286194, 0.116683096, -0.14475733)
 controllerName = "TurbineController"
 maxValue = 220.0
@@ -5298,6 +5319,22 @@ description = "Trips Reactor Protection System Relay K13A"
 
 [node name="T_CenterLeft_16mm_round_pushbutton3" parent="ControlRoom/Templates" unique_id=1913951477 instance=ExtResource("26_pou65")]
 transform = Transform3D(0, 0, -1, 0.246585, 0.969121, 0, 0.969121, -0.246585, 0, -0.6146202, 0.1318922, -0.12179947)
+breakerName = "K13B"
+buttonColor = Color(0.9999998, 0.26642674, 0.38052243, 1)
+pressTrip = true
+equipmentTag = "RPS System B Trip"
+description = "Trips Reactor Protection System Relay K13B"
+
+[node name="T_CenterLeft_16mm_round_pushbutton9" parent="ControlRoom/Templates" unique_id=1400724590 instance=ExtResource("26_pou65")]
+transform = Transform3D(0, 0, -1, 0.246585, 0.969121, 0, 0.969121, -0.246585, 0, -0.564621, 0.120795876, -0.16540991)
+breakerName = "K13A"
+buttonColor = Color(0.9999998, 0.26642674, 0.38052243, 1)
+pressTrip = true
+equipmentTag = "RPS System A Trip"
+description = "Trips Reactor Protection System Relay K13A"
+
+[node name="T_CenterLeft_16mm_round_pushbutton10" parent="ControlRoom/Templates" unique_id=1739394878 instance=ExtResource("26_pou65")]
+transform = Transform3D(0, 0, -1, 0.246585, 0.969121, 0, 0.969121, -0.246585, 0, -0.6146202, 0.120795876, -0.16540991)
 breakerName = "K13B"
 buttonColor = Color(0.9999998, 0.26642674, 0.38052243, 1)
 pressTrip = true

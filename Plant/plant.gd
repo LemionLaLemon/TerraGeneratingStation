@@ -2,6 +2,8 @@ extends Node
 signal reset_a
 signal reset_b
 
+var registry = {}
+
 const AMBIENT_TEMPERATURE = 25 # DEG C
 
 # Environment
@@ -270,7 +272,18 @@ var CSRate: float = 0.0
 
 var links = []
 
+func _buildRegistry():
+	for p in get_property_list():
+		if p.usage & PROPERTY_USAGE_SCRIPT_VARIABLE:
+			var v = get(p.name)
+			if v is Object:
+				registry[p.name] = v
+
 func _ready():
+	setupPlant()
+	_buildRegistry()
+
+func setupPlant() -> void:
 	print(Common.Info[Common.Materials.Water].Density)
 	Grid = Bus.new(230_000, 60, true)
 	Accel32x = Breaker.new(Grid, null, false)
@@ -729,6 +742,31 @@ func _ready():
 	print(TerraTokamak.Elongation)
 
 func _physics_process(dt):
+	# if not multiplayer.is_server():
+	onSingleplayerPhysicsProcess(dt)
+
+const ALLOWED_SET = ["closed", "demand", "out", "setpoint", "pressDir", "holdDir", "down", "armed"]
+const ALLOWED_CALL = ["setManual", "setAuto", "setDemand", "open", "close"]
+
+func _apply(tag, verb, args):
+	var obj = registry.get(tag)
+	if obj == null:
+		return
+	for a in args:
+		if typeof(a) == TYPE_FLOAT and not is_finite(a):
+			return
+	if verb in ALLOWED_SET and args.size() > 0:
+		obj.set(verb, args[0])
+	elif verb in ALLOWED_CALL and obj.has_method(verb):
+		obj.callv(verb, args)
+
+func command(tag, prop, val = []):
+	if multiplayer.is_server():
+		_apply(tag, prop, val)
+	else:
+		pass # TODO: send multiplayer 
+
+func onSingleplayerPhysicsProcess(dt) -> void:
 	if Accel32x.isClosed():
 		dt = dt * 32
 		

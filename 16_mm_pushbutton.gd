@@ -3,7 +3,7 @@ extends Node3D
 @export var breakerName: String = ""
 @export var equipmentTag: String = ""
 @export_multiline var description: String = ""
-var breaker
+var breaker: Breaker
 var closed: bool = false
 @onready var collideArea = $StaticBody3D
 @onready var sound = $Sound
@@ -13,6 +13,7 @@ var closed: bool = false
 @onready var normalTransparentHeight = transparent.position.y
 var tween
 var held: bool = false
+var lastDir: int = 0
 
 func _press(dx):
 	if tween:
@@ -37,18 +38,21 @@ func _ready():
 
 # lamp follows the breaker so plant logic (radio groups, auto-reset) can drive it
 func _process(_dt):
-	if breaker != null and breaker.isClosed() != closed:
-		closed = breaker.isClosed()
+	if breaker == null:
+		return
+	if breaker.pressDir != lastDir:
+		lastDir = breaker.pressDir
+		_press(0.0025 if lastDir != 0 else 0.0)
+	if breaker.closed != closed:
+		closed = breaker.closed
 		_setColor()
+		sound.play()
 
 func _on_input_event(_camera, event, _pos, _normal, _shape_idx):
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		held = true
-		closed = not closed
-		sound.play()
-		breaker.close() if closed else breaker.open()
-		_setColor()
-		_press(0.0025)
+		Plant.command(breakerName, "pressDir", [1])
+		Plant.command(breakerName, "closed", [not breaker.closed])
 		
 func _setColor():
 	solid.get_surface_override_material(0).albedo_color = Color("FFFFFF") if closed else Color("C0C0C0")
@@ -57,4 +61,4 @@ func _setColor():
 func _input(event):
 	if held and event is InputEventMouseButton and not event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		held = false
-		_press(0.0)
+		Plant.command(breakerName, "pressDir", [0])

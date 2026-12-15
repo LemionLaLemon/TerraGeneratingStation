@@ -40,6 +40,8 @@ var lowerHeld: bool = false
 var modeShown = null
 @export var rate: float = 0.1
 
+var holdShown: int = 0
+
 var setpoint: float = 50.0:
 	set(v):
 		setpoint = clamp(v, minValue, maxValue)
@@ -95,6 +97,9 @@ func _ready():
 		_setupButton(lower, _onLower)
 		_setupButton(auto, _onAuto)
 		_setupButton(man, _onMan)
+		controller.demandMin = minValue
+		controller.demandMax = maxValue
+		controller.holdRate = rate
 	ticks.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	if not ticks.draw.is_connected(drawTicks):
 		ticks.draw.connect(drawTicks)
@@ -114,6 +119,10 @@ func _process(dt):
 		modeShown = controller.auto
 		_pressButton(auto, modeShown)
 		_pressButton(man, not modeShown)
+	if controller.holdDir != holdShown:
+		holdShown = controller.holdDir
+		_pressButton(raise, holdShown == 1)
+		_pressButton(lower, holdShown == -1)
 	var a = controller.getActual()
 	actShown = a if is_nan(actShown) else lerp(actShown, float(a), 1.0 - exp(-response * dt))
 	setActual(actShown)
@@ -122,16 +131,26 @@ func _process(dt):
 	setDemand(demShown)
 	setPos(clamp(controller.out, 0.0, 1.0))
 
-# held raise/lower is integrated per physics tick so a recorded take replays to exactly the same setpoint
-func _physics_process(dt):
-	if Engine.is_editor_hint() or controller == null:
-		return
-	var dir = int(raiseHeld) - int(lowerHeld)
-	if dir != 0:
-		if controller.auto:
-			controller.setDemand(clamp(controller.getDemand() + dir * rate * (maxValue - minValue) * dt, minValue, maxValue))
-		else:
-			controller.out = clamp(controller.out + dir * rate * dt, 0.0, 1.0)
+func _sendHold():
+	Plant.command(controllerName, "holdDir", [int(raiseHeld) - int(lowerHeld)])
+
+func _onRaise(_camera, event, _pos, _normal, _shape_idx):
+	if _isLeftPress(event):
+		raiseHeld = true
+		_sendHold()
+
+func _onLower(_camera, event, _pos, _normal, _shape_idx):
+	if _isLeftPress(event):
+		lowerHeld = true
+		_sendHold()
+
+func _input(event):
+	if event is InputEventMouseButton and not event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+		if raiseHeld or lowerHeld:
+			raiseHeld = false
+			lowerHeld = false
+			_sendHold()
+
 func _setupButton(btn, handler):
 	restY[btn] = btn.position.y
 	var body = btn.get_node("StaticBody3D")
@@ -152,30 +171,11 @@ func _isLeftPress(event):
 
 func _onAuto(_camera, event, _pos, _normal, _shape_idx):
 	if _isLeftPress(event) and controller:
-		controller.setAuto()
+		Plant.command(controllerName, "setAuto")
 
 func _onMan(_camera, event, _pos, _normal, _shape_idx):
 	if _isLeftPress(event) and controller:
-		controller.setManual()
-
-func _onRaise(_camera, event, _pos, _normal, _shape_idx):
-	if _isLeftPress(event):
-		raiseHeld = true
-		_pressButton(raise, true)
-
-func _onLower(_camera, event, _pos, _normal, _shape_idx):
-	if _isLeftPress(event):
-		lowerHeld = true
-		_pressButton(lower, true)
-
-func _input(event):
-	if event is InputEventMouseButton and not event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
-		if raiseHeld:
-			raiseHeld = false
-			_pressButton(raise, false)
-		if lowerHeld:
-			lowerHeld = false
-			_pressButton(lower, false)
+		Plant.command(controllerName, "setManual")
 
 func valueToY(v):
 	return tickStart - (tickStart - tickEnd) * (v - minValue) / (maxValue - minValue)

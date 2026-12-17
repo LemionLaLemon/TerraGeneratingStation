@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://cny185keopqid" path="res://Settings.tscn" id="3_set"]
 [ext_resource type="Script" uid="uid://cx45101an6u4y" path="res://Alert.gd" id="4_ecfth"]
 [ext_resource type="Script" uid="uid://cojcx68c3uv2" path="res://join_layer.gd" id="4_wc73m"]
+[ext_resource type="Theme" uid="uid://d17lk21s72jyy" path="res://maintheme.tres" id="5_xvgud"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gov4d"]
 content_margin_left = 2.0
@@ -40,6 +41,26 @@ border_width_left = 1
 border_width_top = 1
 border_width_right = 1
 border_width_bottom = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wc73m"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_c1lg8"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_bxmbg"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_oelft"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_m2a4b"]
 
 [node name="Loading" type="CanvasLayer" unique_id=1865358053 node_paths=PackedStringArray("bar", "label", "hide_when_done")]
 layer = 50
@@ -96,11 +117,10 @@ size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 38
 text = "JOIN SESSION"
 
-[node name="Button3" type="Button" parent="ColorRect/VBoxContainer/HBoxContainer" unique_id=1620053270]
+[node name="Host" type="Button" parent="ColorRect/VBoxContainer/HBoxContainer" unique_id=1620053270]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 38
-disabled = true
 text = "HOST SESSION"
 
 [node name="Settings" type="Button" parent="ColorRect/VBoxContainer" unique_id=2051074866]
@@ -221,6 +241,7 @@ text = "EXIT"
 [node name="Label" type="Label" parent="JoinLayer/JoinMenu/Panel/MarginContainer/VBoxContainer/Code" unique_id=1884062087]
 layout_mode = 2
 size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 1, 0, 1)
 theme_override_fonts/font = ExtResource("2_1l04a")
 text = "JOIN A SESSION"
 horizontal_alignment = 1
@@ -267,6 +288,7 @@ layout_mode = 2
 [node name="Label" type="Label" parent="JoinLayer/JoinMenu/Panel/MarginContainer/VBoxContainer/VBoxContainer/HBoxContainer" unique_id=2064568129]
 layout_mode = 2
 size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 1, 0, 1)
 theme_override_fonts/font = ExtResource("2_1l04a")
 text = "PUBLIC SESSIONS"
 
@@ -284,6 +306,258 @@ unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
+
+[node name="HostLayer" type="CanvasLayer" parent="." unique_id=923764072]
+layer = 51
+
+[node name="HostMenu" type="Control" parent="HostLayer" unique_id=1100241670]
+unique_name_in_owner = true
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="HostLayer/HostMenu" unique_id=1350831506]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.45490196)
+
+[node name="Panel" type="Panel" parent="HostLayer/HostMenu" unique_id=202467967]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -340.0
+offset_top = -210.0
+offset_right = 340.0
+offset_bottom = 210.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ecfth")
+
+[node name="MarginContainer" type="MarginContainer" parent="HostLayer/HostMenu/Panel" unique_id=1429528111]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HostLayer/HostMenu/Panel/MarginContainer" unique_id=69552821]
+layout_mode = 2
+
+[node name="Code" type="HBoxContainer" parent="HostLayer/HostMenu/Panel/MarginContainer/VBoxContainer" unique_id=406190251]
+layout_mode = 2
+
+[node name="HostExit" type="Button" parent="HostLayer/HostMenu/Panel/MarginContainer/VBoxContainer/Code" unique_id=1764332183]
+layout_mode = 2
+text = "EXIT"
+
+[node name="Label" type="Label" parent="HostLayer/HostMenu/Panel/MarginContainer/VBoxContainer/Code" unique_id=28605696]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_fonts/font = ExtResource("2_1l04a")
+text = "HOST A SESSION"
+horizontal_alignment = 1
+
+[node name="Control" type="Control" parent="HostLayer/HostMenu/Panel/MarginContainer/VBoxContainer/Code" unique_id=2107832279]
+custom_minimum_size = Vector2(33, 0)
+layout_mode = 2
+
+[node name="HostDisplayNameEdit" type="LineEdit" parent="HostLayer/HostMenu/Panel/MarginContainer/VBoxContainer/Code" unique_id=408679913]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(174.99, 0)
+layout_mode = 2
+placeholder_text = "DISPLAY NAME"
+alignment = 1
+max_length = 32
+
+[node name="HostSetName" type="Button" parent="HostLayer/HostMenu/Panel/MarginContainer/VBoxContainer/Code" unique_id=2123596058]
+unique_name_in_owner = true
+layout_mode = 2
+text = "SET"
+
+[node name="Control" type="Control" parent="HostLayer/HostMenu/Panel/MarginContainer/VBoxContainer" unique_id=744267921]
+custom_minimum_size = Vector2(0, 8.084)
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HostLayer/HostMenu/Panel/MarginContainer/VBoxContainer" unique_id=285963447]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Interatom" type="VBoxContainer" parent="HostLayer/HostMenu/Panel/MarginContainer/VBoxContainer/HBoxContainer" unique_id=527907566]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="HostLayer/HostMenu/Panel/MarginContainer/VBoxContainer/HBoxContainer/Interatom" unique_id=1264319388]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_fonts/font = ExtResource("2_1l04a")
+text = "INTERATOM SERVERS"
+horizontal_alignment = 1
+
+[node name="Explanation" type="Label" parent="HostLayer/HostMenu/Panel/MarginContainer/VBoxContainer/HBoxContainer/Interatom" unique_id=1177208406]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("2_1l04a")
+text = "InterATOM offers two slots to host a session on. These sessions run on InterATOM servers. They may be slower depending on your region."
+autowrap_mode = 2
+
+[node name="Panel" type="Panel" parent="HostLayer/HostMenu/Panel/MarginContainer/VBoxContainer/HBoxContainer/Interatom" unique_id=146786930]
+custom_minimum_size = Vector2(0, 1)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_wc73m")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HostLayer/HostMenu/Panel/MarginContainer/VBoxContainer/HBoxContainer/Interatom" unique_id=726644197]
+layout_mode = 2
+
+[node name="InteratomHostEdit" type="LineEdit" parent="HostLayer/HostMenu/Panel/MarginContainer/VBoxContainer/HBoxContainer/Interatom/HBoxContainer" unique_id=1746541348]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "SESSION NAME"
+max_length = 32
+
+[node name="InteratomHostButton" type="Button" parent="HostLayer/HostMenu/Panel/MarginContainer/VBoxContainer/HBoxContainer/Interatom/HBoxContainer" unique_id=299584766]
+unique_name_in_owner = true
+layout_mode = 2
+text = "HOST"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="HostLayer/HostMenu/Panel/MarginContainer/VBoxContainer/HBoxContainer/Interatom" unique_id=1506485369]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="HostLayer/HostMenu/Panel/MarginContainer/VBoxContainer/HBoxContainer/Interatom/HBoxContainer2" unique_id=367808902]
+custom_minimum_size = Vector2(70, 0)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_1l04a")
+text = "PLAYERS:"
+
+[node name="InteratomPlayers" type="SpinBox" parent="HostLayer/HostMenu/Panel/MarginContainer/VBoxContainer/HBoxContainer/Interatom/HBoxContainer2" unique_id=925900030]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(90, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+min_value = 2.0
+max_value = 20.0
+value = 20.0
+alignment = 1
+suffix = "/ 20"
+
+[node name="InteratomPrivateCheckbox" type="CheckBox" parent="HostLayer/HostMenu/Panel/MarginContainer/VBoxContainer/HBoxContainer/Interatom/HBoxContainer2" unique_id=268421609]
+unique_name_in_owner = true
+texture_filter = 1
+layout_mode = 2
+size_flags_horizontal = 10
+theme = ExtResource("5_xvgud")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_c1lg8")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_bxmbg")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_oelft")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_m2a4b")
+text = "PRIVATE"
+
+[node name="InteratomSlots" type="Label" parent="HostLayer/HostMenu/Panel/MarginContainer/VBoxContainer/HBoxContainer/Interatom" unique_id=1909829535]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("2_1l04a")
+text = "0/2 AVAILABLE"
+autowrap_mode = 2
+
+[node name="Panel" type="Panel" parent="HostLayer/HostMenu/Panel/MarginContainer/VBoxContainer/HBoxContainer" unique_id=294558878]
+custom_minimum_size = Vector2(1, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_wc73m")
+
+[node name="P2P" type="VBoxContainer" parent="HostLayer/HostMenu/Panel/MarginContainer/VBoxContainer/HBoxContainer" unique_id=649039828]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="HostLayer/HostMenu/Panel/MarginContainer/VBoxContainer/HBoxContainer/P2P" unique_id=155217280]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_fonts/font = ExtResource("2_1l04a")
+text = "PEER TO PEER"
+horizontal_alignment = 1
+
+[node name="Explanation" type="Label" parent="HostLayer/HostMenu/Panel/MarginContainer/VBoxContainer/HBoxContainer/P2P" unique_id=1779576988]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("2_1l04a")
+text = "Peer to peer servers run on your computer with you being the host. If you would like to run a headless server, check documentation for multiplayer."
+autowrap_mode = 2
+
+[node name="Panel" type="Panel" parent="HostLayer/HostMenu/Panel/MarginContainer/VBoxContainer/HBoxContainer/P2P" unique_id=1271069127]
+custom_minimum_size = Vector2(0, 1)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_wc73m")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HostLayer/HostMenu/Panel/MarginContainer/VBoxContainer/HBoxContainer/P2P" unique_id=396433496]
+layout_mode = 2
+
+[node name="P2PHostEdit" type="LineEdit" parent="HostLayer/HostMenu/Panel/MarginContainer/VBoxContainer/HBoxContainer/P2P/HBoxContainer" unique_id=1968267907]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "SESSION NAME"
+max_length = 32
+
+[node name="P2PHostButton" type="Button" parent="HostLayer/HostMenu/Panel/MarginContainer/VBoxContainer/HBoxContainer/P2P/HBoxContainer" unique_id=930935691]
+unique_name_in_owner = true
+layout_mode = 2
+text = "HOST"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="HostLayer/HostMenu/Panel/MarginContainer/VBoxContainer/HBoxContainer/P2P" unique_id=757718883]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="HostLayer/HostMenu/Panel/MarginContainer/VBoxContainer/HBoxContainer/P2P/HBoxContainer2" unique_id=1121547858]
+custom_minimum_size = Vector2(70, 0)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_1l04a")
+text = "PLAYERS:"
+
+[node name="P2PPlayers" type="SpinBox" parent="HostLayer/HostMenu/Panel/MarginContainer/VBoxContainer/HBoxContainer/P2P/HBoxContainer2" unique_id=1288771995]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(90, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+min_value = 2.0
+max_value = 64.0
+value = 8.0
+alignment = 1
+suffix = "/ 64"
+
+[node name="P2PPrivateCheckbox" type="CheckBox" parent="HostLayer/HostMenu/Panel/MarginContainer/VBoxContainer/HBoxContainer/P2P/HBoxContainer2" unique_id=1049075749]
+unique_name_in_owner = true
+texture_filter = 1
+layout_mode = 2
+size_flags_horizontal = 10
+theme = ExtResource("5_xvgud")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_c1lg8")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_bxmbg")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_oelft")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_m2a4b")
+text = "PRIVATE"
 
 [node name="AlertLayer" type="CanvasLayer" parent="." unique_id=668942138]
 layer = 60
@@ -356,10 +630,14 @@ text = "CLOSE"
 
 [connection signal="pressed" from="ColorRect/VBoxContainer/Start" to="." method="_on_start_pressed"]
 [connection signal="pressed" from="ColorRect/VBoxContainer/HBoxContainer/Join" to="." method="_on_join_pressed"]
+[connection signal="pressed" from="ColorRect/VBoxContainer/HBoxContainer/Host" to="." method="_on_host_pressed"]
 [connection signal="pressed" from="ColorRect/VBoxContainer/Settings" to="." method="_on_settings_pressed"]
 [connection signal="pressed" from="ColorRect/VBoxContainer/Quit" to="." method="_on_quit_pressed"]
 [connection signal="pressed" from="JoinLayer/JoinMenu/Panel/MarginContainer/VBoxContainer/Code/Exit" to="JoinLayer" method="_on_exit_pressed"]
 [connection signal="pressed" from="JoinLayer/JoinMenu/Panel/MarginContainer/VBoxContainer/Code/SetName" to="." method="_on_set_name_pressed"]
 [connection signal="pressed" from="JoinLayer/JoinMenu/Panel/MarginContainer/VBoxContainer/Code/CodeJoin" to="." method="_on_code_join_pressed"]
 [connection signal="pressed" from="JoinLayer/JoinMenu/Panel/MarginContainer/VBoxContainer/VBoxContainer/HBoxContainer/PublicSessionRefresh" to="." method="_on_public_session_refresh_pressed"]
+[connection signal="pressed" from="HostLayer/HostMenu/Panel/MarginContainer/VBoxContainer/Code/HostExit" to="." method="_on_host_exit_pressed"]
+[connection signal="pressed" from="HostLayer/HostMenu/Panel/MarginContainer/VBoxContainer/Code/HostSetName" to="." method="_on_host_set_name_pressed"]
+[connection signal="text_submitted" from="HostLayer/HostMenu/Panel/MarginContainer/VBoxContainer/HBoxContainer/Interatom/HBoxContainer/InteratomHostEdit" to="." method="_on_interatom_host_edit_text_submitted"]
 [connection signal="pressed" from="AlertLayer/Alert/Panel/MarginContainer/VBoxContainer/Close" to="AlertLayer" method="_on_close_pressed"]

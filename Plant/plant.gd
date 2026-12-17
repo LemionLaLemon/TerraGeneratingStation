@@ -313,7 +313,40 @@ func _onNodeAdded(node: Node) -> void:
 
 func _ready():
 	setupPlant()
+	_configureControllers()
 	_buildRegistry()
+
+# Setpoint range and raise/lower rate of every panel controller: [min, max, rate].
+# controller.gd writes the same values from the scene when a panel loads, but a dedicated server
+# has no scene, and PIDController's defaults (0..100, 0.1) clamp e.g. the turbine speed reference
+# to 100 MW (about 818 rpm), so the numbers must live here too. Keep in step with scene.tscn.
+const CONTROLLER_RANGES = {
+	"C_207": [0.0, 20.0, 0.1],
+	"C_206": [0.0, 20.0, 0.1],
+	"TFMagnetController": [0.0, 13000.0, 0.1],
+	"VSMagnetController": [0.0, 10000.0, 0.1],
+	"CSMagnetController": [-10000.0, 10000.0, 0.1],
+	"EFMagnetController": [-2.0, 5.0, 0.1],
+	"TurbineController": [0.0, 220.0, 0.1],
+	"BPVAController": [0.0, 8.27, 1.0],
+	"BPVBController": [0.0, 8.27, 1.0],
+	"BPVCController": [0.0, 8.27, 1.0],
+	"BPVDController": [0.0, 8.27, 1.0],
+	"NeutralBeamCController": [0.0, 10.0, 0.1],
+	"NeutralBeamDController": [0.0, 10.0, 0.1],
+	"GasPuffingAController": [0.0, 8.0, 0.1],
+	"GasPuffingBController": [0.0, 8.0, 0.1],
+}
+
+func _configureControllers() -> void:
+	for tag in CONTROLLER_RANGES:
+		var c = get(tag)
+		if c == null:
+			push_error("CONTROLLER_RANGES: no controller " + tag)
+			continue
+		c.demandMin = CONTROLLER_RANGES[tag][0]
+		c.demandMax = CONTROLLER_RANGES[tag][1]
+		c.holdRate = CONTROLLER_RANGES[tag][2]
 
 func setupPlant() -> void:
 	print(Common.Info[Common.Materials.Water].Density)

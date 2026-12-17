@@ -18,7 +18,9 @@ const LOAD_SHARE := 0.4 # fraction of the bar given to the resource load
 @export var min_show_s: float = 1.0
 @export var timeout_s: float = 30.0 # give up and finish anyway
 
-var _snapshot_in: bool = false
+var _session_ready: bool = false # joined + first snapshot, or hosting: safe to enter the game
+var _busy: bool = false # a host/join request is in flight
+var _refresh_serial: int = 0 # latest session-list refresh wins
 var listItemScene: PackedScene = preload("res://SessionListItem.tscn")
 var VCR_OSD_MONO_1 = preload("res://external/VCR_OSD_MONO_1.001.ttf")
 
@@ -53,18 +55,32 @@ func _ready() -> void:
 	Net.join_failed.connect(on_net_join_fail)
 	Net.state_synced.connect(on_net_first_snapshot)
 	Net.left.connect(on_net_left)
-	%DisplayNameEdit.text = Net.player_name
-	%DisplayNameEdit.text_submitted.connect(func(_text):
-		_on_set_name_pressed()
-	)
-	%SessionCodeEdit.text_submitted.connect(func(_text):
-		_on_code_join_pressed()
-	)
-	%SessionCodeEdit.text_changed.connect(func(text):
-		var current_column = %SessionCodeEdit.caret_column
+	_setup_menus()
+
+func _setup_menus() -> void:
+	for edit: LineEdit in [%DisplayNameEdit, %HostDisplayNameEdit]:
+		edit.max_length = Net.NAME_LEN
+		edit.placeholder_text = "USERNAME"
+		edit.text = Net.player_name if Net.has_player_name() else ""
+	for edit: LineEdit in [%InteratomHostEdit, %P2PHostEdit]:
+		edit.max_length = Net.NAME_LEN
+		edit.placeholder_text = "SESSION NAME"
+	%InteratomPlayers.min_value = Net.MIN_PLAYERS
+	%InteratomPlayers.max_value = Net.MAX_PLAYERS_DEDICATED
+	%InteratomPlayers.value = Net.MAX_PLAYERS_DEDICATED
+	%P2PPlayers.min_value = Net.MIN_PLAYERS
+	%P2PPlayers.max_value = Net.MAX_PLAYERS_P2P
+	%P2PPlayers.value = 8
+	%DisplayNameEdit.text_submitted.connect(func(_t): _on_set_name_pressed())
+	%HostDisplayNameEdit.text_submitted.connect(func(_t): _on_host_set_name_pressed())
+	%SessionCodeEdit.text_submitted.connect(func(_t): _on_code_join_pressed())
+	%SessionCodeEdit.text_changed.connect(func(text: String):
+		var caret: int = %SessionCodeEdit.caret_column
 		%SessionCodeEdit.text = text.to_upper()
-		%SessionCodeEdit.caret_column = current_column
-	)
+		%SessionCodeEdit.caret_column = caret)
+	%InteratomHostButton.pressed.connect(host_a_dedicated_game)
+	%P2PHostButton.pressed.connect(host_p2p_game)
+	%P2PHostEdit.text_submitted.connect(func(_t): host_p2p_game())
 
 func _process(_d: float) -> void:
 	match _phase:
@@ -148,7 +164,7 @@ func _fail(msg: String) -> void:
 	_set_label(msg)
 
 func _try_enter():
-	if _snapshot_in and _phase == Phase.READY:
+	if _session_ready and _phase == Phase.READY:
 		_start()
 
 func _finish() -> void:
@@ -166,15 +182,27 @@ func _finish() -> void:
 func _start() -> void:
 	_phase = Phase.STARTED
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	Alert.close()
 	game_started.emit()
 	queue_free()
-	Alert.close()
 
 func _unhandled_input(event: InputEvent) -> void:
 	# Menu is up: the game's own Settings/Documentation hotkeys must not fire underneath.
-	if event.is_action_pressed("Settings"):
-		_toggle_settings()
+	if event.is_action_pressed("Settings"): # Esc: close the topmost thing, only then fall through to settings
+		_on_escape()
 	get_viewport().set_input_as_handled()
+
+func _on_escape() -> void:
+	if Alert.is_open():
+		Alert.dismiss()
+	elif %SettingsMenu.menu_open:
+		%SettingsMenu.close()
+	elif %HostMenu.visible:
+		%HostMenu.visible = false
+	elif %JoinMenu.visible:
+		%JoinMenu.visible = false
+	else:
+		%SettingsMenu.open()
 
 func _toggle_settings() -> void:
 	%SettingsMenu.close() if %SettingsMenu.menu_open else %SettingsMenu.open()
@@ -189,51 +217,154 @@ func _on_settings_pressed() -> void:
 func _on_quit_pressed() -> void:
 	get_tree().quit()
 
+# ---------------------------------------------------------------- names
+
+func _commit_name(edit: LineEdit) -> void:
+	edit.text = Net.set_player_name(edit.text)
+	# keep the two name boxes (join / host menus) in step
+	%DisplayNameEdit.text = Net.player_name
+	%HostDisplayNameEdit.text = Net.player_name
+
+func _on_set_name_pressed() -> void:
+	_commit_name(%DisplayNameEdit)
+
+func _on_host_set_name_pressed() -> void:
+	_commit_name(%HostDisplayNameEdit)
+
+func _require_name() -> bool:
+	if Net.has_player_name():
+		return true
+	Alert.alert("INVALID NAME", "YOU DO NOT HAVE A DISPLAY NAME, SET ONE FIRST.")
+	return false
+
+# ---------------------------------------------------------------- join
+
 func _on_join_pressed() -> void:
 	if Net.is_online():
 		Net.leave()
 	%JoinMenu.visible = true
-	
-	for item in %SessionsList.get_children():
-		item.queue_free()
-	var loadingLabel = Label.new()
-	loadingLabel.text = "LOADING PUBLIC SESSIONS"
-	loadingLabel.add_theme_font_override("font", VCR_OSD_MONO_1)
-	%SessionsList.add_child(loadingLabel)
-	# {protocol, servers:[{code,kind,name,players,max,ready,age}], dedicated_free, ...}
-	var sessionsRaw = await Net.list()
-	loadingLabel.queue_free()
-	var servers = await sessionsRaw.servers
-	for server in servers:
-		var listItem = listItemScene.instantiate()
-		%SessionsList.add_child(listItem)
-		listItem.setup(str(server.code), str(server.name), int(server.players), int(server.max))
-
-func on_net_join_success():
-	Alert.alert("JOIN SUCCESS", "THE SESSION WILL LOAD SHORTLY...")
-
-func on_net_join_fail(reason: String):
-	var reasonString: String = "REASON: " + reason.to_upper()
-	Alert.alert("JOIN FAIL", reasonString)
-
-func on_net_first_snapshot():
-	_snapshot_in = true
-	_try_enter()
-
-func on_net_left(reason: String):
-	pass
-
-func _on_set_name_pressed() -> void:
-	var name = Net.set_player_name(%DisplayNameEdit.text)
-	%DisplayNameEdit.text = name
-
-func _on_code_join_pressed() -> void:
-	if Net.has_player_name():
-		Net.join(%SessionCodeEdit.text)
-		Alert.alert("JOINING", "ATTEMPTING TO JOIN SESSION...")
-	else:
-		Alert.alert("INVALID NAME", "YOU DO NOT HAVE A DISPLAY NAME, SET ONE FIRST.")
-
+	_refresh_sessions()
 
 func _on_public_session_refresh_pressed() -> void:
-	_on_join_pressed()
+	_refresh_sessions()
+
+func _on_code_join_pressed() -> void:
+	_join(%SessionCodeEdit.text)
+
+func _refresh_sessions() -> void:
+	_refresh_serial += 1
+	var serial := _refresh_serial
+	_set_sessions_message("LOADING PUBLIC SESSIONS")
+	var d: Dictionary = await Net.list() # {protocol, servers:[{code,kind,name,players,max,ready,age}], ...}
+	if serial != _refresh_serial:
+		return # a newer refresh owns the list now
+	if d.is_empty():
+		_set_sessions_message("COULD NOT REACH THE LOBBY")
+		return
+	var servers: Array = d.get("servers", [])
+	if servers.is_empty():
+		_set_sessions_message("NO PUBLIC SESSIONS")
+		return
+	_clear_sessions()
+	for server in servers:
+		var item = listItemScene.instantiate()
+		%SessionsList.add_child(item)
+		item.setup(str(server.code), str(server.name), int(server.players), int(server.max))
+		item.join_requested.connect(_join)
+
+func _clear_sessions() -> void:
+	for item in %SessionsList.get_children():
+		item.queue_free()
+
+func _set_sessions_message(text: String) -> void:
+	_clear_sessions()
+	var l := Label.new()
+	l.text = text
+	l.add_theme_font_override("font", VCR_OSD_MONO_1)
+	%SessionsList.add_child(l)
+
+func _join(target: String) -> void:
+	# The single entry point for joining (code box and list items). The result comes back through
+	# on_net_join_success / on_net_join_fail, so there is nothing to alert here but "joining".
+	if _busy or not _require_name():
+		return
+	_busy = true
+	if Net.is_online():
+		Net.leave()
+	Alert.alert("JOINING", "ATTEMPTING TO JOIN SESSION...")
+	await Net.join(target)
+	_busy = false
+
+func on_net_join_success() -> void:
+	Alert.alert("JOIN SUCCESS", "THE SESSION WILL LOAD SHORTLY...")
+
+func on_net_join_fail(reason: String) -> void:
+	Alert.alert("JOIN FAIL", "REASON: " + reason.to_upper())
+
+func on_net_first_snapshot() -> void:
+	_session_ready = true
+	_try_enter()
+
+func on_net_left(_reason: String) -> void:
+	_session_ready = false
+
+# ---------------------------------------------------------------- host
+
+func _on_host_pressed() -> void:
+	if Net.is_online():
+		Net.leave()
+	%HostMenu.visible = true
+	_refresh_dedicated_slots()
+
+func _on_host_exit_pressed() -> void:
+	%HostMenu.visible = false
+
+func _refresh_dedicated_slots() -> void:
+	_set_dedicated_enabled(false)
+	%InteratomSlots.text = "LOADING..."
+	var d: Dictionary = await Net.list()
+	var free: int = d.get("dedicated_free", 0)
+	_set_dedicated_enabled(free > 0)
+	%InteratomSlots.text = "%d/%d" % [free, d.get("dedicated_max", 0)] if not d.is_empty() else "OFFLINE"
+
+func _set_dedicated_enabled(on: bool) -> void:
+	%InteratomHostButton.disabled = not on
+	%InteratomHostEdit.editable = on
+	%InteratomPlayers.editable = on
+	%InteratomPrivateCheckbox.disabled = not on
+
+func _on_interatom_host_edit_text_submitted(_new_text: String) -> void:
+	if not %InteratomHostButton.disabled:
+		host_a_dedicated_game()
+
+func host_a_dedicated_game() -> void:
+	# VPS server: ask for a slot, then join it like any other session (entered on the first snapshot).
+	if _busy or not _require_name():
+		return
+	_busy = true
+	Alert.alert("HOSTING", "STARTING A DEDICATED SERVER...")
+	var code: String = await Net.create_dedicated(%InteratomPrivateCheckbox.button_pressed, %InteratomHostEdit.text, int(%InteratomPlayers.value))
+	if code == "":
+		_busy = false
+		Alert.alert("DEDICATED FAILURE", "COULD NOT START A SERVER: " + Net.last_error.to_upper())
+		_refresh_dedicated_slots()
+		return
+	Alert.alert("JOINING", "ATTEMPTING TO JOIN SESSION...")
+	await Net.join(code) # outcome alerts come from on_net_join_success / on_net_join_fail
+	_busy = false
+
+func host_p2p_game() -> void:
+	# Peer-to-peer: this game is the server, others join through the VPS relay with the code.
+	if _busy or not _require_name():
+		return
+	_busy = true
+	Alert.alert("HOSTING", "OPENING SESSION...")
+	var code: String = await Net.host(%P2PPrivateCheckbox.button_pressed, %P2PHostEdit.text, int(%P2PPlayers.value))
+	_busy = false
+	if code == "":
+		Alert.alert("HOST FAILURE", "COULD NOT HOST: " + Net.last_error.to_upper())
+		return
+	Alert.alert("HOSTING", "SESSION CODE: %s\n\nSHARE IT WITH THE OTHER PLAYERS.\nTHE GAME STARTS WHEN YOU CLOSE THIS." % code)
+	await Alert.instance.closed
+	_session_ready = true # the host simulates locally, so there is no snapshot to wait for
+	_try_enter()

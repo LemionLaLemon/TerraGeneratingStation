@@ -56,7 +56,9 @@ func _discover() -> Array:
 	var queue: Array = []
 	for k in keys:
 		var o = reg[k]
-		if o is Object and not seen.has(o.get_instance_id()):
+		# Scene nodes (buttons register themselves as "<tag>.btn") only exist where the game scene is
+		# loaded; a dedicated server has none. Keep them out so every build derives the same schema.
+		if o is Object and not (o is Node) and not seen.has(o.get_instance_id()):
 			seen[o.get_instance_id()] = true
 			out.append([k, o])
 			queue.append([k, o])

@@ -3,6 +3,8 @@
 [ext_resource type="Script" uid="uid://dmi7sfeyxki3k" path="res://loading.gd" id="1_ecfth"]
 [ext_resource type="FontFile" uid="uid://dh04hvxxdo5mk" path="res://external/VCR_OSD_MONO_1.001.ttf" id="2_1l04a"]
 [ext_resource type="PackedScene" uid="uid://cny185keopqid" path="res://Settings.tscn" id="3_set"]
+[ext_resource type="Script" uid="uid://cx45101an6u4y" path="res://Alert.gd" id="4_ecfth"]
+[ext_resource type="Script" uid="uid://cojcx68c3uv2" path="res://join_layer.gd" id="4_wc73m"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gov4d"]
 content_margin_left = 2.0
@@ -98,6 +100,7 @@ text = "JOIN SESSION"
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 38
+disabled = true
 text = "HOST SESSION"
 
 [node name="Settings" type="Button" parent="ColorRect/VBoxContainer" unique_id=2051074866]
@@ -157,9 +160,11 @@ unique_name_in_owner = true
 
 [node name="JoinLayer" type="CanvasLayer" parent="." unique_id=517980140]
 layer = 51
-visible = false
+script = ExtResource("4_wc73m")
 
-[node name="Control" type="Control" parent="JoinLayer" unique_id=357839445]
+[node name="JoinMenu" type="Control" parent="JoinLayer" unique_id=357839445]
+unique_name_in_owner = true
+visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -167,7 +172,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="ColorRect" type="ColorRect" parent="JoinLayer/Control" unique_id=400375942]
+[node name="ColorRect" type="ColorRect" parent="JoinLayer/JoinMenu" unique_id=400375942]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -176,7 +181,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 0.45490196)
 
-[node name="Panel" type="Panel" parent="JoinLayer/Control" unique_id=1802339548]
+[node name="Panel" type="Panel" parent="JoinLayer/JoinMenu" unique_id=1802339548]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -191,7 +196,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_ecfth")
 
-[node name="MarginContainer" type="MarginContainer" parent="JoinLayer/Control/Panel" unique_id=674272665]
+[node name="MarginContainer" type="MarginContainer" parent="JoinLayer/JoinMenu/Panel" unique_id=674272665]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -203,61 +208,158 @@ theme_override_constants/margin_top = 10
 theme_override_constants/margin_right = 10
 theme_override_constants/margin_bottom = 10
 
-[node name="VBoxContainer" type="VBoxContainer" parent="JoinLayer/Control/Panel/MarginContainer" unique_id=890208893]
+[node name="VBoxContainer" type="VBoxContainer" parent="JoinLayer/JoinMenu/Panel/MarginContainer" unique_id=890208893]
 layout_mode = 2
 
-[node name="Code" type="HBoxContainer" parent="JoinLayer/Control/Panel/MarginContainer/VBoxContainer" unique_id=947121187]
+[node name="Code" type="HBoxContainer" parent="JoinLayer/JoinMenu/Panel/MarginContainer/VBoxContainer" unique_id=947121187]
 layout_mode = 2
 
-[node name="Exit" type="Button" parent="JoinLayer/Control/Panel/MarginContainer/VBoxContainer/Code" unique_id=1423507965]
+[node name="Exit" type="Button" parent="JoinLayer/JoinMenu/Panel/MarginContainer/VBoxContainer/Code" unique_id=1423507965]
 layout_mode = 2
 text = "EXIT"
 
-[node name="Label" type="Label" parent="JoinLayer/Control/Panel/MarginContainer/VBoxContainer/Code" unique_id=1884062087]
+[node name="Label" type="Label" parent="JoinLayer/JoinMenu/Panel/MarginContainer/VBoxContainer/Code" unique_id=1884062087]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_fonts/font = ExtResource("2_1l04a")
 text = "JOIN A SESSION"
 horizontal_alignment = 1
 
-[node name="LineEdit2" type="LineEdit" parent="JoinLayer/Control/Panel/MarginContainer/VBoxContainer/Code" unique_id=1324595534]
+[node name="DisplayNameEdit" type="LineEdit" parent="JoinLayer/JoinMenu/Panel/MarginContainer/VBoxContainer/Code" unique_id=1324595534]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(174.99, 0)
 layout_mode = 2
 placeholder_text = "DISPLAY NAME"
 alignment = 1
+max_length = 32
 
-[node name="LineEdit" type="LineEdit" parent="JoinLayer/Control/Panel/MarginContainer/VBoxContainer/Code" unique_id=309958747]
+[node name="SetName" type="Button" parent="JoinLayer/JoinMenu/Panel/MarginContainer/VBoxContainer/Code" unique_id=1245317289]
+layout_mode = 2
+text = "SET"
+
+[node name="Control" type="Control" parent="JoinLayer/JoinMenu/Panel/MarginContainer/VBoxContainer/Code" unique_id=1116492855]
+custom_minimum_size = Vector2(33, 0)
+layout_mode = 2
+
+[node name="SessionCodeEdit" type="LineEdit" parent="JoinLayer/JoinMenu/Panel/MarginContainer/VBoxContainer/Code" unique_id=309958747]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(111.247, 0)
 layout_mode = 2
 placeholder_text = "CODE"
 alignment = 1
+max_length = 5
 
-[node name="CodeJoin" type="Button" parent="JoinLayer/Control/Panel/MarginContainer/VBoxContainer/Code" unique_id=357233827]
+[node name="CodeJoin" type="Button" parent="JoinLayer/JoinMenu/Panel/MarginContainer/VBoxContainer/Code" unique_id=357233827]
 layout_mode = 2
 text = "JOIN"
 
-[node name="Control" type="Control" parent="JoinLayer/Control/Panel/MarginContainer/VBoxContainer" unique_id=1076694452]
+[node name="Control" type="Control" parent="JoinLayer/JoinMenu/Panel/MarginContainer/VBoxContainer" unique_id=1076694452]
 custom_minimum_size = Vector2(0, 8.084)
 layout_mode = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="JoinLayer/Control/Panel/MarginContainer/VBoxContainer" unique_id=20300488]
+[node name="VBoxContainer" type="VBoxContainer" parent="JoinLayer/JoinMenu/Panel/MarginContainer/VBoxContainer" unique_id=20300488]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Label" type="Label" parent="JoinLayer/Control/Panel/MarginContainer/VBoxContainer/VBoxContainer" unique_id=2064568129]
+[node name="HBoxContainer" type="HBoxContainer" parent="JoinLayer/JoinMenu/Panel/MarginContainer/VBoxContainer/VBoxContainer" unique_id=556902358]
 layout_mode = 2
+
+[node name="Label" type="Label" parent="JoinLayer/JoinMenu/Panel/MarginContainer/VBoxContainer/VBoxContainer/HBoxContainer" unique_id=2064568129]
+layout_mode = 2
+size_flags_horizontal = 3
 theme_override_fonts/font = ExtResource("2_1l04a")
 text = "PUBLIC SESSIONS"
 
-[node name="ScrollContainer" type="ScrollContainer" parent="JoinLayer/Control/Panel/MarginContainer/VBoxContainer/VBoxContainer" unique_id=1462102221]
+[node name="PublicSessionRefresh" type="Button" parent="JoinLayer/JoinMenu/Panel/MarginContainer/VBoxContainer/VBoxContainer/HBoxContainer" unique_id=596324655]
+layout_mode = 2
+size_flags_horizontal = 8
+text = "REFRESH"
+
+[node name="ScrollContainer" type="ScrollContainer" parent="JoinLayer/JoinMenu/Panel/MarginContainer/VBoxContainer/VBoxContainer" unique_id=1462102221]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="VBoxContainer" type="VBoxContainer" parent="JoinLayer/Control/Panel/MarginContainer/VBoxContainer/VBoxContainer/ScrollContainer" unique_id=496365328]
+[node name="SessionsList" type="VBoxContainer" parent="JoinLayer/JoinMenu/Panel/MarginContainer/VBoxContainer/VBoxContainer/ScrollContainer" unique_id=496365328]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
+[node name="AlertLayer" type="CanvasLayer" parent="." unique_id=668942138]
+layer = 60
+script = ExtResource("4_ecfth")
+
+[node name="Alert" type="Control" parent="AlertLayer" unique_id=121301410]
+unique_name_in_owner = true
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="AlertLayer/Alert" unique_id=1093229882]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.45490196)
+
+[node name="Panel" type="Panel" parent="AlertLayer/Alert" unique_id=1868291819]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -154.0
+offset_top = -97.5
+offset_right = 154.0
+offset_bottom = 97.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ecfth")
+
+[node name="MarginContainer" type="MarginContainer" parent="AlertLayer/Alert/Panel" unique_id=351243034]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="AlertLayer/Alert/Panel/MarginContainer" unique_id=1248778366]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="AlertLayer/Alert/Panel/MarginContainer/VBoxContainer" unique_id=1924853721]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_1l04a")
+
+[node name="Description" type="Label" parent="AlertLayer/Alert/Panel/MarginContainer/VBoxContainer" unique_id=298728500]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_fonts/font = ExtResource("2_1l04a")
+autowrap_mode = 2
+
+[node name="Close" type="Button" parent="AlertLayer/Alert/Panel/MarginContainer/VBoxContainer" unique_id=1091318109]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "CLOSE"
+
 [connection signal="pressed" from="ColorRect/VBoxContainer/Start" to="." method="_on_start_pressed"]
+[connection signal="pressed" from="ColorRect/VBoxContainer/HBoxContainer/Join" to="." method="_on_join_pressed"]
 [connection signal="pressed" from="ColorRect/VBoxContainer/Settings" to="." method="_on_settings_pressed"]
 [connection signal="pressed" from="ColorRect/VBoxContainer/Quit" to="." method="_on_quit_pressed"]
+[connection signal="pressed" from="JoinLayer/JoinMenu/Panel/MarginContainer/VBoxContainer/Code/Exit" to="JoinLayer" method="_on_exit_pressed"]
+[connection signal="pressed" from="JoinLayer/JoinMenu/Panel/MarginContainer/VBoxContainer/Code/SetName" to="." method="_on_set_name_pressed"]
+[connection signal="pressed" from="JoinLayer/JoinMenu/Panel/MarginContainer/VBoxContainer/Code/CodeJoin" to="." method="_on_code_join_pressed"]
+[connection signal="pressed" from="JoinLayer/JoinMenu/Panel/MarginContainer/VBoxContainer/VBoxContainer/HBoxContainer/PublicSessionRefresh" to="." method="_on_public_session_refresh_pressed"]
+[connection signal="pressed" from="AlertLayer/Alert/Panel/MarginContainer/VBoxContainer/Close" to="AlertLayer" method="_on_close_pressed"]

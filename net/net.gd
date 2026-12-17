@@ -9,6 +9,7 @@ extends Node
 # Plain calls:
 #   Net.leave(reason := "left")
 #   Net.set_player_name("Dana")  -> String   # max 32 chars, saved in settings
+#   Net.has_player_name() -> bool            # false until the player has set one (default is "Operator")
 #   Net.display_name(id := -1)               # name as the lobby sees it ("Dana (2)" if duplicated)
 #   Net.chat("text")                         # lobby-wide only, 200 chars, flood-limited by the server
 #   Net.is_online(), Net.local_id(), Net.player_count()
@@ -38,7 +39,7 @@ enum Role { OFFLINE, HOST, CLIENT, DEDICATED }
 
 const PROTOCOL := 2
 const DEFAULT_LOBBY := "https://terra-lobby.interatom.online"
-const SYNC_HZ := 10.0
+const SYNC_HZ := 30.0
 const POSE_HZ := 15.0
 const HELLO_TIMEOUT := 5.0
 const JOIN_TIMEOUT := 15.0
@@ -256,6 +257,10 @@ func set_player_name(n: String) -> String:
 	elif role == Role.CLIENT and multiplayer.get_unique_id() != 1:
 		_rpc_rename.rpc_id(1, player_name)
 	return player_name
+
+func has_player_name() -> bool:
+	# True once the player has chosen a name (saved in settings). Until then player_name is just "Operator".
+	return not dedicated and str(Settings.get_setting("Net", "Name", "")).strip_edges() != ""
 
 func display_name(id: int = -1) -> String:
 	# Name as the lobby sees it (after de-duplication). Defaults to you.

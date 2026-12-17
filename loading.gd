@@ -18,6 +18,10 @@ const LOAD_SHARE := 0.4 # fraction of the bar given to the resource load
 @export var min_show_s: float = 1.0
 @export var timeout_s: float = 30.0 # give up and finish anyway
 
+var _snapshot_in: bool = false
+var listItemScene: PackedScene = preload("res://SessionListItem.tscn")
+var VCR_OSD_MONO_1 = preload("res://external/VCR_OSD_MONO_1.001.ttf")
+
 enum Phase { LOADING, BUILDING, SETTLING, READY, STARTED }
 
 var game: Node
@@ -45,6 +49,22 @@ func _ready() -> void:
 	var err := ResourceLoader.load_threaded_request(GAME_SCENE)
 	if err != OK:
 		_fail("Could not load %s (error %d)" % [GAME_SCENE, err])
+	Net.joined.connect(on_net_join_success)
+	Net.join_failed.connect(on_net_join_fail)
+	Net.state_synced.connect(on_net_first_snapshot)
+	Net.left.connect(on_net_left)
+	%DisplayNameEdit.text = Net.player_name
+	%DisplayNameEdit.text_submitted.connect(func(_text):
+		_on_set_name_pressed()
+	)
+	%SessionCodeEdit.text_submitted.connect(func(_text):
+		_on_code_join_pressed()
+	)
+	%SessionCodeEdit.text_changed.connect(func(text):
+		var current_column = %SessionCodeEdit.caret_column
+		%SessionCodeEdit.text = text.to_upper()
+		%SessionCodeEdit.caret_column = current_column
+	)
 
 func _process(_d: float) -> void:
 	match _phase:
@@ -127,6 +147,10 @@ func _fail(msg: String) -> void:
 	_phase = Phase.STARTED # stop processing; leave Quit/Settings usable
 	_set_label(msg)
 
+func _try_enter():
+	if _snapshot_in and _phase == Phase.READY:
+		_start()
+
 func _finish() -> void:
 	_phase = Phase.READY
 	progress = 1.0
@@ -137,12 +161,14 @@ func _finish() -> void:
 	$ColorRect/VBoxContainer/Start.disabled = false
 	$ColorRect/VBoxContainer/Start.text = "START"
 	finished.emit()
+	_try_enter()
 
 func _start() -> void:
 	_phase = Phase.STARTED
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	game_started.emit()
 	queue_free()
+	Alert.close()
 
 func _unhandled_input(event: InputEvent) -> void:
 	# Menu is up: the game's own Settings/Documentation hotkeys must not fire underneath.
@@ -162,3 +188,52 @@ func _on_settings_pressed() -> void:
 
 func _on_quit_pressed() -> void:
 	get_tree().quit()
+
+func _on_join_pressed() -> void:
+	if Net.is_online():
+		Net.leave()
+	%JoinMenu.visible = true
+	
+	for item in %SessionsList.get_children():
+		item.queue_free()
+	var loadingLabel = Label.new()
+	loadingLabel.text = "LOADING PUBLIC SESSIONS"
+	loadingLabel.add_theme_font_override("font", VCR_OSD_MONO_1)
+	%SessionsList.add_child(loadingLabel)
+	# {protocol, servers:[{code,kind,name,players,max,ready,age}], dedicated_free, ...}
+	var sessionsRaw = await Net.list()
+	loadingLabel.queue_free()
+	var servers = await sessionsRaw.servers
+	for server in servers:
+		var listItem = listItemScene.instantiate()
+		%SessionsList.add_child(listItem)
+		listItem.setup(str(server.code), str(server.name), int(server.players), int(server.max))
+
+func on_net_join_success():
+	Alert.alert("JOIN SUCCESS", "THE SESSION WILL LOAD SHORTLY...")
+
+func on_net_join_fail(reason: String):
+	var reasonString: String = "REASON: " + reason.to_upper()
+	Alert.alert("JOIN FAIL", reasonString)
+
+func on_net_first_snapshot():
+	_snapshot_in = true
+	_try_enter()
+
+func on_net_left(reason: String):
+	pass
+
+func _on_set_name_pressed() -> void:
+	var name = Net.set_player_name(%DisplayNameEdit.text)
+	%DisplayNameEdit.text = name
+
+func _on_code_join_pressed() -> void:
+	if Net.has_player_name():
+		Net.join(%SessionCodeEdit.text)
+		Alert.alert("JOINING", "ATTEMPTING TO JOIN SESSION...")
+	else:
+		Alert.alert("INVALID NAME", "YOU DO NOT HAVE A DISPLAY NAME, SET ONE FIRST.")
+
+
+func _on_public_session_refresh_pressed() -> void:
+	_on_join_pressed()

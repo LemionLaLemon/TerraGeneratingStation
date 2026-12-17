@@ -63,6 +63,7 @@ var reversePowerRelay
 var _lastPidMode: int = 0
 
 const SPEED_KI = 0.02 # integral in speed mode, clears the offset left by the bumpless transfer
+var KI_LOAD = 0.003 # integral in load mode, per MW of error per second (0.0001 took ~20 min to close a 10 MW gap)
 const MODE_LOAD = 2
 const MODE_GOV_SPEED = 3
 
@@ -207,7 +208,7 @@ func _supervise(_dt):
 		controlController.setpoint = governorRef
 	if opc:
 		controlValve.position = 0.0
-	controlController.ki = 0.0001 if mode == MODE_LOAD else SPEED_KI
+	controlController.ki = KI_LOAD if mode == MODE_LOAD else SPEED_KI
 
 func step(dt):
 	if dt <= 0.0:

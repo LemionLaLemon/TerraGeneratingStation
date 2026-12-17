@@ -30,7 +30,8 @@ var unlitColor = Color("320000")
 @export var defaultValue: String = "0":
 	set(v):
 		defaultValue = v
-		setValue(v)
+		if is_node_ready(): # before _ready there are no modules yet; _ready shows it
+			setValue(v)
 var expr = Expression.new()
 
 func _ready() -> void:
@@ -39,10 +40,10 @@ func _ready() -> void:
 		for segment in module.get_children():
 			segment.set_surface_override_material(0, segment.get_active_material(0).duplicate())
 		moduleCount += 1
+	expr.parse(expression)
+	setValue(defaultValue) # also in the editor, so the preview shows the default value
 	if Engine.is_editor_hint():
 		return
-	expr.parse(expression)
-	setValue(defaultValue)
 
 func _process(_delta: float) -> void:
 	if Engine.is_editor_hint():
@@ -52,6 +53,7 @@ func _process(_delta: float) -> void:
 	setValue(str(v))
 
 func setValue(value):
+	value = str(value)
 	var displayValue = value.split(".")[0]
 	if displayValue.length() > modules.size():
 		displayValue = "0L_" # Ol. for Overload (looks the same on a 7 segment)

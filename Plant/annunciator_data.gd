@@ -38,4 +38,5 @@ const TILES = [
 	["ControlRoom/AnnunciatorCenter/annunciator8", 2, "K6.isOpen()", true],
 	["ControlRoom/AnnunciatorCenter/annunciator2", 2, "K2.isOpen()", true],
 	["ControlRoom/AnnunciatorCenter/annunciator3", 2, "K3.isOpen()", true],
+	["ControlRoom/AnnunciatorCenter/annunciator11", 2, "max(max(BPVA.getPosition(), BPVB.getPosition()), max(BPVC.getPosition(), BPVD.getPosition())) > 0.01", true],
 ]

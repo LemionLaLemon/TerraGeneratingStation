@@ -17,7 +17,7 @@ func refresh():
 	$DEHMW.text = "%d" % Plant.TurbineController.getDemand()
 	
 	$GENHZ.text = "%.1f" % (Plant.MainTurbine.getRpm() / 30.0)
-	$GENDEG.text = "%.2f" % Plant.MainTurbine.getPhase()
+	$GENDEG.text = "%.2f" % (Plant.MainTurbine.getPhase() if not Plant.MainTurbine.getSynced() else 0.0)
 	$GENMW.text = "%d" % Plant.MainTurbine.getMw()
 	
 	$STOPVALVE.texture = VALVE_OPEN if Plant.TurbineStopValve.isOpen() else VALVE_CLOSED

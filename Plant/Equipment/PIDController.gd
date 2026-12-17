@@ -52,7 +52,10 @@ func getActual():
 
 func step(dt):
 	if auto:
-		setDemand(clamp(getDemand() + holdDir * holdRate * (demandMax - demandMin) * dt, demandMin, demandMax))
+		# only the operator's raise/lower is limited to the panel range; setpoints the plant writes
+		# itself (e.g. DEH speed trim, 1801 rpm = 220.1 MW) must not be clamped back every tick
+		if holdDir != 0:
+			setDemand(clamp(getDemand() + holdDir * holdRate * (demandMax - demandMin) * dt, demandMin, demandMax))
 	else:
 		out = clamp(out + holdDir * holdRate * dt, 0.0, 1.0)
 	var pv = controllingEquipment.get(controllingProperty)

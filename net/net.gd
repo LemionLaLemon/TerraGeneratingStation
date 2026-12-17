@@ -34,6 +34,7 @@ signal chat_received(sender_id: int, sender_name: String, text: String, is_syste
 
 const PlantSyncScript := preload("res://net/plant_sync.gd")
 const RelayAgentScript := preload("res://net/relay_agent.gd")
+const FoxAvatarScript := preload("res://net/fox_avatar.gd")
 
 enum Role { OFFLINE, HOST, CLIENT, DEDICATED }
 
@@ -605,11 +606,27 @@ func _local_player() -> Node3D:
 	var s := get_tree().current_scene
 	return s.get_node_or_null("Player") as Node3D if s else null
 
+func _head_pitch(p: Node3D, cam: Node3D) -> float:
+	# Pitch for the avatar's head so it points at what this player is looking at. The fox's head is
+	# far below the camera, so reusing the camera pitch makes it point at the floor.
+	if cam == null:
+		return 0.0
+	var from := cam.global_position
+	var dir := -cam.global_transform.basis.z
+	var to := from + dir * 12.0
+	var q := PhysicsRayQueryParameters3D.create(from, to)
+	if p is CollisionObject3D:
+		q.exclude = [p.get_rid()]
+	var hit := p.get_world_3d().direct_space_state.intersect_ray(q)
+	var target: Vector3 = hit.position if not hit.is_empty() else to
+	var d := target - (p.global_position + Vector3(0, FoxAvatarScript.NECK_Y, 0))
+	return atan2(d.y, Vector2(d.x, d.z).length())
+
 func _pose_tick() -> void:
 	var p := _local_player()
 	if p != null:
 		var cam := p.get_node_or_null("Camera3D") as Node3D
-		var pose := [p.global_position, p.rotation.y, cam.rotation.x if cam else 0.0]
+		var pose := [p.global_position, p.rotation.y, _head_pitch(p, cam)]
 		if multiplayer.is_server():
 			_poses[1] = pose
 		elif multiplayer.multiplayer_peer.get_connection_status() == MultiplayerPeer.CONNECTION_CONNECTED:
@@ -618,7 +635,7 @@ func _pose_tick() -> void:
 		for id in _synced_peers:
 			_rpc_poses.rpc_id(id, _poses)
 
-# ---------------------------------------------------------------- avatars (placeholder look)
+# ---------------------------------------------------------------- avatars (net/fox_avatar.gd)
 
 func _process(dt: float) -> void:
 	if role == Role.OFFLINE:
@@ -639,7 +656,7 @@ func _process(dt: float) -> void:
 			var n: Node3D = _avatars[id]
 			n.global_position = n.global_position.lerp(pose[0], clampf(dt * 12.0, 0.0, 1.0))
 			n.rotation.y = lerp_angle(n.rotation.y, pose[1], clampf(dt * 12.0, 0.0, 1.0))
-			n.get_node("Head").rotation.x = pose[2]
+			n.set_pitch(pose[2])
 		var tag := _avatars[id].get_node("Tag") as Label3D
 		var nm := str(players.get(id, {}).get("name", "?"))
 		if tag.text != nm:
@@ -650,29 +667,13 @@ func _make_avatar(id: int) -> void:
 		_avatar_root = Node3D.new()
 		_avatar_root.name = "Avatars"
 		add_child(_avatar_root)
-	var n := Node3D.new()
+	var n: Node3D = FoxAvatarScript.new()
 	n.name = "P%d" % id
-	var body := MeshInstance3D.new()
-	var cap := CapsuleMesh.new()
-	cap.radius = 0.25
-	cap.height = 1.6
-	body.mesh = cap
-	n.add_child(body)
-	var head := Node3D.new()
-	head.name = "Head"
-	head.position = Vector3(0, 0.55, 0)
-	var nose := MeshInstance3D.new()
-	var box := BoxMesh.new()
-	box.size = Vector3(0.12, 0.12, 0.2)
-	nose.mesh = box
-	nose.position = Vector3(0, 0, -0.28)
-	head.add_child(nose)
-	n.add_child(head)
 	var tag := Label3D.new()
 	tag.name = "Tag"
 	tag.text = str(players[id].get("name", "?"))
 	tag.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-	tag.position = Vector3(0, 1.15, 0)
+	tag.position = Vector3(0, 0.45, 0)
 	tag.pixel_size = 0.004
 	tag.no_depth_test = true
 	n.add_child(tag)

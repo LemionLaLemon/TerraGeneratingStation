@@ -5347,6 +5347,23 @@ text = "TURBINE TRIP
 ACTIVE"
 vertical_alignment = 0
 
+[node name="T_CenterLeft_singlepilotlamp5" parent="ControlRoom/Templates" unique_id=1193156759 instance=ExtResource("20_wncyr")]
+transform = Transform3D(0, 0, -1, 0.246585, 0.969121, 0, 0.969121, -0.246585, 0, -1.5356206, 0.08455992, -0.3120004)
+condition = "MainTurbine.canSync()"
+
+[node name="Label2" type="CSGBox3D" parent="ControlRoom/Templates/T_CenterLeft_singlepilotlamp5" unique_id=1414736868]
+transform = Transform3D(-2.98023e-08, -1.49012e-08, 1, 0, 1, 0, -1, -1.49012e-08, 5.96046e-08, 0.017662, -0.0016098, -0.000352859)
+size = Vector3(0.065, 0.001, 0.015)
+material = SubResource("StandardMaterial3D_xlvrw")
+
+[node name="Label3D" type="Label3D" parent="ControlRoom/Templates/T_CenterLeft_singlepilotlamp5/Label2" unique_id=1482772691]
+transform = Transform3D(-0.032, 4.83187e-09, 2.11208e-16, 0, -1.39876e-09, 0.032, 4.83187e-09, 0.032, 1.39876e-09, 1.15965e-09, 0.00104, 0.00768)
+modulate = Color(0, 0, 0, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "GENERATOR SYNC
+PERMIT"
+vertical_alignment = 0
+
 [node name="T_CenterLeft_singlepilotlamp2" parent="ControlRoom/Templates" unique_id=2082629573 instance=ExtResource("20_wncyr")]
 transform = Transform3D(0, 0, -1, 0.246585, 0.969121, 0, 0.969121, -0.246585, 0, -0.553627, 0.1511383, -0.040340424)
 condition = "K13A.isClosed()"

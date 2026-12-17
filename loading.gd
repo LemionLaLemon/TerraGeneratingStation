@@ -19,6 +19,7 @@ const LOAD_SHARE := 0.4 # fraction of the bar given to the resource load
 @export var timeout_s: float = 30.0 # give up and finish anyway
 
 var _session_ready: bool = false # joined + first snapshot, or hosting: safe to enter the game
+var _entering: bool = false # session is open, waiting for the plant to finish loading
 var _busy: bool = false # a host/join request is in flight
 var _refresh_serial: int = 0 # latest session-list refresh wins
 var listItemScene: PackedScene = preload("res://SessionListItem.tscn")
@@ -157,6 +158,11 @@ func _set_progress(p: float) -> void:
 func _set_label(text: String) -> void:
 	if label:
 		label.text = text
+	if _entering:
+		_update_entering_alert()
+
+func _update_entering_alert() -> void:
+	Alert.alert("SESSION OPEN", "AWAIT PLANT LOAD %d%%." % int(progress * 100.0))
 
 func _fail(msg: String) -> void:
 	push_error(msg)
@@ -182,6 +188,7 @@ func _finish() -> void:
 func _start() -> void:
 	_phase = Phase.STARTED
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	_entering = false
 	Alert.close()
 	game_started.emit()
 	queue_free()
@@ -296,7 +303,7 @@ func _join(target: String) -> void:
 	_busy = false
 
 func on_net_join_success() -> void:
-	Alert.alert("JOIN SUCCESS", "THE SESSION WILL LOAD SHORTLY...")
+	Alert.alert("JOIN SUCCESS", "AWAIT SESSION LOAD...")
 
 func on_net_join_fail(reason: String) -> void:
 	Alert.alert("JOIN FAIL", "REASON: " + reason.to_upper())
@@ -325,7 +332,7 @@ func _refresh_dedicated_slots() -> void:
 	var d: Dictionary = await Net.list()
 	var free: int = d.get("dedicated_free", 0)
 	_set_dedicated_enabled(free > 0)
-	%InteratomSlots.text = "%d/%d" % [free, d.get("dedicated_max", 0)] if not d.is_empty() else "OFFLINE"
+	%InteratomSlots.text = "%d/%d AVAILABLE" % [free, d.get("dedicated_max", 0)] if not d.is_empty() else "OFFLINE"
 
 func _set_dedicated_enabled(on: bool) -> void:
 	%InteratomHostButton.disabled = not on
@@ -364,7 +371,10 @@ func host_p2p_game() -> void:
 	if code == "":
 		Alert.alert("HOST FAILURE", "COULD NOT HOST: " + Net.last_error.to_upper())
 		return
-	Alert.alert("HOSTING", "SESSION CODE: %s\n\nSHARE IT WITH THE OTHER PLAYERS.\nTHE GAME STARTS WHEN YOU CLOSE THIS." % code)
+	Alert.alert("HOSTING", "SESSION CODE: %s\n\nSHARE IT WITH THE OTHER PLAYERS.\nCLOSE THIS ALERT TO ENTER." % code)
 	await Alert.instance.closed
 	_session_ready = true # the host simulates locally, so there is no snapshot to wait for
+	if _phase < Phase.READY:
+		_entering = true # the plant is still loading/settling: that is the wait, not other players
+		_update_entering_alert()
 	_try_enter()

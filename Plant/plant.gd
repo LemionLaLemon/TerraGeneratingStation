@@ -271,6 +271,7 @@ var LastCSCurr: float = 0.0
 var CSRate: float = 0.0
 
 var links = []
+var Annunciators # AnnunciatorBank: alarm state per tile, replicated
 
 # Plant objects hold each other in cycles (links <-> equipment). Break them on quit so Godot
 # doesn't report "resources still in use at exit".
@@ -313,6 +314,7 @@ func _onNodeAdded(node: Node) -> void:
 
 func _ready():
 	setupPlant()
+	Annunciators = AnnunciatorBank.new()
 	_configureControllers()
 	_buildRegistry()
 
@@ -816,7 +818,7 @@ func _physics_process(dt):
 		TerraTokamak.updateShader() # plasma visual follows the replicated state
 
 const ALLOWED_SET = ["closed", "demand", "out", "setpoint", "pressDir", "holdDir", "down", "armed"]
-const ALLOWED_CALL = ["setManual", "setAuto", "setDemand", "open", "close"]
+const ALLOWED_CALL = ["setManual", "setAuto", "setDemand", "open", "close", "annAck", "annReset"]
 
 const ALLOWED_SIGNALS = ["reset_a", "reset_b"]
 
@@ -988,6 +990,7 @@ func onSingleplayerPhysicsProcess(dt) -> void:
 		MainTurbine.updateBreaker(false, dt)
 	
 	# Stepping
+	Annunciators.step(dt)
 	RPS.step(dt)
 	BananaBlender.step(dt)
 	PulpStill.step(dt)

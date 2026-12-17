@@ -144,12 +144,24 @@ func delta() -> Array:
 		var v = v_objs[i].get(v_names[i])
 		if typeof(v) == typeof(last_vars[i]) and v == last_vars[i]:
 			continue
-		last_vars[i] = v.duplicate(true) if (v is Array or v is Dictionary) else v
+		last_vars[i] = _snapshot(v)
 		vi.append(i)
 		vv.append(v)
 	if ni.is_empty() and vi.is_empty():
 		return []
 	return [ni, nv, vi, vv]
+
+static func _snapshot(v: Variant) -> Variant:
+	# Arrays, dictionaries and packed arrays are shared by reference, so the baseline must be a copy
+	# or an in-place change on the plant would also change the baseline and never be sent.
+	if v is Array or v is Dictionary:
+		return v.duplicate(true)
+	match typeof(v):
+		TYPE_PACKED_BYTE_ARRAY, TYPE_PACKED_INT32_ARRAY, TYPE_PACKED_INT64_ARRAY, TYPE_PACKED_FLOAT32_ARRAY, \
+		TYPE_PACKED_FLOAT64_ARRAY, TYPE_PACKED_STRING_ARRAY, TYPE_PACKED_VECTOR2_ARRAY, TYPE_PACKED_VECTOR3_ARRAY, \
+		TYPE_PACKED_COLOR_ARRAY:
+			return v.duplicate()
+	return v
 
 # --- client side ---
 

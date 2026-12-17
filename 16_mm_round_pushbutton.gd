@@ -52,7 +52,7 @@ func _ready():
 		if breaker == null:
 			push_error("Breaker na kaput")
 		
-		fireSignal = Plant.get(signalName)
+		fireSignal = Plant.has_signal(signalName)
 
 func _process(_dt):
 	if Engine.is_editor_hint():

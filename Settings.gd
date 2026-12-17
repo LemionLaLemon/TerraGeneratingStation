@@ -31,7 +31,7 @@ func get_setting(section: String, key: String, default = null):
 
 func set_some_settings():
 	get_viewport().msaa_3d = get_setting("Graphics", "MSAA")
-	for action in config.get_section_keys("Binds"):
+	for action in (config.get_section_keys("Binds") if config.has_section("Binds") else PackedStringArray()):
 		if not InputMap.has_action(action):
 			config.erase_section_key("Binds", action)
 			continue

@@ -12,11 +12,16 @@ func _ready() -> void:
 	tooltip = preload("res://tooltip.tscn").instantiate()
 	layer.add_child(tooltip)
 	tooltip.hide()
-	for node in get_tree().get_nodes_in_group("interactable"):
+
+# Built lazily: the game scene is loaded after this autoload (menu -> game), and later
+# equipment may be spawned at runtime.
+func _meshesOf(node) -> Array:
+	if not meshes.has(node):
 		var list = node.find_children("*", "MeshInstance3D", true, false)
 		if node is MeshInstance3D:
 			list.append(node)
 		meshes[node] = list
+	return meshes[node]
 
 func _overUI() -> bool:
 	return Input.mouse_mode == Input.MOUSE_MODE_VISIBLE and get_viewport().gui_get_hovered_control() != null
@@ -41,7 +46,7 @@ func pick():
 func set_highlight(node, state):
 	if node == null:
 		return
-	for mesh in meshes.get(node, []):
+	for mesh in _meshesOf(node):
 		mesh.material_overlay = highlight if state and Settings.get_setting("Controls", "Highlight") else null
 
 func update_tooltip():
@@ -57,7 +62,8 @@ func update_tooltip():
 	tooltip.show()
 
 func _physics_process(_delta: float) -> void:
-	var settings_menu = get_tree().current_scene.get_node_or_null("%SettingsMenu")
+	var scene = get_tree().current_scene
+	var settings_menu = scene.get_node_or_null("%SettingsMenu") if scene else null
 	if settings_menu and settings_menu.menu_open:
 		return
 	if _overUI():

@@ -63,7 +63,7 @@ A video of Terra Generating Station's first grid synchronization can be found [h
     - Graphics settings
     - The horrible horrible audio settings
     - Keybinds 
-- Loading and start screen
+- Loading and start screen (separate menu scene; debug skip via F6 on scene.tscn, or `bypass_loading` on loading.tscn)
 - Documents menu
 
 ## What's to come?

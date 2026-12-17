@@ -29,7 +29,8 @@ var target = cameraFOVNormal # FOV target
 var zoomToggled: bool = false
 
 func _ready():
-	if %Loading.bypassLoading and OS.is_debug_build():
+	# Running scene.tscn directly (F6) = debug skip. Via the menu, the menu owns the mouse.
+	if OS.is_debug_build() and not get_parent().has_meta("from_menu"):
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	get_viewport().physics_object_picking = false
 	get_viewport().size_changed.connect(_fitArm)

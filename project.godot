@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Terra Generating Station"
-run/main_scene="uid://dpxrstjdnv05b"
+run/main_scene="uid://bhbtxgo8acfum"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
@@ -20,6 +20,7 @@ config/icon="res://icon.svg"
 Plant="*res://Plant/plant.gd"
 Hover="*uid://blpg3i0sttkeq"
 Settings="*uid://dkxyl6vvba2uo"
+Net="*res://net/net.gd"
 
 [display]
 

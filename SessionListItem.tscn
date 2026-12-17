@@ -1,0 +1,70 @@
+[gd_scene format=3 uid="uid://ceuke2shn0ue6"]
+
+[ext_resource type="Script" uid="uid://cdrp7mbeyn814" path="res://SessionListItem.gd" id="1_djom0"]
+[ext_resource type="FontFile" uid="uid://dh04hvxxdo5mk" path="res://external/VCR_OSD_MONO_1.001.ttf" id="1_v7h62"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_djom0"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+corner_detail = 5
+
+[node name="SessionListItem" type="Control" unique_id=677091160]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_djom0")
+
+[node name="Panel" type="Panel" parent="." unique_id=1950353499]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+grow_horizontal = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_djom0")
+
+[node name="MarginContainer" type="MarginContainer" parent="Panel" unique_id=1654553563]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Panel/MarginContainer" unique_id=1304127553]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel/MarginContainer/HBoxContainer" unique_id=1703935163]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="SessionName" type="Label" parent="Panel/MarginContainer/HBoxContainer/VBoxContainer" unique_id=593072728]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_v7h62")
+text = "SESSION NAME"
+
+[node name="SessionCapacity" type="Label" parent="Panel/MarginContainer/HBoxContainer/VBoxContainer" unique_id=1474661399]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_v7h62")
+text = "0/10"
+
+[node name="SessionJoin" type="Button" parent="Panel/MarginContainer/HBoxContainer" unique_id=375829850]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 10
+text = "JOIN"

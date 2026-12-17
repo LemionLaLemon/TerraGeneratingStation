@@ -84,6 +84,20 @@ expand_margin_bottom = 2.0
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_nglji"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vitrh"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_33hfg"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hankf"]
 content_margin_left = 5.0
 content_margin_top = 3.0
@@ -161,6 +175,10 @@ bg_color = Color(0.20464039, 0.20464048, 0.20464033, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2tj81"]
 bg_color = Color(0, 0, 0, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cr5tn"]
 content_margin_left = 5.0
@@ -197,6 +215,9 @@ Label/constants/shadow_outline_size = 1
 Label/font_sizes/font_size = 16
 Label/styles/focus = SubResource("StyleBoxFlat_0jrd7")
 Label/styles/normal = SubResource("StyleBoxEmpty_nglji")
+LineEdit/fonts/font = ExtResource("1_7o5h2")
+LineEdit/styles/focus = SubResource("StyleBoxFlat_vitrh")
+LineEdit/styles/normal = SubResource("StyleBoxFlat_33hfg")
 OptionButton/fonts/font = ExtResource("1_7o5h2")
 OptionButton/styles/disabled = SubResource("StyleBoxFlat_hankf")
 OptionButton/styles/focus = SubResource("StyleBoxFlat_fgu1d")

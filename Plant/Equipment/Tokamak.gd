@@ -133,6 +133,8 @@ func _init(Elevation, Temperature, RatedPressure, tf, ef, cs, vs, shader, Conten
 	lastCS = cs.current
 
 func _uniform(name, fallback):
+	if MaterialOverride == null: # scene not up yet (or headless/client): fallbacks match plasma.gdshader
+		return fallback
 	var v = MaterialOverride.get_shader_parameter(name)
 	return fallback if v == null else v
 
@@ -313,22 +315,28 @@ func step(dt):
 	else:
 		elmClock = 0.0
 	
-	var ipFrac = plasmaCurrent / IP_FLATTOP
-	MaterialOverride.set_shader_parameter("plasma_current", clamp(ipFrac, 0.0, 1.0))
-	MaterialOverride.set_shader_parameter("startup", 1.0 - smoothstep(0.03, 0.3, ipFrac))
-	MaterialOverride.set_shader_parameter("diverted", smoothstep(0.4, 0.8, ipFrac))
-	MaterialOverride.set_shader_parameter("density", clamp(ne / NE_REF, 0.0, 1.0))
-	MaterialOverride.set_shader_parameter("edge_temp", clamp(0.5 * plasmaTemp / TE_REF, 0.0, 1.0))
-	MaterialOverride.set_shader_parameter("q95", clamp(plasmaQ95, 1.0, 15.0))
-	MaterialOverride.set_shader_parameter("collapse", disrupting)
-	MaterialOverride.set_shader_parameter("major_radius", plasmaMajor + plasmaShift)
-	MaterialOverride.set_shader_parameter("h_mode", plasmaH)
-	MaterialOverride.set_shader_parameter("elm", elmPulse)
-	MaterialOverride.set_shader_parameter("turbulence", lerp(0.8, 0.25, plasmaH))
-	MaterialOverride.set_shader_parameter("toroidal_speed", 0.0)
-	MaterialOverride.set_shader_parameter("toroidal_angle", plasmaAngle)
+	updateShader()
 	
 	var pNeutron = 0.8 * pFus
 	pBlanket = BLANKET_M * pNeutron
 	pExhaust = pOhm + pNBI + pAlpha
 	pThermal = pBlanket + pExhaust
+
+# Pushes the plasma state into the shader. Called from step() and, on multiplayer clients
+# (which don't simulate), every frame from Plant using the replicated state.
+func updateShader() -> void:
+	var ipFrac = plasmaCurrent / IP_FLATTOP
+	if MaterialOverride != null:
+		MaterialOverride.set_shader_parameter("plasma_current", clamp(ipFrac, 0.0, 1.0))
+		MaterialOverride.set_shader_parameter("startup", 1.0 - smoothstep(0.03, 0.3, ipFrac))
+		MaterialOverride.set_shader_parameter("diverted", smoothstep(0.4, 0.8, ipFrac))
+		MaterialOverride.set_shader_parameter("density", clamp(ne / NE_REF, 0.0, 1.0))
+		MaterialOverride.set_shader_parameter("edge_temp", clamp(0.5 * plasmaTemp / TE_REF, 0.0, 1.0))
+		MaterialOverride.set_shader_parameter("q95", clamp(plasmaQ95, 1.0, 15.0))
+		MaterialOverride.set_shader_parameter("collapse", disrupting)
+		MaterialOverride.set_shader_parameter("major_radius", plasmaMajor + plasmaShift)
+		MaterialOverride.set_shader_parameter("h_mode", plasmaH)
+		MaterialOverride.set_shader_parameter("elm", elmPulse)
+		MaterialOverride.set_shader_parameter("turbulence", lerp(0.8, 0.25, plasmaH))
+		MaterialOverride.set_shader_parameter("toroidal_speed", 0.0)
+		MaterialOverride.set_shader_parameter("toroidal_angle", plasmaAngle)

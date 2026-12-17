@@ -272,12 +272,44 @@ var CSRate: float = 0.0
 
 var links = []
 
+# Plant objects hold each other in cycles (links <-> equipment). Break them on quit so Godot
+# doesn't report "resources still in use at exit".
+func _exit_tree() -> void:
+	var seen := {}
+	var todo: Array = [self]
+	while not todo.is_empty():
+		var o: Object = todo.pop_back()
+		if seen.has(o.get_instance_id()):
+			continue
+		seen[o.get_instance_id()] = true
+		for p in o.get_property_list():
+			if not (p.usage & PROPERTY_USAGE_SCRIPT_VARIABLE):
+				continue
+			var v = o.get(p.name)
+			if v is RefCounted and v.get_script() != null:
+				todo.append(v)
+				if o != self:
+					o.set(p.name, null)
+			elif v is Array or v is Dictionary:
+				for e in (v if v is Array else v.values()):
+					if e is RefCounted and e.get_script() != null:
+						todo.append(e)
+				if o != self:
+					v.clear()
+	registry.clear()
+	links.clear()
+
 func _buildRegistry():
 	for p in get_property_list():
 		if p.usage & PROPERTY_USAGE_SCRIPT_VARIABLE:
 			var v = get(p.name)
 			if v is Object:
 				registry[p.name] = v
+
+func _onNodeAdded(node: Node) -> void:
+	if node.name == "PlasmaVolume" and node is MeshInstance3D:
+		TerraTokamak.MaterialOverride = node.get_active_material(0)
+		get_tree().node_added.disconnect(_onNodeAdded)
 
 func _ready():
 	setupPlant()
@@ -435,6 +467,9 @@ func setupPlant() -> void:
 		var pv = scene.find_child("PlasmaVolume", true, false)
 		if pv:
 			plasma_mat = pv.get_active_material(0)
+	if plasma_mat == null:
+		# Game scene isn't in the tree yet (menu loads it later): attach the material when it shows up.
+		get_tree().node_added.connect(_onNodeAdded)
 	TerraTokamak = Tokamak.new(8, Units.CtoK(AMBIENT_TEMPERATURE), Units.PsitoPa(30), TFMagnet, EFMagnet, CSMagnet, VSMagnet, plasma_mat, {Common.Materials.D2: 0.0003}) # Common.Materials.Air: 21400, 
 	
 	# cringe controller needs tokamak
@@ -742,13 +777,21 @@ func setupPlant() -> void:
 	print(TerraTokamak.Elongation)
 
 func _physics_process(dt):
-	# if not multiplayer.is_server():
-	onSingleplayerPhysicsProcess(dt)
+	if multiplayer.is_server(): # offline, host and dedicated simulate; clients mirror (see PlantSync)
+		onSingleplayerPhysicsProcess(dt)
+	else:
+		TerraTokamak.updateShader() # plasma visual follows the replicated state
 
 const ALLOWED_SET = ["closed", "demand", "out", "setpoint", "pressDir", "holdDir", "down", "armed"]
 const ALLOWED_CALL = ["setManual", "setAuto", "setDemand", "open", "close"]
 
+const ALLOWED_SIGNALS = ["reset_a", "reset_b"]
+
 func _apply(tag, verb, args):
+	if verb == "emit": # Plant's own signals (RPS resets), not objects in the registry
+		if tag in ALLOWED_SIGNALS:
+			emit_signal(tag)
+		return
 	var obj = registry.get(tag)
 	if obj == null:
 		return
@@ -764,7 +807,30 @@ func command(tag, prop, val = []):
 	if multiplayer.is_server():
 		_apply(tag, prop, val)
 	else:
-		pass # TODO: send multiplayer 
+		_rpcCommand.rpc_id(1, tag, prop, val)
+
+const CMD_RATE = 120 # per peer per second
+var _cmdBucket = {}
+
+@rpc("any_peer", "call_remote", "reliable")
+func _rpcCommand(tag, prop, val) -> void:
+	if not multiplayer.is_server():
+		return
+	var sender = multiplayer.get_remote_sender_id()
+	var now = Time.get_ticks_msec() / 1000.0
+	var b = _cmdBucket.get(sender, [CMD_RATE, now])
+	b[0] = minf(CMD_RATE, b[0] + (now - b[1]) * CMD_RATE)
+	b[1] = now
+	_cmdBucket[sender] = b
+	if b[0] < 1.0:
+		return
+	b[0] -= 1.0
+	if typeof(tag) != TYPE_STRING or typeof(prop) != TYPE_STRING or typeof(val) != TYPE_ARRAY or val.size() > 4:
+		return
+	for a in val:
+		if not (typeof(a) in [TYPE_BOOL, TYPE_INT, TYPE_FLOAT, TYPE_STRING]):
+			return
+	_apply(tag, prop, val)
 
 func onSingleplayerPhysicsProcess(dt) -> void:
 	if Accel32x.isClosed():

@@ -13,6 +13,7 @@ var base
 
 var t: float = 0
 var t2: float = 0
+var _throttle: FixPerformance.Throttle
 
 func _ready():
 	base = Plant
@@ -43,6 +44,8 @@ func _ready():
 	for i in screen.get_child_count():
 		$SubViewport/Screen/Scale.get_node(str(i + 1)).visible = exprs[i] != null
 	$SubViewport/Screen/Top/ID.text = dx_ID
+	# the screen only changes every updateEvery (values, pens) and once a second (clock)
+	_throttle = FixPerformance.throttle($SubViewport, self, minf(updateEvery, 1.0))
 
 func _process(_dt):
 	t += _dt

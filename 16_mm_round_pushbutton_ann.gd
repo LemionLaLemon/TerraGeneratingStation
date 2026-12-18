@@ -13,7 +13,6 @@ var tween
 var held: bool = false
 
 func _ready():
-	solid.set_surface_override_material(0, solid.get_active_material(0).duplicate())
 	collideArea.mouse_entered.connect(func(): Input.set_default_cursor_shape(Input.CURSOR_POINTING_HAND))
 	collideArea.mouse_exited.connect(func(): Input.set_default_cursor_shape(Input.CURSOR_ARROW))
 	collideArea.input_ray_pickable = true

@@ -18,6 +18,7 @@ enum States {
 @export var litColor: Color = Color("#FFFFFF")
 @export var unlitColor: Color = Color("808080")
 @onready var tile = $Cube
+var _base: Material
 var _idx: int = -1 # this tile's slot in Plant.Annunciators (see tools/gen_annunciators.gd)
 
 # The alarm state machine lives in the plant (Plant/annunciators.gd) and is replicated, so every
@@ -38,7 +39,7 @@ func _ready():
 		push_error("Annunciator %s is not in annunciator_data.gd; run tools/gen_annunciators.gd" % get_path())
 	elif AnnunciatorData.TILES[_idx][2] != condition or AnnunciatorData.TILES[_idx][3] != ringback:
 		push_error("Annunciator %s changed since annunciator_data.gd was generated; run tools/gen_annunciators.gd" % get_path())
-	tile.set_surface_override_material(1, tile.get_active_material(1).duplicate())
+	_base = tile.get_active_material(1)
 	set_lit(false)
 
 func lit(fast, slow, test) -> bool:
@@ -46,6 +47,4 @@ func lit(fast, slow, test) -> bool:
 	return test or s == States.Acknowledged or (s == States.Alarm and fast) or (s == States.Ringback and slow)
 
 func set_lit(on: bool):
-	tile.get_surface_override_material(1).albedo_color = litColor if on else unlitColor
-	tile.get_surface_override_material(1).emission = litColor
-	tile.get_surface_override_material(1).emission_enabled = on
+	FixPerformance.shared_material(tile, 1, _base, {"albedo_color": litColor if on else unlitColor, "emission": litColor, "emission_enabled": on})

@@ -15,6 +15,7 @@ var tween
 var held: bool = false
 var swing: bool
 var lastDir: int = 0
+var _flagBase: Material
 
 func _press():
 	if tween:
@@ -28,7 +29,7 @@ func _press():
 	tween.tween_property(handle, "rotation_degrees:y", target, 0.05)
 
 func _ready():
-	flag.set_surface_override_material(0, flag.get_active_material(0).duplicate())
+	_flagBase = flag.get_active_material(0)
 	breaker = Plant.get(breakerName)
 	collideArea.mouse_entered.connect(func(): Input.set_default_cursor_shape(Input.CURSOR_POINTING_HAND))
 	collideArea.mouse_exited.connect(func(): Input.set_default_cursor_shape(Input.CURSOR_ARROW))
@@ -49,7 +50,7 @@ func _on_input_event(_camera, event, _pos, _normal, _shape_idx):
 		Plant.command(breakerName, "pressDir", [-1 if swing else 1])
 		
 func _setColor():
-	flag.get_surface_override_material(0).albedo_color = Color("FF0000") if closed else Color("00FF00")
+	FixPerformance.shared_material(flag, 0, _flagBase, {"albedo_color": Color("FF0000") if closed else Color("00FF00")})
 
 func _input(event):
 	if held and event is InputEventMouseButton and not event.pressed and event.button_index == MOUSE_BUTTON_LEFT:

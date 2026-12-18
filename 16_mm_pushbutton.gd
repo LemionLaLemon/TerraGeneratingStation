@@ -14,6 +14,7 @@ var closed: bool = false
 var tween
 var held: bool = false
 var lastDir: int = 0
+var _solidBase: Material
 
 func _press(dx):
 	if tween:
@@ -23,7 +24,7 @@ func _press(dx):
 	tween.tween_property(transparent, "position:y", normalTransparentHeight - dx, 0.06)
 
 func _ready():
-	solid.set_surface_override_material(0, solid.get_active_material(0).duplicate())
+	_solidBase = solid.get_active_material(0)
 	breaker = Plant.get(breakerName)
 	collideArea.mouse_entered.connect(func(): Input.set_default_cursor_shape(Input.CURSOR_POINTING_HAND))
 	collideArea.mouse_exited.connect(func(): Input.set_default_cursor_shape(Input.CURSOR_ARROW))
@@ -55,8 +56,7 @@ func _on_input_event(_camera, event, _pos, _normal, _shape_idx):
 		Plant.command(breakerName, "closed", [not breaker.closed])
 		
 func _setColor():
-	solid.get_surface_override_material(0).albedo_color = Color("FFFFFF") if closed else Color("C0C0C0")
-	solid.get_surface_override_material(0).emission_enabled = true if closed else false
+	FixPerformance.shared_material(solid, 0, _solidBase, {"albedo_color": Color("FFFFFF") if closed else Color("C0C0C0"), "emission_enabled": closed})
 
 func _input(event):
 	if held and event is InputEventMouseButton and not event.pressed and event.button_index == MOUSE_BUTTON_LEFT:

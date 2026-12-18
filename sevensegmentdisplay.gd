@@ -38,7 +38,7 @@ func _ready() -> void:
 	for module in get_children():
 		modules.append(module)
 		for segment in module.get_children():
-			segment.set_surface_override_material(0, segment.get_active_material(0).duplicate())
+			segment.set_meta("base", segment.get_active_material(0))
 		moduleCount += 1
 	expr.parse(expression)
 	setValue(defaultValue) # also in the editor, so the preview shows the default value
@@ -64,4 +64,5 @@ func setValue(value):
 		for segment in modules[module].get_children(): # Clear color
 			if segment.name == "Cube":
 				continue
-			segment.get_surface_override_material(0).albedo_color = litColor if not segmentData.get(displayValue[module]) == null and segment.name in segmentData.get(displayValue[module]) else unlitColor
+			var lit: bool = not segmentData.get(displayValue[module]) == null and segment.name in segmentData.get(displayValue[module])
+			FixPerformance.shared_material(segment, 0, segment.get_meta("base"), {"albedo_color": litColor if lit else unlitColor})

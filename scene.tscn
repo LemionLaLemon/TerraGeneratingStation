@@ -56,6 +56,7 @@
 [ext_resource type="PackedScene" uid="uid://c6pnenbud22wb" path="res://FD_pages/prim2.tscn" id="38_52eb8"]
 [ext_resource type="PackedScene" uid="uid://h4pq2pgqqyw2" path="res://valvesymbol.tscn" id="41_jrtx1"]
 [ext_resource type="Shader" uid="uid://u4bgdppbif02" path="res://plasma.gdshader" id="plasma_shader"]
+[ext_resource type="Occluder3D" path="res://occluders/plant_shell.occ" id="plant_shell_occ"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_i6j5g"]
 bg_color = Color(1, 1, 1, 0.329412)
@@ -461,7 +462,7 @@ script = ExtResource("4_g4bmd")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40.1, 8.5, -45.4)
 
 [node name="SIMTIMEACCEL32" parent="ControlRoom" unique_id=459364116 instance=ExtResource("21_302uq")]
-transform = Transform3D(-1, 0, 0, 0, 0.969121, -0.246585, 0, -0.246585, -0.969121, 0.53414917, 0.13422489, -0.10825729)
+transform = Transform3D(-1, 0, 0, 0, 0.969121, -0.246585, 0, -0.246585, -0.969121, -0.27585083, 0.13422489, -0.10825729)
 breakerName = "Accel32x"
 equipmentTag = "Sim Time Acceleration (x32)"
 description = "Multiplies dt by 32 internally"
@@ -5199,6 +5200,31 @@ outline_modulate = Color(0, 0, 0, 0)
 text = "FD-PRIM2"
 horizontal_alignment = 0
 
+[node name="T_CenterLeft_FD5" parent="ControlRoom/Turbine" unique_id=2011474868 instance=ExtResource("12_akxrc")]
+transform = Transform3D(1, 0, 0, 0, 0.36918, 0.929358, 0, -0.929358, 0.36918, 0.46170786, 0.267406, 0.037581984)
+page = ExtResource("38_52eb8")
+updateEvery = 0.25
+
+[node name="Label2" type="CSGBox3D" parent="ControlRoom/Turbine/T_CenterLeft_FD5" unique_id=1504777554]
+transform = Transform3D(1, -1.19209e-07, 3.42727e-07, 0, 0.999999, 0, 0, -2.98023e-07, 1, 7.62768e-06, 0.0254707, -0.0950002)
+size = Vector3(0.1, 0.001, 0.015)
+material = SubResource("StandardMaterial3D_xlvrw")
+
+[node name="Label3D" type="Label3D" parent="ControlRoom/Turbine/T_CenterLeft_FD5/Label2" unique_id=1930304750]
+transform = Transform3D(-0.032, 4.83187e-09, 2.11208e-16, 0, -1.39876e-09, 0.032, 4.83187e-09, 0.032, 1.39876e-09, 1.15965e-09, 0.00104, 0.00768)
+modulate = Color(0, 0, 0, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "RESIDUAL GAS
+ANALYZER"
+vertical_alignment = 0
+
+[node name="Label3D2" type="Label3D" parent="ControlRoom/Turbine/T_CenterLeft_FD5/Label2" unique_id=1808810601]
+transform = Transform3D(-0.022, 3.32191e-09, 1.45205e-16, 0, -9.61651e-10, 0.022, 3.32191e-09, 0.022, 9.61651e-10, 0.0486768, 0.00104, -0.00414001)
+modulate = Color(0, 0, 0, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "FD-RGA"
+horizontal_alignment = 0
+
 [node name="T_CenterLeft_dx_1001" parent="ControlRoom/Turbine" unique_id=1706490326 instance=ExtResource("12_5c1cw")]
 transform = Transform3D(-1, 0, 0, 0, 0.929358, 0.36917996, 0, 0.36917996, -0.929358, -0.90579224, 0.48098183, 0.12351608)
 channels = Array[ExtResource("13_akxrc")]([SubResource("Resource_qfofd"), SubResource("Resource_g77rn")])
@@ -6526,16 +6552,41 @@ minorDivisions = 6
 unit = "MEGAWATTS"
 
 [node name="Label4" type="CSGBox3D" parent="ControlRoom/Plasma/edgewisegauge17" unique_id=1066147975]
-transform = Transform3D(-1, -1.1622906e-06, 1.6391277e-07, 1.4901161e-07, 1.0000037, 5.9604645e-08, -1.1920929e-07, -9.536743e-07, -1.0000019, 0.017995834, 0.09500122, 0.085012436)
-size = Vector3(0.075, 0.001, 0.015)
+transform = Transform3D(-1, -1.1622906e-06, 1.6391277e-07, 1.4901161e-07, 1.0000037, 5.9604645e-08, -1.1920929e-07, -9.536743e-07, -1.0000019, 0.035486218, 0.09500122, 0.10501248)
+size = Vector3(0.11, 0.001, 0.015)
 material = SubResource("StandardMaterial3D_xlvrw")
 
 [node name="Label3D" type="Label3D" parent="ControlRoom/Plasma/edgewisegauge17/Label4" unique_id=157030644]
 transform = Transform3D(-0.032, 4.83187e-09, 2.11208e-16, 0, -1.39876e-09, 0.032, 4.83187e-09, 0.032, 1.39876e-09, 1.15965e-09, 0.00104, 0.00768)
 modulate = Color(0, 0, 0, 1)
 outline_modulate = Color(0, 0, 0, 0)
-text = "PLASMA
-PARAMETERS"
+text = "PLASMA THERMAL
+POWER"
+vertical_alignment = 0
+
+[node name="Label5" type="CSGBox3D" parent="ControlRoom/Plasma/edgewisegauge17" unique_id=725894334]
+transform = Transform3D(-1, -1.1622906e-06, 1.6391277e-07, 1.4901161e-07, 1.0000037, 5.9604645e-08, -1.1920929e-07, -9.536743e-07, -1.0000019, 0.07047569, 0.09499359, 0.0850153)
+size = Vector3(0.03, 0.001, 0.015)
+material = SubResource("StandardMaterial3D_xlvrw")
+
+[node name="Label3D" type="Label3D" parent="ControlRoom/Plasma/edgewisegauge17/Label5" unique_id=24473279]
+transform = Transform3D(-0.032, 4.83187e-09, 2.11208e-16, 0, -1.39876e-09, 0.032, 4.83187e-09, 0.032, 1.39876e-09, 1.15965e-09, 0.00104, 0.00768)
+modulate = Color(0, 0, 0, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "AVERAGE
+POWER"
+vertical_alignment = 0
+
+[node name="Label6" type="CSGBox3D" parent="ControlRoom/Plasma/edgewisegauge17" unique_id=411161096]
+transform = Transform3D(-1, -1.1622906e-06, 1.6391277e-07, 1.4901161e-07, 1.0000037, 5.9604645e-08, -1.1920929e-07, -9.536743e-07, -1.0000019, 0.017971039, 0.09499359, 0.08501625)
+size = Vector3(0.065, 0.001, 0.015)
+material = SubResource("StandardMaterial3D_xlvrw")
+
+[node name="Label3D" type="Label3D" parent="ControlRoom/Plasma/edgewisegauge17/Label6" unique_id=1324809422]
+transform = Transform3D(-0.032, 4.83187e-09, 2.11208e-16, 0, -1.39876e-09, 0.032, 4.83187e-09, 0.032, 1.39876e-09, 6.2814437e-10, 0.0010400001, 0.0041599995)
+modulate = Color(0, 0, 0, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "MEGAWATTS"
 vertical_alignment = 0
 
 [node name="edgewisegauge26" parent="ControlRoom/Plasma" unique_id=1305166694 instance=ExtResource("18_8j1ou")]
@@ -6545,6 +6596,13 @@ minValue = 600.0
 maxValue = 700.0
 majorStep = 10.0
 unit = "MEGAWATTS"
+
+[node name="edgewisegauge27" parent="ControlRoom/Plasma" unique_id=1517463049 instance=ExtResource("18_8j1ou")]
+transform = Transform3D(-0.935425, -0.325399, -0.138185, 0, 0.390878, -0.920442, 0.353525, -0.861005, -0.365637, -38.771862, 8.748514, -45.48555)
+expression = "((TerraTokamak.pThermal/1.0e6)/660)*100"
+maxValue = 125.0
+majorStep = 10.0
+unit = "PERCENT"
 
 [node name="Label3D2" type="Label3D" parent="ControlRoom/Plasma" unique_id=127673601]
 transform = Transform3D(-0.02057937, 0.0075661545, -0.0018008269, 1.2277925e-09, 0.0050939447, 0.02140215, 0.0077775097, 0.020020107, -0.0047650016, -38.86226, 8.612078, -45.825886)
@@ -6809,6 +6867,9 @@ transform = Transform3D(0.999999, 0, 0, 0, 0.972775, 0.231748, 0, -0.231748, 0.9
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 16, 0)
 mesh = SubResource("BoxMesh_m514l")
 surface_material_override/0 = SubResource("ShaderMaterial_plasma")
+
+[node name="PlantOccluder" type="OccluderInstance3D" parent="."]
+occluder = ExtResource("plant_shell_occ")
 
 [node name="ReflectionProbe" type="ReflectionProbe" parent="." unique_id=366629839]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.045, 20.8525, 0.21)

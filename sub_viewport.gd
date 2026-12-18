@@ -1,10 +1,16 @@
 extends SubViewport
+# The in-core camera screen. The throttling and what it draws live in fix_performance.gd.
 
-# Called when the node enters the scene tree for the first time.
+var _throttle: FixPerformance.Throttle
+
 func _ready() -> void:
 	Settings.setting_changed.connect(apply)
+	_throttle = FixPerformance.incore_camera(self)
+	apply()
 
 func apply():
 	var plasma = Settings.get_setting("Graphics", "Plasma")
 	disable_3d = not plasma
-	render_target_update_mode = SubViewport.UPDATE_DISABLED if not plasma else SubViewport.UPDATE_WHEN_VISIBLE
+	_throttle.enabled = plasma
+	if not plasma:
+		render_target_update_mode = SubViewport.UPDATE_DISABLED

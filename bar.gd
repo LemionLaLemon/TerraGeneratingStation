@@ -20,8 +20,13 @@ var expr = Expression.new()
 
 @onready var bars = $Bar/SubViewport
 
+var _level: int = -1
+var _throttle: FixPerformance.Throttle
+
 func _ready():
 	expr.parse(expression)
+	if not Engine.is_editor_hint():
+		_throttle = FixPerformance.throttle(bars, self, 0.0)
 	setValue(previewValue)
 
 func _process(_dt):
@@ -39,6 +44,11 @@ func setValue(value):
 	if not is_node_ready():
 		return
 	var v = valueToY(value)
+	if v == _level:
+		return # same bar level: nothing to redraw
+	_level = v
+	if _throttle:
+		_throttle.request()
 	for bar in bars.get_children():
 		if int(bar.name) <= v:
 			bar.color = Color("ff0000")

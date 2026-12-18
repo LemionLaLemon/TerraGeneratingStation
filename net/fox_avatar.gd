@@ -8,7 +8,7 @@ extends Node3D
 
 const HEIGHT := 1.1 # metres, head top to feet (the player capsule is 1.6 m)
 const FLOOR_Y := -0.8 # bottom of the player capsule, relative to the player origin
-const MAX_EDGE_DEG := 60.0 # 0 = always face the viewer (full billboard), 90 = never turn toward them
+const MAX_EDGE_DEG := 40.0 # 0 = always face the viewer (full billboard), 90 = never turn toward them
 const HEAD_PITCH_SCALE := 1.0 # the sender already aims the head at what its player looks at (see Net._pose_tick)
 const HEAD_PITCH_MAX := 0.8 # rad
 const MOVING_MPS := 0.4

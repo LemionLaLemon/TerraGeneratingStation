@@ -7,12 +7,13 @@ extends Node3D
 
 var expr = Expression.new()
 var t = 0.0
+var _base: Material
 
 func _ready():
 	t = randf() * interval
 	if condition != "" and expr.parse(condition) != OK:
 		push_error("Lamp na kaput")
-	lamp.set_surface_override_material(0, lamp.get_active_material(0).duplicate())
+	_base = lamp.get_active_material(0)
 
 func _process(dt):
 	t += dt
@@ -21,5 +22,5 @@ func _process(dt):
 	t = 0.0
 
 	var on = bool(expr.execute([], Plant))
-	lamp.get_surface_override_material(0).albedo_color = Color("63f500") if not on else Color("f52900")
-	lamp.get_surface_override_material(0).emission = Color("63f500") if not on else Color("f52900")
+	var c := Color("f52900") if on else Color("63f500")
+	FixPerformance.shared_material(lamp, 0, _base, {"albedo_color": c, "emission": c})

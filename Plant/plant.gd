@@ -231,6 +231,17 @@ var BPVBController
 var BPVCController
 var BPVDController
 
+# Residual Gas Analyzer
+var RGAIsolValveBreaker
+var RGAIsolValve
+var FilamentBreaker
+var RGA
+var RGAPanRightBreaker
+var RGAPanLeftBreaker
+var RGARunButton # Mass Sweep RUN / HOLD, a radio pair (the lit one is the state)
+var RGAHoldButton
+var RGAMassGraphUpdateBreaker
+
 var SynchroscopeBreaker
 
 var BusN
@@ -805,6 +816,18 @@ func setupPlant() -> void:
 	
 	SynchroscopeBreaker = Breaker.new(BusB, null, false)
 	
+	RGAIsolValveBreaker = Breaker.new(BusA, null, true)
+	RGAIsolValve = MotorOperatedValve.new(RGAIsolValveBreaker, 10.0, true)
+	FilamentBreaker = Breaker.new(BusA, null, true)
+	RGA = ResidualGasAnalyzer.new(TerraTokamak, FilamentBreaker)
+	RGA.gates.append(RGAIsolValve)
+	links.append(RGAIsolValve)
+	RGAPanRightBreaker = Breaker.new(BusA, null, false)
+	RGAPanLeftBreaker = Breaker.new (BusA, null, false)
+	RGARunButton = Breaker.new(BusA, null, true)
+	RGAHoldButton = Breaker.new(BusA, null, false)
+	RGAMassGraphUpdateBreaker = Breaker.new(BusA, null, false)
+	
 	print("Ready")
 	print(TerraTokamak.MajorRadius)
 	print(TerraTokamak.MinorRadius)
@@ -989,6 +1012,24 @@ func onSingleplayerPhysicsProcess(dt) -> void:
 	elif GeneratorSyncBreaker.isOpen():
 		MainTurbine.updateBreaker(false, dt)
 	
+	if RGAPanRightBreaker.isClosed():
+		RGAPanRightBreaker.open()
+		RGA.Offset = clampi(RGA.Offset + 1, 0, 40)
+	if RGAPanLeftBreaker.isClosed():
+		RGAPanLeftBreaker.open()
+		RGA.Offset = clampi(RGA.Offset - 1, 0, 40)
+	
+	if RGAHoldButton.isClosed() and not RGA.hold:
+		RGA.hold = true
+	elif RGARunButton.isClosed() and RGA.hold:
+		RGA.hold = false
+	if RGA.hold:
+		RGARunButton.open()
+		RGAHoldButton.close()
+	else:
+		RGARunButton.close()
+		RGAHoldButton.open()
+	
 	# Stepping
 	Annunciators.step(dt)
 	RPS.step(dt)
@@ -1003,3 +1044,4 @@ func onSingleplayerPhysicsProcess(dt) -> void:
 	TerraTokamak.step(dt)
 	PrimaryHeatLoop.step(dt)
 	PreheatingHeatLoop.step(dt)
+	RGA.step(dt)

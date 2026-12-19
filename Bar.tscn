@@ -202,13 +202,13 @@ color = Color(0.20392157, 0.20392157, 0.20392157, 1)
 offset_top = 496.0
 offset_right = 32.0
 offset_bottom = 517.0
-color = Color(0.20392157, 0.20392157, 0.20392157, 1)
+color = Color(1, 0, 0, 1)
 
 [node name="1" type="ColorRect" parent="Bar/SubViewport" unique_id=630927607]
 offset_top = 524.0
 offset_right = 32.0
 offset_bottom = 545.0
-color = Color(0.20392157, 0.20392157, 0.20392157, 1)
+color = Color(1, 0, 0, 1)
 
 [node name="Cube_001" type="MeshInstance3D" parent="." unique_id=1177731441]
 transform = Transform3D(0.05064523, 0, 0, 0, 0.05064523, 0, 0, 0, 0.05064523, -0.001000002, -0.010000001, 0.42)

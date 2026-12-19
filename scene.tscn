@@ -55,6 +55,7 @@
 [ext_resource type="PackedScene" uid="uid://b2a2d3wjif4ni" path="res://FD_pages/cond.tscn" id="37_8cdvh"]
 [ext_resource type="PackedScene" uid="uid://c6pnenbud22wb" path="res://FD_pages/prim2.tscn" id="38_52eb8"]
 [ext_resource type="PackedScene" uid="uid://h4pq2pgqqyw2" path="res://valvesymbol.tscn" id="41_jrtx1"]
+[ext_resource type="PackedScene" uid="uid://cu7briwhg7owp" path="res://FD_pages/rg2.tscn" id="51_ee5iq"]
 [ext_resource type="ArrayOccluder3D" uid="uid://drgow6cg53ni7" path="res://occluders/plant_shell.occ" id="plant_shell_occ"]
 [ext_resource type="Shader" uid="uid://u4bgdppbif02" path="res://plasma.gdshader" id="plasma_shader"]
 
@@ -6004,8 +6005,8 @@ ACTIVE"
 vertical_alignment = 0
 
 [node name="T_CenterLeft_singlepilotlamp5" parent="ControlRoom/Turbine" unique_id=1193156759 instance=ExtResource("20_wncyr")]
-transform = Transform3D(-0.3425599, 0.0871616, -0.935444, 0.23193601, 0.97271425, 0.005699275, 0.9104165, -0.21501082, -0.353429, -2.441803, 0.09113407, -0.60920715)
-condition = "MainTurbine.canSync()"
+transform = Transform3D(-0.3425599, 0.0871616, -0.935444, 0.23193601, 0.97271425, 0.005699275, 0.9104165, -0.21501082, -0.353429, -2.556561, 0.11987472, -0.525704)
+condition = "not MainTurbine.canSync()"
 
 [node name="Label2" type="CSGBox3D" parent="ControlRoom/Turbine/T_CenterLeft_singlepilotlamp5" unique_id=1414736868]
 transform = Transform3D(-2.98023e-08, -1.49012e-08, 1, 0, 1, 0, -1, -1.49012e-08, 5.96046e-08, 0.017662, -0.0016098, -0.000352859)
@@ -6017,7 +6018,7 @@ transform = Transform3D(-0.032, 4.83187e-09, 2.11208e-16, 0, -1.39876e-09, 0.032
 modulate = Color(0, 0, 0, 1)
 outline_modulate = Color(0, 0, 0, 0)
 text = "GENERATOR SYNC
-PERMIT"
+INTERLOCK"
 vertical_alignment = 0
 
 [node name="Label3" type="CSGBox3D" parent="ControlRoom/Turbine" unique_id=489072925]
@@ -6239,6 +6240,276 @@ horizontal_alignment = 0
 [node name="pilotlamp" parent="ControlRoom/Plasma/16mm_pushbutton17" unique_id=1734829428 instance=ExtResource("18_iss77")]
 transform = Transform3D(-2.98023e-08, 0, -1, 0, 1, 1.49012e-08, 1, -7.45058e-09, -5.96046e-08, 0.0149994, 0.0062027, 1.90735e-06)
 condition = "NeutralBeamD.energized()"
+
+[node name="16mm_pushbutton21" parent="ControlRoom/Plasma" unique_id=1427436941 instance=ExtResource("11_fy5k1")]
+transform = Transform3D(5.0246716e-05, -1.2032688e-05, -0.99999917, 0.23154302, 0.972825, -2.663798e-09, 0.97282434, -0.23154272, 5.173683e-05, -41.326427, 8.613765, -45.609512)
+breakerName = "FilamentBreaker"
+equipmentTag = "Ion Filament Breaker"
+description = "In the CLOSED position, allows power to be fed from Bus A to the Residual Gas Analyzer "
+
+[node name="Label2" type="CSGBox3D" parent="ControlRoom/Plasma/16mm_pushbutton21" unique_id=1657462753]
+transform = Transform3D(-2.98023e-08, -2.98023e-08, 1, -1.49012e-08, 1, -1.49012e-08, -1, -1.49012e-08, 5.96046e-08, 0.0326582, 0.000501633, -0.000205993)
+size = Vector3(0.065, 0.001, 0.015)
+material = SubResource("StandardMaterial3D_xlvrw")
+
+[node name="Label3D" type="Label3D" parent="ControlRoom/Plasma/16mm_pushbutton21/Label2" unique_id=1986042890]
+transform = Transform3D(-0.032, 4.83187e-09, 2.11208e-16, 0, -1.39876e-09, 0.032, 4.83187e-09, 0.032, 1.39876e-09, 1.15965e-09, 0.00104, 0.00768)
+modulate = Color(0, 0, 0, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "ION FILAMENT
+BREAKER"
+vertical_alignment = 0
+
+[node name="Label3D2" type="Label3D" parent="ControlRoom/Plasma/16mm_pushbutton21/Label2" unique_id=319520657]
+transform = Transform3D(-0.022, 3.32191e-09, 1.45205e-16, 0, -9.61651e-10, 0.022, 3.32191e-09, 0.022, 9.61651e-10, 0.0312968, 0.00104, -0.00414001)
+modulate = Color(0, 0, 0, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "CB-900"
+horizontal_alignment = 0
+
+[node name="pilotlamp" parent="ControlRoom/Plasma/16mm_pushbutton21" unique_id=1871092707 instance=ExtResource("18_iss77")]
+transform = Transform3D(-2.98023e-08, 0, -1, 0, 1, 1.49012e-08, 1, -7.45058e-09, -5.96046e-08, 0.0149994, 0.0062027, 1.90735e-06)
+condition = "FilamentBreaker.isClosed() and not RGA.interlock"
+
+[node name="T_CenterLeft_valvecontrol3" parent="ControlRoom/Plasma" unique_id=1190550075 instance=ExtResource("17_iss77")]
+transform = Transform3D(5.024671e-05, -1.2032687e-05, -0.99999917, 0.23154299, 0.97282493, -2.663798e-09, 0.9728242, -0.2315427, 5.173683e-05, -41.256428, 8.613765, -45.609516)
+breakerName = "RGAIsolValve"
+equipmentTag = "RGA Isolation Valve"
+description = "Isolates the Residual Gas Analyzer intake from the Tokamak"
+
+[node name="Label2" type="CSGBox3D" parent="ControlRoom/Plasma/T_CenterLeft_valvecontrol3" unique_id=859464075]
+transform = Transform3D(-2.98023e-08, -2.98023e-08, 1, -1.49012e-08, 1, -1.49012e-08, -1, -1.49012e-08, 5.96046e-08, 0.0326576, 0.000501633, -0.000205994)
+size = Vector3(0.065, 0.001, 0.015)
+material = SubResource("StandardMaterial3D_xlvrw")
+
+[node name="Label3D" type="Label3D" parent="ControlRoom/Plasma/T_CenterLeft_valvecontrol3/Label2" unique_id=1507677138]
+transform = Transform3D(-0.032, 4.83187e-09, 2.11208e-16, 0, -1.39876e-09, 0.032, 4.83187e-09, 0.032, 1.39876e-09, 1.15965e-09, 0.00104, 0.00768)
+modulate = Color(0, 0, 0, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "ISOLATION
+VALVE"
+vertical_alignment = 0
+
+[node name="Label3D2" type="Label3D" parent="ControlRoom/Plasma/T_CenterLeft_valvecontrol3/Label2" unique_id=2053308610]
+transform = Transform3D(-0.022, 3.32191e-09, 1.45205e-16, 0, -9.61651e-10, 0.022, 3.32191e-09, 0.022, 9.61651e-10, 0.0312968, 0.00104, -0.00414001)
+modulate = Color(0, 0, 0, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "V-900"
+horizontal_alignment = 0
+
+[node name="pilotlamp" parent="ControlRoom/Plasma/T_CenterLeft_valvecontrol3" unique_id=1212646912 instance=ExtResource("18_iss77")]
+transform = Transform3D(-2.98023e-08, 0, -1, 0, 1, 1.49012e-08, 1, -7.45058e-09, -5.96046e-08, 0.0149994, 0.00388336, 1.90735e-06)
+floatCondition = "RGAIsolValve.getPosition()"
+
+[node name="16mm_pushbutton22" parent="ControlRoom/Plasma" unique_id=692425810 instance=ExtResource("11_fy5k1")]
+transform = Transform3D(5.0246716e-05, -1.2032688e-05, -0.99999917, 0.23154302, 0.972825, -2.663798e-09, 0.97282434, -0.23154272, 5.173683e-05, -41.246433, 8.591768, -45.70193)
+breakerName = "RGARunButton"
+equipmentTag = "Mass Sweep Run"
+description = "Allows the graph to update"
+
+[node name="Label2" type="CSGBox3D" parent="ControlRoom/Plasma/16mm_pushbutton22" unique_id=315052120]
+transform = Transform3D(-2.98023e-08, -2.98023e-08, 1, -1.49012e-08, 1, -1.49012e-08, -1, -1.49012e-08, 5.96046e-08, 0.0176582, 0.0005016334, 0.009794006)
+size = Vector3(0.065, 0.001, 0.015)
+material = SubResource("StandardMaterial3D_xlvrw")
+
+[node name="Label3D" type="Label3D" parent="ControlRoom/Plasma/16mm_pushbutton22/Label2" unique_id=624640736]
+transform = Transform3D(-0.032, 4.83187e-09, 2.11208e-16, 0, -1.39876e-09, 0.032, 4.83187e-09, 0.032, 1.39876e-09, 5.556663e-10, 0.0010400001, 0.0036799996)
+modulate = Color(0, 0, 0, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "MASS SWEEP"
+vertical_alignment = 0
+
+[node name="Label3" type="CSGBox3D" parent="ControlRoom/Plasma/16mm_pushbutton22" unique_id=235487314]
+transform = Transform3D(-4.371138e-08, 0, 1, 0, 0.99999976, 0, -0.9999998, 0, -4.371139e-08, -0.012008667, 0, 0)
+size = Vector3(0.014, 0.001, 0.0050000004)
+material = SubResource("StandardMaterial3D_xlvrw")
+
+[node name="Label3D" type="Label3D" parent="ControlRoom/Plasma/16mm_pushbutton22/Label3" unique_id=2052853346]
+transform = Transform3D(-0.032, 4.83187e-09, 2.11208e-16, 0, -1.39876e-09, 0.032, 4.83187e-09, 0.032, 1.39876e-09, 5.846575e-10, 0.0010400001, 0.0038719994)
+modulate = Color(0, 0, 0, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "RUN"
+vertical_alignment = 0
+
+[node name="16mm_pushbutton23" parent="ControlRoom/Plasma" unique_id=86879336 instance=ExtResource("11_fy5k1")]
+transform = Transform3D(5.0246716e-05, -1.2032688e-05, -0.99999917, 0.23154302, 0.972825, -2.663798e-09, 0.97282434, -0.23154272, 5.173683e-05, -41.266434, 8.591768, -45.70193)
+breakerName = "RGAHoldButton"
+equipmentTag = "Mass Sweep Hold"
+description = "Inhibits the graph from updating"
+
+[node name="Label2" type="CSGBox3D" parent="ControlRoom/Plasma/16mm_pushbutton23" unique_id=2121460332]
+transform = Transform3D(-4.371138e-08, 0, 1, 0, 0.99999976, 0, -0.9999998, 0, -4.371139e-08, -0.012008667, 0, 0)
+size = Vector3(0.014, 0.001, 0.0050000004)
+material = SubResource("StandardMaterial3D_xlvrw")
+
+[node name="Label3D" type="Label3D" parent="ControlRoom/Plasma/16mm_pushbutton23/Label2" unique_id=972555622]
+transform = Transform3D(-0.032, 4.83187e-09, 2.11208e-16, 0, -1.39876e-09, 0.032, 4.83187e-09, 0.032, 1.39876e-09, 5.846575e-10, 0.0010400001, 0.0038719994)
+modulate = Color(0, 0, 0, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "HOLD"
+vertical_alignment = 0
+
+[node name="16mm_pushbutton26" parent="ControlRoom/Plasma" unique_id=333311729 instance=ExtResource("11_fy5k1")]
+transform = Transform3D(5.0246716e-05, -1.2032688e-05, -0.99999917, 0.23154302, 0.972825, -2.663798e-09, 0.97282434, -0.23154272, 5.173683e-05, -41.24643, 8.602188, -45.658154)
+breakerName = "NeutralBeamDBreaker"
+equipmentTag = "Trend View Run"
+description = "Allows the graph to update"
+
+[node name="Label2" type="CSGBox3D" parent="ControlRoom/Plasma/16mm_pushbutton26" unique_id=181300445]
+transform = Transform3D(-2.98023e-08, -2.98023e-08, 1, -1.49012e-08, 1, -1.49012e-08, -1, -1.49012e-08, 5.96046e-08, 0.0176582, 0.0005016334, 0.009794006)
+size = Vector3(0.065, 0.001, 0.015)
+material = SubResource("StandardMaterial3D_xlvrw")
+
+[node name="Label3D" type="Label3D" parent="ControlRoom/Plasma/16mm_pushbutton26/Label2" unique_id=2108350195]
+transform = Transform3D(-0.032, 4.83187e-09, 2.11208e-16, 0, -1.39876e-09, 0.032, 4.83187e-09, 0.032, 1.39876e-09, 5.556663e-10, 0.0010400001, 0.0036799996)
+modulate = Color(0, 0, 0, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "TREND VIEW"
+vertical_alignment = 0
+
+[node name="Label3" type="CSGBox3D" parent="ControlRoom/Plasma/16mm_pushbutton26" unique_id=1110415661]
+transform = Transform3D(-4.371138e-08, 0, 1, 0, 0.99999976, 0, -0.9999998, 0, -4.371139e-08, -0.012008667, 0, 0)
+size = Vector3(0.014, 0.001, 0.0050000004)
+material = SubResource("StandardMaterial3D_xlvrw")
+
+[node name="Label3D" type="Label3D" parent="ControlRoom/Plasma/16mm_pushbutton26/Label3" unique_id=141891712]
+transform = Transform3D(-0.032, 4.83187e-09, 2.11208e-16, 0, -1.39876e-09, 0.032, 4.83187e-09, 0.032, 1.39876e-09, 5.846575e-10, 0.0010400001, 0.0038719994)
+modulate = Color(0, 0, 0, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "RUN"
+vertical_alignment = 0
+
+[node name="16mm_pushbutton27" parent="ControlRoom/Plasma" unique_id=728162538 instance=ExtResource("11_fy5k1")]
+transform = Transform3D(5.0246716e-05, -1.2032688e-05, -0.99999917, 0.23154302, 0.972825, -2.663798e-09, 0.97282434, -0.23154272, 5.173683e-05, -41.26643, 8.602188, -45.658154)
+breakerName = "NeutralBeamDBreaker"
+equipmentTag = "Trend View Hold"
+description = "Inhibits the graph from updating"
+
+[node name="Label2" type="CSGBox3D" parent="ControlRoom/Plasma/16mm_pushbutton27" unique_id=835200028]
+transform = Transform3D(-4.371138e-08, 0, 1, 0, 0.99999976, 0, -0.9999998, 0, -4.371139e-08, -0.012008667, 0, 0)
+size = Vector3(0.014, 0.001, 0.0050000004)
+material = SubResource("StandardMaterial3D_xlvrw")
+
+[node name="Label3D" type="Label3D" parent="ControlRoom/Plasma/16mm_pushbutton27/Label2" unique_id=379182116]
+transform = Transform3D(-0.032, 4.83187e-09, 2.11208e-16, 0, -1.39876e-09, 0.032, 4.83187e-09, 0.032, 1.39876e-09, 5.846575e-10, 0.0010400001, 0.0038719994)
+modulate = Color(0, 0, 0, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "HOLD"
+vertical_alignment = 0
+
+[node name="16mm_pushbutton24" parent="ControlRoom/Plasma" unique_id=1230874224 instance=ExtResource("11_fy5k1")]
+transform = Transform3D(5.0246716e-05, -1.2032688e-05, -0.99999917, 0.23154302, 0.972825, -2.663798e-09, 0.97282434, -0.23154272, 5.173683e-05, -41.316433, 8.591768, -45.701927)
+breakerName = "RGAPanLeftBreaker"
+equipmentTag = "Mass Sweep Pan Left"
+description = "Pans the Mass Sweep graph left"
+
+[node name="Label2" type="CSGBox3D" parent="ControlRoom/Plasma/16mm_pushbutton24" unique_id=514386554]
+transform = Transform3D(-2.98023e-08, -2.98023e-08, 1, -1.49012e-08, 1, -1.49012e-08, -1, -1.49012e-08, 5.96046e-08, 0.0176582, 0.0005016334, 0.009794006)
+size = Vector3(0.065, 0.001, 0.015)
+material = SubResource("StandardMaterial3D_xlvrw")
+
+[node name="Label3D" type="Label3D" parent="ControlRoom/Plasma/16mm_pushbutton24/Label2" unique_id=1669749160]
+transform = Transform3D(-0.032, 4.83187e-09, 2.11208e-16, 0, -1.39876e-09, 0.032, 4.83187e-09, 0.032, 1.39876e-09, 5.556663e-10, 0.0010400001, 0.0036799996)
+modulate = Color(0, 0, 0, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "MASS PAN"
+vertical_alignment = 0
+
+[node name="Label3" type="CSGBox3D" parent="ControlRoom/Plasma/16mm_pushbutton24" unique_id=985458136]
+transform = Transform3D(-4.371138e-08, 0, 1, 0, 0.99999976, 0, -0.9999998, 0, -4.371139e-08, -0.012008667, 0, 0)
+size = Vector3(0.014, 0.001, 0.0050000004)
+material = SubResource("StandardMaterial3D_xlvrw")
+
+[node name="Label3D" type="Label3D" parent="ControlRoom/Plasma/16mm_pushbutton24/Label3" unique_id=1449405656]
+transform = Transform3D(-0.032, 4.83187e-09, 2.11208e-16, 0, -1.39876e-09, 0.032, 4.83187e-09, 0.032, 1.39876e-09, 5.846575e-10, 0.0010400001, 0.0038719994)
+modulate = Color(0, 0, 0, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "L"
+vertical_alignment = 0
+
+[node name="16mm_pushbutton25" parent="ControlRoom/Plasma" unique_id=77162580 instance=ExtResource("11_fy5k1")]
+transform = Transform3D(5.0246716e-05, -1.2032688e-05, -0.99999917, 0.23154302, 0.972825, -2.663798e-09, 0.97282434, -0.23154272, 5.173683e-05, -41.336433, 8.591768, -45.701927)
+breakerName = "RGAPanRightBreaker"
+equipmentTag = "Mass Sweep Pan Right"
+description = "Pans the Mass Sweep graph right"
+
+[node name="Label2" type="CSGBox3D" parent="ControlRoom/Plasma/16mm_pushbutton25" unique_id=1870790300]
+transform = Transform3D(-4.371138e-08, 0, 1, 0, 0.99999976, 0, -0.9999998, 0, -4.371139e-08, -0.012008667, 0, 0)
+size = Vector3(0.014, 0.001, 0.0050000004)
+material = SubResource("StandardMaterial3D_xlvrw")
+
+[node name="Label3D" type="Label3D" parent="ControlRoom/Plasma/16mm_pushbutton25/Label2" unique_id=1804736459]
+transform = Transform3D(-0.032, 4.83187e-09, 2.11208e-16, 0, -1.39876e-09, 0.032, 4.83187e-09, 0.032, 1.39876e-09, 5.846575e-10, 0.0010400001, 0.0038719994)
+modulate = Color(0, 0, 0, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "R"
+vertical_alignment = 0
+
+[node name="Label2" type="CSGBox3D" parent="ControlRoom/Plasma" unique_id=1985802598]
+transform = Transform3D(0.99999917, -1.2017788e-05, 5.018711e-05, -1.8732976e-08, 0.972825, 0.231543, -5.1762374e-05, -0.23154275, 0.97282434, -41.396225, 8.596345, -45.68486)
+size = Vector3(0.065, 0.001, 0.015)
+material = SubResource("StandardMaterial3D_xlvrw")
+
+[node name="Label3D" type="Label3D" parent="ControlRoom/Plasma/Label2" unique_id=1258298423]
+transform = Transform3D(-0.032, 4.83187e-09, 2.11208e-16, 0, -1.39876e-09, 0.032, 4.83187e-09, 0.032, 1.39876e-09, 5.556663e-10, 0.0010400001, 0.0036799996)
+modulate = Color(0, 0, 0, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "MASS CURSOR"
+vertical_alignment = 0
+
+[node name="16mm_pushbutton28" parent="ControlRoom/Plasma" unique_id=695736240 instance=ExtResource("11_fy5k1")]
+transform = Transform3D(5.0246716e-05, -1.2032688e-05, -0.99999917, 0.23154302, 0.972825, -2.663798e-09, 0.97282434, -0.23154272, 5.173683e-05, -41.39643, 8.591768, -45.701923)
+breakerName = "NeutralBeamDBreaker"
+equipmentTag = "Mass Sweep Cursor Left"
+description = "Moves the cursor left on the Mass Sweep graph"
+
+[node name="Label3" type="CSGBox3D" parent="ControlRoom/Plasma/16mm_pushbutton28" unique_id=1101046496]
+transform = Transform3D(-4.371138e-08, 0, 1, 0, 0.99999976, 0, -0.9999998, 0, -4.371139e-08, -0.012008667, 0, 0)
+size = Vector3(0.014, 0.001, 0.0050000004)
+material = SubResource("StandardMaterial3D_xlvrw")
+
+[node name="Label3D" type="Label3D" parent="ControlRoom/Plasma/16mm_pushbutton28/Label3" unique_id=2020728880]
+transform = Transform3D(-0.032, 4.83187e-09, 2.11208e-16, 0, -1.39876e-09, 0.032, 4.83187e-09, 0.032, 1.39876e-09, 5.846575e-10, 0.0010400001, 0.0038719994)
+modulate = Color(0, 0, 0, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "L"
+vertical_alignment = 0
+
+[node name="16mm_pushbutton30" parent="ControlRoom/Plasma" unique_id=717506094 instance=ExtResource("11_fy5k1")]
+transform = Transform3D(5.0246716e-05, -1.2032688e-05, -0.99999917, 0.23154302, 0.972825, -2.663798e-09, 0.97282434, -0.23154272, 5.173683e-05, -41.37643, 8.591768, -45.701923)
+breakerName = "NeutralBeamDBreaker"
+equipmentTag = "Mass Sweep Cursor Enable"
+description = "Toggles cursor visibility on the Mass Sweep graph"
+
+[node name="Label3" type="CSGBox3D" parent="ControlRoom/Plasma/16mm_pushbutton30" unique_id=540727315]
+transform = Transform3D(-4.371138e-08, 0, 1, 0, 0.99999976, 0, -0.9999998, 0, -4.371139e-08, -0.012008667, 0, 0)
+size = Vector3(0.014, 0.001, 0.0050000004)
+material = SubResource("StandardMaterial3D_xlvrw")
+
+[node name="Label3D" type="Label3D" parent="ControlRoom/Plasma/16mm_pushbutton30/Label3" unique_id=427011540]
+transform = Transform3D(-0.032, 4.83187e-09, 2.11208e-16, 0, -1.39876e-09, 0.032, 4.83187e-09, 0.032, 1.39876e-09, 5.846575e-10, 0.0010400001, 0.0038719994)
+modulate = Color(0, 0, 0, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "ENA"
+vertical_alignment = 0
+
+[node name="16mm_pushbutton29" parent="ControlRoom/Plasma" unique_id=427178013 instance=ExtResource("11_fy5k1")]
+transform = Transform3D(5.0246716e-05, -1.2032688e-05, -0.99999917, 0.23154302, 0.972825, -2.663798e-09, 0.97282434, -0.23154272, 5.173683e-05, -41.41643, 8.591768, -45.701923)
+breakerName = "NeutralBeamDBreaker"
+equipmentTag = "Mass Sweep Cursor Right"
+description = "Moves the cursor right on the Mass Sweep graph"
+
+[node name="Label2" type="CSGBox3D" parent="ControlRoom/Plasma/16mm_pushbutton29" unique_id=1118610343]
+transform = Transform3D(-4.371138e-08, 0, 1, 0, 0.99999976, 0, -0.9999998, 0, -4.371139e-08, -0.012008667, 0, 0)
+size = Vector3(0.014, 0.001, 0.0050000004)
+material = SubResource("StandardMaterial3D_xlvrw")
+
+[node name="Label3D" type="Label3D" parent="ControlRoom/Plasma/16mm_pushbutton29/Label2" unique_id=505422348]
+transform = Transform3D(-0.032, 4.83187e-09, 2.11208e-16, 0, -1.39876e-09, 0.032, 4.83187e-09, 0.032, 1.39876e-09, 5.846575e-10, 0.0010400001, 0.0038719994)
+modulate = Color(0, 0, 0, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "R"
+vertical_alignment = 0
 
 [node name="16mm_pushbutton20" parent="ControlRoom/Plasma" unique_id=1642964197 instance=ExtResource("11_fy5k1")]
 transform = Transform3D(5.0246716e-05, -1.2032688e-05, -0.99999917, 0.23154302, 0.972825, -2.663798e-09, 0.97282434, -0.23154272, 5.173683e-05, -41.062416, 8.638077, -45.50737)
@@ -6490,6 +6761,56 @@ outline_modulate = Color(0, 0, 0, 0)
 text = "FD-PLV"
 horizontal_alignment = 0
 
+[node name="FD10" parent="ControlRoom/Plasma" unique_id=356381994 instance=ExtResource("12_akxrc")]
+transform = Transform3D(0.9999999, -4.887581e-05, 2.0802021e-05, 1.7986446e-08, 0.390877, 0.92044294, -5.364418e-05, -0.9204423, 0.39087784, -41.31674, 8.9842, -45.27559)
+page = ExtResource("26_yjo7n")
+updateEvery = 0.25
+
+[node name="Label2" type="CSGBox3D" parent="ControlRoom/Plasma/FD10" unique_id=204879373]
+transform = Transform3D(1, -1.19209e-07, 3.42727e-07, 0, 0.999999, 0, 0, -2.98023e-07, 1, 7.62768e-06, 0.0254707, -0.0950002)
+size = Vector3(0.1, 0.001, 0.015)
+material = SubResource("StandardMaterial3D_xlvrw")
+
+[node name="Label3D" type="Label3D" parent="ControlRoom/Plasma/FD10/Label2" unique_id=914907780]
+transform = Transform3D(-0.032, 4.83187e-09, 2.11208e-16, 0, -1.39876e-09, 0.032, 4.83187e-09, 0.032, 1.39876e-09, 1.15965e-09, 0.00104, 0.00768)
+modulate = Color(0, 0, 0, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "RESIEDUAL GAS ANALYZER
+TREND VIEW"
+vertical_alignment = 0
+
+[node name="Label3D2" type="Label3D" parent="ControlRoom/Plasma/FD10/Label2" unique_id=1748249143]
+transform = Transform3D(-0.022, 3.32191e-09, 1.45205e-16, 0, -9.61651e-10, 0.022, 3.32191e-09, 0.022, 9.61651e-10, 0.0486768, 0.00104, -0.00414001)
+modulate = Color(0, 0, 0, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "VDU-RG1"
+horizontal_alignment = 0
+
+[node name="FD11" parent="ControlRoom/Plasma" unique_id=1854220081 instance=ExtResource("12_akxrc")]
+transform = Transform3D(0.9999999, -4.887581e-05, 2.0802021e-05, 1.7986446e-08, 0.390877, 0.92044294, -5.364418e-05, -0.9204423, 0.39087784, -41.316742, 8.772497, -45.36549)
+page = ExtResource("51_ee5iq")
+updateEvery = 0.25
+
+[node name="Label2" type="CSGBox3D" parent="ControlRoom/Plasma/FD11" unique_id=13470197]
+transform = Transform3D(1, -1.19209e-07, 3.42727e-07, 0, 0.999999, 0, 0, -2.98023e-07, 1, 7.62768e-06, 0.0254707, -0.0950002)
+size = Vector3(0.1, 0.001, 0.015)
+material = SubResource("StandardMaterial3D_xlvrw")
+
+[node name="Label3D" type="Label3D" parent="ControlRoom/Plasma/FD11/Label2" unique_id=414046197]
+transform = Transform3D(-0.032, 4.83187e-09, 2.11208e-16, 0, -1.39876e-09, 0.032, 4.83187e-09, 0.032, 1.39876e-09, 1.15965e-09, 0.00104, 0.00768)
+modulate = Color(0, 0, 0, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "RESIDUAL GAS ANALYZER
+MASS SWEEP"
+vertical_alignment = 0
+
+[node name="Label3D2" type="Label3D" parent="ControlRoom/Plasma/FD11/Label2" unique_id=1987667501]
+transform = Transform3D(-0.022, 3.32191e-09, 1.45205e-16, 0, -9.61651e-10, 0.022, 3.32191e-09, 0.022, 9.61651e-10, 0.0486768, 0.00104, -0.00414001)
+modulate = Color(0, 0, 0, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "VDU-RG2"
+horizontal_alignment = 0
+
 [node name="singlepilotlamp7" parent="ControlRoom/Plasma" unique_id=795116692 instance=ExtResource("20_wncyr")]
 transform = Transform3D(5.0246716e-05, -1.2032688e-05, -1.0000001, 0.231543, 0.972825, -7.9316935e-09, 0.97282434, -0.23154274, 5.1379204e-05, -40.912506, 8.6040325, -45.659565)
 condition = "not max(ReactorCoolantPumpA.getRpm(), ReactorCoolantPumpB.getRpm()) > 0.9 * ReactorCoolantPumpA.getRatedRpm() or not max(DivertorPreheatPumpA.getRpm(), DivertorPreheatPumpB.getRpm()) > 0.9 * DivertorPreheatPumpB.getRatedRpm()"
@@ -6521,6 +6842,23 @@ transform = Transform3D(-0.032, 4.83187e-09, 2.11208e-16, 0, -1.39876e-09, 0.032
 modulate = Color(0, 0, 0, 1)
 outline_modulate = Color(0, 0, 0, 0)
 text = "NEUTRAL BEAM
+INTERLOCK"
+vertical_alignment = 0
+
+[node name="singlepilotlamp9" parent="ControlRoom/Plasma" unique_id=1967183773 instance=ExtResource("20_wncyr")]
+transform = Transform3D(5.0246716e-05, -1.2032688e-05, -1.0000001, 0.231543, 0.972825, -7.9316935e-09, 0.97282434, -0.23154274, 5.1379204e-05, -41.326508, 8.627188, -45.562267)
+condition = "RGA.interlock"
+
+[node name="Label2" type="CSGBox3D" parent="ControlRoom/Plasma/singlepilotlamp9" unique_id=1235199823]
+transform = Transform3D(-2.98023e-08, -1.49012e-08, 1, 0, 1, 0, -1, -1.49012e-08, 5.96046e-08, 0.017662, -0.0016098, -0.000352859)
+size = Vector3(0.065, 0.001, 0.015)
+material = SubResource("StandardMaterial3D_xlvrw")
+
+[node name="Label3D" type="Label3D" parent="ControlRoom/Plasma/singlepilotlamp9/Label2" unique_id=1164920407]
+transform = Transform3D(-0.032, 4.83187e-09, 2.11208e-16, 0, -1.39876e-09, 0.032, 4.83187e-09, 0.032, 1.39876e-09, 1.15965e-09, 0.00104, 0.00768)
+modulate = Color(0, 0, 0, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "ION FILAMENT
 INTERLOCK"
 vertical_alignment = 0
 
@@ -6735,7 +7073,7 @@ condition = "BusD.getVoltage() < 0.95 * BusD.getNominalVoltage()"
 litColor = Color(0.901961, 0.180392, 0.247059, 1)
 
 [node name="Controls" parent="ControlRoom/AnnunciatorRight" unique_id=19326444 instance=ExtResource("11_5c1cw")]
-transform = Transform3D(0.935425, 0.0818558, -0.343916, -7.45058e-09, 0.972824, 0.231543, 0.353523, -0.216591, 0.910005, 0.883678, -2.99398, -4.22912)
+transform = Transform3D(0.935425, 0.0818558, -0.343916, -7.45058e-09, 0.972824, 0.231543, 0.353523, -0.216591, 0.910005, 1.3158443, -2.99398, -4.065792)
 
 [node name="annunciator_half_height" parent="ControlRoom/AnnunciatorRight" unique_id=1670706601 instance=ExtResource("15_8hm71")]
 transform = Transform3D(-0.934356, 0.3280129, -0.13923757, 0, -0.3907411, -0.9205005, -0.35634226, -0.86007434, 0.3650913, -0.040958405, -0.108922005, -0.72418594)

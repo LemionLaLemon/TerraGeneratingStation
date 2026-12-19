@@ -1,0 +1,1128 @@
+[gd_scene format=3 uid="uid://cu7briwhg7owp"]
+
+[ext_resource type="Script" uid="uid://du1i8vrdghanp" path="res://FD_pages/rg2.gd" id="1_40wnl"]
+[ext_resource type="Texture2D" uid="uid://dthpn8m7ohgn4" path="res://imported/FD-RG2.svg" id="2_40wnl"]
+[ext_resource type="FontFile" uid="uid://dh04hvxxdo5mk" path="res://external/VCR_OSD_MONO_1.001.ttf" id="3_vgydu"]
+[ext_resource type="Script" uid="uid://be35edo75vck4" path="res://FD_pages/element_bar.gd" id="8_il8ev"]
+
+[node name="Rg2" type="Control" unique_id=2039524964]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_40wnl")
+
+[node name="Background" type="TextureRect" parent="." unique_id=609474308]
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 480.0
+texture = ExtResource("2_40wnl")
+
+[node name="RUN" type="ColorRect" parent="." unique_id=1276043856]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 60.0
+offset_bottom = 20.0
+color = Color(1, 0, 0, 1)
+
+[node name="Label" type="Label" parent="RUN" unique_id=1076278484]
+custom_maximum_size = Vector2(60, 20)
+layout_mode = 0
+offset_top = 1.0
+offset_right = 60.0
+offset_bottom = 20.0
+theme_override_fonts/font = ExtResource("3_vgydu")
+theme_override_font_sizes/font_size = 20
+text = "RUN"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="REC" type="ColorRect" parent="." unique_id=860620005]
+layout_mode = 0
+offset_left = 60.0
+offset_top = 1.0
+offset_right = 120.0
+offset_bottom = 20.0
+color = Color(0, 1, 0, 1)
+
+[node name="Label" type="Label" parent="REC" unique_id=430021550]
+custom_maximum_size = Vector2(60, 20)
+layout_mode = 0
+offset_right = 60.0
+offset_bottom = 20.0
+theme_override_fonts/font = ExtResource("3_vgydu")
+theme_override_font_sizes/font_size = 20
+text = "REC"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="." unique_id=1779580455]
+custom_maximum_size = Vector2(60, 20)
+layout_mode = 0
+offset_left = 60.0
+offset_top = 20.0
+offset_right = 120.0
+offset_bottom = 39.0
+theme_override_fonts/font = ExtResource("3_vgydu")
+theme_override_font_sizes/font_size = 20
+text = "0.25s"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ACK" type="ColorRect" parent="." unique_id=302000341]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 20.0
+offset_right = 60.0
+offset_bottom = 39.0
+color = Color(0, 0, 0, 1)
+
+[node name="Label" type="Label" parent="ACK" unique_id=561538806]
+custom_maximum_size = Vector2(60, 20)
+layout_mode = 0
+offset_right = 60.0
+offset_bottom = 20.0
+theme_override_fonts/font = ExtResource("3_vgydu")
+theme_override_font_sizes/font_size = 20
+text = "ACK"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Graph" type="HBoxContainer" parent="." unique_id=1033757867]
+layout_mode = 0
+offset_left = 86.0
+offset_top = 75.0
+offset_right = 617.0
+offset_bottom = 413.0
+theme_override_constants/separation = 4
+
+[node name="1" type="ColorRect" parent="Graph" unique_id=1639150415]
+custom_minimum_size = Vector2(5, 0)
+custom_maximum_size = Vector2(5, 338)
+layout_mode = 2
+color = Color(0, 1, 0, 1)
+script = ExtResource("8_il8ev")
+log_scale = true
+
+[node name="2" type="ColorRect" parent="Graph" unique_id=700433828]
+custom_minimum_size = Vector2(5, 338)
+custom_maximum_size = Vector2(5, 338)
+layout_mode = 2
+color = Color(0, 1, 0, 1)
+script = ExtResource("8_il8ev")
+log_scale = true
+
+[node name="3" type="ColorRect" parent="Graph" unique_id=791741519]
+custom_minimum_size = Vector2(5, 338)
+custom_maximum_size = Vector2(5, 338)
+layout_mode = 2
+color = Color(0, 1, 0, 1)
+script = ExtResource("8_il8ev")
+log_scale = true
+
+[node name="4" type="ColorRect" parent="Graph" unique_id=2083495280]
+custom_minimum_size = Vector2(5, 338)
+custom_maximum_size = Vector2(5, 338)
+layout_mode = 2
+color = Color(0, 1, 0, 1)
+script = ExtResource("8_il8ev")
+log_scale = true
+
+[node name="5" type="ColorRect" parent="Graph" unique_id=109875181]
+custom_minimum_size = Vector2(5, 338)
+custom_maximum_size = Vector2(5, 338)
+layout_mode = 2
+color = Color(0, 1, 0, 1)
+script = ExtResource("8_il8ev")
+log_scale = true
+
+[node name="6" type="ColorRect" parent="Graph" unique_id=1277577641]
+custom_minimum_size = Vector2(5, 338)
+custom_maximum_size = Vector2(5, 338)
+layout_mode = 2
+color = Color(0, 1, 0, 1)
+script = ExtResource("8_il8ev")
+log_scale = true
+
+[node name="7" type="ColorRect" parent="Graph" unique_id=1357844984]
+custom_minimum_size = Vector2(5, 338)
+custom_maximum_size = Vector2(5, 338)
+layout_mode = 2
+color = Color(0, 1, 0, 1)
+script = ExtResource("8_il8ev")
+log_scale = true
+
+[node name="8" type="ColorRect" parent="Graph" unique_id=257725437]
+custom_minimum_size = Vector2(5, 338)
+custom_maximum_size = Vector2(5, 338)
+layout_mode = 2
+color = Color(0, 1, 0, 1)
+script = ExtResource("8_il8ev")
+log_scale = true
+
+[node name="9" type="ColorRect" parent="Graph" unique_id=262750544]
+custom_minimum_size = Vector2(5, 338)
+custom_maximum_size = Vector2(5, 338)
+layout_mode = 2
+color = Color(0, 1, 0, 1)
+script = ExtResource("8_il8ev")
+log_scale = true
+
+[node name="10" type="ColorRect" parent="Graph" unique_id=1410850030]
+custom_minimum_size = Vector2(5, 338)
+custom_maximum_size = Vector2(5, 338)
+layout_mode = 2
+color = Color(0, 1, 0, 1)
+script = ExtResource("8_il8ev")
+log_scale = true
+
+[node name="11" type="ColorRect" parent="Graph" unique_id=1483481033]
+custom_minimum_size = Vector2(5, 338)
+custom_maximum_size = Vector2(5, 338)
+layout_mode = 2
+color = Color(0, 1, 0, 1)
+script = ExtResource("8_il8ev")
+log_scale = true
+
+[node name="12" type="ColorRect" parent="Graph" unique_id=164025228]
+custom_minimum_size = Vector2(5, 338)
+custom_maximum_size = Vector2(5, 338)
+layout_mode = 2
+color = Color(0, 1, 0, 1)
+script = ExtResource("8_il8ev")
+log_scale = true
+
+[node name="13" type="ColorRect" parent="Graph" unique_id=1334660451]
+custom_minimum_size = Vector2(5, 338)
+custom_maximum_size = Vector2(5, 338)
+layout_mode = 2
+color = Color(0, 1, 0, 1)
+script = ExtResource("8_il8ev")
+log_scale = true
+
+[node name="14" type="ColorRect" parent="Graph" unique_id=1171606915]
+custom_minimum_size = Vector2(5, 338)
+custom_maximum_size = Vector2(5, 338)
+layout_mode = 2
+color = Color(0, 1, 0, 1)
+script = ExtResource("8_il8ev")
+log_scale = true
+
+[node name="15" type="ColorRect" parent="Graph" unique_id=1513606910]
+custom_minimum_size = Vector2(5, 338)
+custom_maximum_size = Vector2(5, 338)
+layout_mode = 2
+color = Color(0, 1, 0, 1)
+script = ExtResource("8_il8ev")
+log_scale = true
+
+[node name="16" type="ColorRect" parent="Graph" unique_id=1487374513]
+custom_minimum_size = Vector2(5, 338)
+custom_maximum_size = Vector2(5, 338)
+layout_mode = 2
+color = Color(0, 1, 0, 1)
+script = ExtResource("8_il8ev")
+log_scale = true
+
+[node name="17" type="ColorRect" parent="Graph" unique_id=404975540]
+custom_minimum_size = Vector2(5, 338)
+custom_maximum_size = Vector2(5, 338)
+layout_mode = 2
+color = Color(0, 1, 0, 1)
+script = ExtResource("8_il8ev")
+log_scale = true
+
+[node name="18" type="ColorRect" parent="Graph" unique_id=29344281]
+custom_minimum_size = Vector2(5, 338)
+custom_maximum_size = Vector2(5, 338)
+layout_mode = 2
+color = Color(0, 1, 0, 1)
+script = ExtResource("8_il8ev")
+log_scale = true
+
+[node name="19" type="ColorRect" parent="Graph" unique_id=1432686862]
+custom_minimum_size = Vector2(5, 338)
+custom_maximum_size = Vector2(5, 338)
+layout_mode = 2
+color = Color(0, 1, 0, 1)
+script = ExtResource("8_il8ev")
+log_scale = true
+
+[node name="20" type="ColorRect" parent="Graph" unique_id=1488420537]
+custom_minimum_size = Vector2(5, 338)
+custom_maximum_size = Vector2(5, 338)
+layout_mode = 2
+color = Color(0, 1, 0, 1)
+script = ExtResource("8_il8ev")
+log_scale = true
+
+[node name="21" type="ColorRect" parent="Graph" unique_id=836862323]
+custom_minimum_size = Vector2(5, 338)
+custom_maximum_size = Vector2(5, 338)
+layout_mode = 2
+color = Color(0, 1, 0, 1)
+script = ExtResource("8_il8ev")
+log_scale = true
+
+[node name="22" type="ColorRect" parent="Graph" unique_id=1256504206]
+custom_minimum_size = Vector2(5, 338)
+custom_maximum_size = Vector2(5, 338)
+layout_mode = 2
+color = Color(0, 1, 0, 1)
+script = ExtResource("8_il8ev")
+log_scale = true
+
+[node name="23" type="ColorRect" parent="Graph" unique_id=1111064531]
+custom_minimum_size = Vector2(5, 338)
+custom_maximum_size = Vector2(5, 338)
+layout_mode = 2
+color = Color(0, 1, 0, 1)
+script = ExtResource("8_il8ev")
+log_scale = true
+
+[node name="24" type="ColorRect" parent="Graph" unique_id=77146388]
+custom_minimum_size = Vector2(5, 338)
+custom_maximum_size = Vector2(5, 338)
+layout_mode = 2
+color = Color(0, 1, 0, 1)
+script = ExtResource("8_il8ev")
+log_scale = true
+
+[node name="25" type="ColorRect" parent="Graph" unique_id=1994422355]
+custom_minimum_size = Vector2(5, 338)
+custom_maximum_size = Vector2(5, 338)
+layout_mode = 2
+color = Color(0, 1, 0, 1)
+script = ExtResource("8_il8ev")
+log_scale = true
+
+[node name="26" type="ColorRect" parent="Graph" unique_id=1867824057]
+custom_minimum_size = Vector2(5, 338)
+custom_maximum_size = Vector2(5, 338)
+layout_mode = 2
+color = Color(0, 1, 0, 1)
+script = ExtResource("8_il8ev")
+log_scale = true
+
+[node name="27" type="ColorRect" parent="Graph" unique_id=1533825777]
+custom_minimum_size = Vector2(5, 338)
+custom_maximum_size = Vector2(5, 338)
+layout_mode = 2
+color = Color(0, 1, 0, 1)
+script = ExtResource("8_il8ev")
+log_scale = true
+
+[node name="28" type="ColorRect" parent="Graph" unique_id=1197039238]
+custom_minimum_size = Vector2(5, 338)
+custom_maximum_size = Vector2(5, 338)
+layout_mode = 2
+color = Color(0, 1, 0, 1)
+script = ExtResource("8_il8ev")
+log_scale = true
+
+[node name="29" type="ColorRect" parent="Graph" unique_id=1858866555]
+custom_minimum_size = Vector2(5, 338)
+custom_maximum_size = Vector2(5, 338)
+layout_mode = 2
+color = Color(0, 1, 0, 1)
+script = ExtResource("8_il8ev")
+log_scale = true
+
+[node name="30" type="ColorRect" parent="Graph" unique_id=1638333680]
+custom_minimum_size = Vector2(5, 338)
+custom_maximum_size = Vector2(5, 338)
+layout_mode = 2
+color = Color(0, 1, 0, 1)
+script = ExtResource("8_il8ev")
+log_scale = true
+
+[node name="31" type="ColorRect" parent="Graph" unique_id=89268300]
+custom_minimum_size = Vector2(5, 338)
+custom_maximum_size = Vector2(5, 338)
+layout_mode = 2
+color = Color(0, 1, 0, 1)
+script = ExtResource("8_il8ev")
+log_scale = true
+
+[node name="32" type="ColorRect" parent="Graph" unique_id=1803531626]
+custom_minimum_size = Vector2(5, 338)
+custom_maximum_size = Vector2(5, 338)
+layout_mode = 2
+color = Color(0, 1, 0, 1)
+script = ExtResource("8_il8ev")
+log_scale = true
+
+[node name="33" type="ColorRect" parent="Graph" unique_id=865099408]
+custom_minimum_size = Vector2(5, 338)
+custom_maximum_size = Vector2(5, 338)
+layout_mode = 2
+color = Color(0, 1, 0, 1)
+script = ExtResource("8_il8ev")
+log_scale = true
+
+[node name="34" type="ColorRect" parent="Graph" unique_id=84429860]
+custom_minimum_size = Vector2(5, 338)
+custom_maximum_size = Vector2(5, 338)
+layout_mode = 2
+color = Color(0, 1, 0, 1)
+script = ExtResource("8_il8ev")
+log_scale = true
+
+[node name="35" type="ColorRect" parent="Graph" unique_id=95154739]
+custom_minimum_size = Vector2(5, 338)
+custom_maximum_size = Vector2(5, 338)
+layout_mode = 2
+color = Color(0, 1, 0, 1)
+script = ExtResource("8_il8ev")
+log_scale = true
+
+[node name="36" type="ColorRect" parent="Graph" unique_id=734848577]
+custom_minimum_size = Vector2(5, 338)
+custom_maximum_size = Vector2(5, 338)
+layout_mode = 2
+color = Color(0, 1, 0, 1)
+script = ExtResource("8_il8ev")
+log_scale = true
+
+[node name="37" type="ColorRect" parent="Graph" unique_id=838386936]
+custom_minimum_size = Vector2(5, 338)
+custom_maximum_size = Vector2(5, 338)
+layout_mode = 2
+color = Color(0, 1, 0, 1)
+script = ExtResource("8_il8ev")
+log_scale = true
+
+[node name="38" type="ColorRect" parent="Graph" unique_id=1864898226]
+custom_minimum_size = Vector2(5, 338)
+custom_maximum_size = Vector2(5, 338)
+layout_mode = 2
+color = Color(0, 1, 0, 1)
+script = ExtResource("8_il8ev")
+log_scale = true
+
+[node name="39" type="ColorRect" parent="Graph" unique_id=1219171072]
+custom_minimum_size = Vector2(5, 338)
+custom_maximum_size = Vector2(5, 338)
+layout_mode = 2
+color = Color(0, 1, 0, 1)
+script = ExtResource("8_il8ev")
+log_scale = true
+
+[node name="40" type="ColorRect" parent="Graph" unique_id=1817541146]
+custom_minimum_size = Vector2(5, 338)
+custom_maximum_size = Vector2(5, 338)
+layout_mode = 2
+color = Color(0, 1, 0, 1)
+script = ExtResource("8_il8ev")
+log_scale = true
+
+[node name="41" type="ColorRect" parent="Graph" unique_id=66078919]
+custom_minimum_size = Vector2(5, 338)
+custom_maximum_size = Vector2(5, 338)
+layout_mode = 2
+color = Color(0, 1, 0, 1)
+script = ExtResource("8_il8ev")
+log_scale = true
+
+[node name="42" type="ColorRect" parent="Graph" unique_id=1949815048]
+custom_minimum_size = Vector2(5, 338)
+custom_maximum_size = Vector2(5, 338)
+layout_mode = 2
+color = Color(0, 1, 0, 1)
+script = ExtResource("8_il8ev")
+log_scale = true
+
+[node name="43" type="ColorRect" parent="Graph" unique_id=539725194]
+custom_minimum_size = Vector2(5, 338)
+custom_maximum_size = Vector2(5, 338)
+layout_mode = 2
+color = Color(0, 1, 0, 1)
+script = ExtResource("8_il8ev")
+log_scale = true
+
+[node name="44" type="ColorRect" parent="Graph" unique_id=1908259665]
+custom_minimum_size = Vector2(5, 338)
+custom_maximum_size = Vector2(5, 338)
+layout_mode = 2
+color = Color(0, 1, 0, 1)
+script = ExtResource("8_il8ev")
+log_scale = true
+
+[node name="45" type="ColorRect" parent="Graph" unique_id=841037692]
+custom_minimum_size = Vector2(5, 338)
+custom_maximum_size = Vector2(5, 338)
+layout_mode = 2
+color = Color(0, 1, 0, 1)
+script = ExtResource("8_il8ev")
+log_scale = true
+
+[node name="46" type="ColorRect" parent="Graph" unique_id=1829761829]
+custom_minimum_size = Vector2(5, 338)
+custom_maximum_size = Vector2(5, 338)
+layout_mode = 2
+color = Color(0, 1, 0, 1)
+script = ExtResource("8_il8ev")
+log_scale = true
+
+[node name="47" type="ColorRect" parent="Graph" unique_id=553326206]
+custom_minimum_size = Vector2(5, 338)
+custom_maximum_size = Vector2(5, 338)
+layout_mode = 2
+color = Color(0, 1, 0, 1)
+script = ExtResource("8_il8ev")
+log_scale = true
+
+[node name="48" type="ColorRect" parent="Graph" unique_id=1592079727]
+custom_minimum_size = Vector2(5, 338)
+custom_maximum_size = Vector2(5, 338)
+layout_mode = 2
+color = Color(0, 1, 0, 1)
+script = ExtResource("8_il8ev")
+log_scale = true
+
+[node name="49" type="ColorRect" parent="Graph" unique_id=1400308435]
+custom_minimum_size = Vector2(5, 338)
+custom_maximum_size = Vector2(5, 338)
+layout_mode = 2
+color = Color(0, 1, 0, 1)
+script = ExtResource("8_il8ev")
+log_scale = true
+
+[node name="50" type="ColorRect" parent="Graph" unique_id=1314075972]
+custom_minimum_size = Vector2(5, 338)
+custom_maximum_size = Vector2(5, 338)
+layout_mode = 2
+color = Color(0, 1, 0, 1)
+script = ExtResource("8_il8ev")
+log_scale = true
+
+[node name="51" type="ColorRect" parent="Graph" unique_id=659232938]
+custom_minimum_size = Vector2(5, 338)
+custom_maximum_size = Vector2(5, 338)
+layout_mode = 2
+color = Color(0, 1, 0, 1)
+script = ExtResource("8_il8ev")
+log_scale = true
+
+[node name="52" type="ColorRect" parent="Graph" unique_id=1678503148]
+custom_minimum_size = Vector2(5, 338)
+custom_maximum_size = Vector2(5, 338)
+layout_mode = 2
+color = Color(0, 1, 0, 1)
+script = ExtResource("8_il8ev")
+log_scale = true
+
+[node name="53" type="ColorRect" parent="Graph" unique_id=1506407784]
+custom_minimum_size = Vector2(5, 338)
+custom_maximum_size = Vector2(5, 338)
+layout_mode = 2
+color = Color(0, 1, 0, 1)
+script = ExtResource("8_il8ev")
+log_scale = true
+
+[node name="54" type="ColorRect" parent="Graph" unique_id=257465010]
+custom_minimum_size = Vector2(5, 338)
+custom_maximum_size = Vector2(5, 338)
+layout_mode = 2
+color = Color(0, 1, 0, 1)
+script = ExtResource("8_il8ev")
+log_scale = true
+
+[node name="55" type="ColorRect" parent="Graph" unique_id=1273015977]
+custom_minimum_size = Vector2(5, 338)
+custom_maximum_size = Vector2(5, 338)
+layout_mode = 2
+color = Color(0, 1, 0, 1)
+script = ExtResource("8_il8ev")
+log_scale = true
+
+[node name="56" type="ColorRect" parent="Graph" unique_id=1692935543]
+custom_minimum_size = Vector2(5, 338)
+custom_maximum_size = Vector2(5, 338)
+layout_mode = 2
+color = Color(0, 1, 0, 1)
+script = ExtResource("8_il8ev")
+log_scale = true
+
+[node name="57" type="ColorRect" parent="Graph" unique_id=978212904]
+custom_minimum_size = Vector2(5, 338)
+custom_maximum_size = Vector2(5, 338)
+layout_mode = 2
+color = Color(0, 1, 0, 1)
+script = ExtResource("8_il8ev")
+log_scale = true
+
+[node name="58" type="ColorRect" parent="Graph" unique_id=735654026]
+custom_minimum_size = Vector2(5, 338)
+custom_maximum_size = Vector2(5, 338)
+layout_mode = 2
+color = Color(0, 1, 0, 1)
+script = ExtResource("8_il8ev")
+log_scale = true
+
+[node name="59" type="ColorRect" parent="Graph" unique_id=1901430452]
+custom_minimum_size = Vector2(5, 338)
+custom_maximum_size = Vector2(5, 338)
+layout_mode = 2
+color = Color(0, 1, 0, 1)
+script = ExtResource("8_il8ev")
+log_scale = true
+
+[node name="60" type="ColorRect" parent="Graph" unique_id=694422258]
+custom_minimum_size = Vector2(5, 338)
+custom_maximum_size = Vector2(5, 338)
+layout_mode = 2
+color = Color(0, 1, 0, 1)
+script = ExtResource("8_il8ev")
+log_scale = true
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="." unique_id=149632818]
+layout_mode = 0
+offset_left = 86.0
+offset_top = 413.0
+offset_right = 617.0
+offset_bottom = 444.0
+theme_override_constants/separation = 4
+
+[node name="BAR_TEMPLATE" type="ColorRect" parent="HBoxContainer2" unique_id=945781332]
+custom_minimum_size = Vector2(5, 31)
+custom_maximum_size = Vector2(5, 31)
+layout_mode = 2
+color = Color(0, 1, 0, 1)
+script = ExtResource("8_il8ev")
+alarm_high = 0.8
+log_scale = true
+
+[node name="BAR_TEMPLATE2" type="ColorRect" parent="HBoxContainer2" unique_id=93522756]
+custom_minimum_size = Vector2(5, 31)
+custom_maximum_size = Vector2(5, 31)
+layout_mode = 2
+color = Color(0, 1, 0, 1)
+script = ExtResource("8_il8ev")
+alarm_high = 0.8
+log_scale = true
+
+[node name="BAR_TEMPLATE3" type="ColorRect" parent="HBoxContainer2" unique_id=54387562]
+custom_minimum_size = Vector2(5, 31)
+custom_maximum_size = Vector2(5, 31)
+layout_mode = 2
+color = Color(0, 1, 0, 1)
+script = ExtResource("8_il8ev")
+alarm_high = 0.8
+log_scale = true
+
+[node name="BAR_TEMPLATE4" type="ColorRect" parent="HBoxContainer2" unique_id=1166242510]
+custom_minimum_size = Vector2(5, 31)
+custom_maximum_size = Vector2(5, 31)
+layout_mode = 2
+color = Color(0, 1, 0, 1)
+script = ExtResource("8_il8ev")
+alarm_high = 0.8
+log_scale = true
+
+[node name="BAR_TEMPLATE5" type="ColorRect" parent="HBoxContainer2" unique_id=102388336]
+custom_minimum_size = Vector2(5, 31)
+custom_maximum_size = Vector2(5, 31)
+layout_mode = 2
+color = Color(0, 1, 0, 1)
+script = ExtResource("8_il8ev")
+alarm_high = 0.8
+log_scale = true
+
+[node name="BAR_TEMPLATE6" type="ColorRect" parent="HBoxContainer2" unique_id=1144520776]
+custom_minimum_size = Vector2(5, 31)
+custom_maximum_size = Vector2(5, 31)
+layout_mode = 2
+color = Color(0, 1, 0, 1)
+script = ExtResource("8_il8ev")
+alarm_high = 0.8
+log_scale = true
+
+[node name="BAR_TEMPLATE7" type="ColorRect" parent="HBoxContainer2" unique_id=1004069119]
+custom_minimum_size = Vector2(5, 31)
+custom_maximum_size = Vector2(5, 31)
+layout_mode = 2
+color = Color(0, 1, 0, 1)
+script = ExtResource("8_il8ev")
+alarm_high = 0.8
+log_scale = true
+
+[node name="BAR_TEMPLATE8" type="ColorRect" parent="HBoxContainer2" unique_id=1287097219]
+custom_minimum_size = Vector2(5, 31)
+custom_maximum_size = Vector2(5, 31)
+layout_mode = 2
+color = Color(0, 1, 0, 1)
+script = ExtResource("8_il8ev")
+alarm_high = 0.8
+log_scale = true
+
+[node name="BAR_TEMPLATE9" type="ColorRect" parent="HBoxContainer2" unique_id=431510229]
+custom_minimum_size = Vector2(5, 31)
+custom_maximum_size = Vector2(5, 31)
+layout_mode = 2
+color = Color(0, 1, 0, 1)
+script = ExtResource("8_il8ev")
+alarm_high = 0.8
+log_scale = true
+
+[node name="BAR_TEMPLATE10" type="ColorRect" parent="HBoxContainer2" unique_id=1756313990]
+custom_minimum_size = Vector2(5, 31)
+custom_maximum_size = Vector2(5, 31)
+layout_mode = 2
+color = Color(0, 1, 0, 1)
+script = ExtResource("8_il8ev")
+alarm_high = 0.8
+log_scale = true
+
+[node name="BAR_TEMPLATE11" type="ColorRect" parent="HBoxContainer2" unique_id=2010504798]
+custom_minimum_size = Vector2(5, 31)
+custom_maximum_size = Vector2(5, 31)
+layout_mode = 2
+color = Color(0, 1, 0, 1)
+script = ExtResource("8_il8ev")
+alarm_high = 0.8
+log_scale = true
+
+[node name="BAR_TEMPLATE12" type="ColorRect" parent="HBoxContainer2" unique_id=1235894934]
+custom_minimum_size = Vector2(5, 31)
+custom_maximum_size = Vector2(5, 31)
+layout_mode = 2
+color = Color(0, 1, 0, 1)
+script = ExtResource("8_il8ev")
+alarm_high = 0.8
+log_scale = true
+
+[node name="BAR_TEMPLATE13" type="ColorRect" parent="HBoxContainer2" unique_id=2017574600]
+custom_minimum_size = Vector2(5, 31)
+custom_maximum_size = Vector2(5, 31)
+layout_mode = 2
+color = Color(0, 1, 0, 1)
+script = ExtResource("8_il8ev")
+alarm_high = 0.8
+log_scale = true
+
+[node name="BAR_TEMPLATE14" type="ColorRect" parent="HBoxContainer2" unique_id=1361948065]
+custom_minimum_size = Vector2(5, 31)
+custom_maximum_size = Vector2(5, 31)
+layout_mode = 2
+color = Color(0, 1, 0, 1)
+script = ExtResource("8_il8ev")
+alarm_high = 0.8
+log_scale = true
+
+[node name="BAR_TEMPLATE15" type="ColorRect" parent="HBoxContainer2" unique_id=1525716725]
+custom_minimum_size = Vector2(5, 31)
+custom_maximum_size = Vector2(5, 31)
+layout_mode = 2
+color = Color(0, 1, 0, 1)
+script = ExtResource("8_il8ev")
+alarm_high = 0.8
+log_scale = true
+
+[node name="BAR_TEMPLATE16" type="ColorRect" parent="HBoxContainer2" unique_id=1255360256]
+custom_minimum_size = Vector2(5, 31)
+custom_maximum_size = Vector2(5, 31)
+layout_mode = 2
+color = Color(0, 1, 0, 1)
+script = ExtResource("8_il8ev")
+alarm_high = 0.8
+log_scale = true
+
+[node name="BAR_TEMPLATE17" type="ColorRect" parent="HBoxContainer2" unique_id=1829627445]
+custom_minimum_size = Vector2(5, 31)
+custom_maximum_size = Vector2(5, 31)
+layout_mode = 2
+color = Color(0, 1, 0, 1)
+script = ExtResource("8_il8ev")
+alarm_high = 0.8
+log_scale = true
+
+[node name="BAR_TEMPLATE18" type="ColorRect" parent="HBoxContainer2" unique_id=966842452]
+custom_minimum_size = Vector2(5, 31)
+custom_maximum_size = Vector2(5, 31)
+layout_mode = 2
+color = Color(0, 1, 0, 1)
+script = ExtResource("8_il8ev")
+alarm_high = 0.8
+log_scale = true
+
+[node name="BAR_TEMPLATE19" type="ColorRect" parent="HBoxContainer2" unique_id=879997363]
+custom_minimum_size = Vector2(5, 31)
+custom_maximum_size = Vector2(5, 31)
+layout_mode = 2
+color = Color(0, 1, 0, 1)
+script = ExtResource("8_il8ev")
+alarm_high = 0.8
+log_scale = true
+
+[node name="BAR_TEMPLATE20" type="ColorRect" parent="HBoxContainer2" unique_id=973599059]
+custom_minimum_size = Vector2(5, 31)
+custom_maximum_size = Vector2(5, 31)
+layout_mode = 2
+color = Color(0, 1, 0, 1)
+script = ExtResource("8_il8ev")
+alarm_high = 0.8
+log_scale = true
+
+[node name="BAR_TEMPLATE21" type="ColorRect" parent="HBoxContainer2" unique_id=1947236051]
+custom_minimum_size = Vector2(5, 31)
+custom_maximum_size = Vector2(5, 31)
+layout_mode = 2
+color = Color(0, 1, 0, 1)
+script = ExtResource("8_il8ev")
+alarm_high = 0.8
+log_scale = true
+
+[node name="BAR_TEMPLATE22" type="ColorRect" parent="HBoxContainer2" unique_id=153831009]
+custom_minimum_size = Vector2(5, 31)
+custom_maximum_size = Vector2(5, 31)
+layout_mode = 2
+color = Color(0, 1, 0, 1)
+script = ExtResource("8_il8ev")
+alarm_high = 0.8
+log_scale = true
+
+[node name="BAR_TEMPLATE23" type="ColorRect" parent="HBoxContainer2" unique_id=1987807747]
+custom_minimum_size = Vector2(5, 31)
+custom_maximum_size = Vector2(5, 31)
+layout_mode = 2
+color = Color(0, 1, 0, 1)
+script = ExtResource("8_il8ev")
+alarm_high = 0.8
+log_scale = true
+
+[node name="BAR_TEMPLATE24" type="ColorRect" parent="HBoxContainer2" unique_id=967472217]
+custom_minimum_size = Vector2(5, 31)
+custom_maximum_size = Vector2(5, 31)
+layout_mode = 2
+color = Color(0, 1, 0, 1)
+script = ExtResource("8_il8ev")
+alarm_high = 0.8
+log_scale = true
+
+[node name="BAR_TEMPLATE25" type="ColorRect" parent="HBoxContainer2" unique_id=385116305]
+custom_minimum_size = Vector2(5, 31)
+custom_maximum_size = Vector2(5, 31)
+layout_mode = 2
+color = Color(0, 1, 0, 1)
+script = ExtResource("8_il8ev")
+alarm_high = 0.8
+log_scale = true
+
+[node name="BAR_TEMPLATE26" type="ColorRect" parent="HBoxContainer2" unique_id=541272738]
+custom_minimum_size = Vector2(5, 31)
+custom_maximum_size = Vector2(5, 31)
+layout_mode = 2
+color = Color(0, 1, 0, 1)
+script = ExtResource("8_il8ev")
+alarm_high = 0.8
+log_scale = true
+
+[node name="BAR_TEMPLATE27" type="ColorRect" parent="HBoxContainer2" unique_id=1196776948]
+custom_minimum_size = Vector2(5, 31)
+custom_maximum_size = Vector2(5, 31)
+layout_mode = 2
+color = Color(0, 1, 0, 1)
+script = ExtResource("8_il8ev")
+alarm_high = 0.8
+log_scale = true
+
+[node name="BAR_TEMPLATE28" type="ColorRect" parent="HBoxContainer2" unique_id=89215892]
+custom_minimum_size = Vector2(5, 31)
+custom_maximum_size = Vector2(5, 31)
+layout_mode = 2
+color = Color(0, 1, 0, 1)
+script = ExtResource("8_il8ev")
+alarm_high = 0.8
+log_scale = true
+
+[node name="BAR_TEMPLATE29" type="ColorRect" parent="HBoxContainer2" unique_id=562571332]
+custom_minimum_size = Vector2(5, 31)
+custom_maximum_size = Vector2(5, 31)
+layout_mode = 2
+color = Color(0, 1, 0, 1)
+script = ExtResource("8_il8ev")
+alarm_high = 0.8
+log_scale = true
+
+[node name="BAR_TEMPLATE30" type="ColorRect" parent="HBoxContainer2" unique_id=1907013665]
+custom_minimum_size = Vector2(5, 31)
+custom_maximum_size = Vector2(5, 31)
+layout_mode = 2
+color = Color(0, 1, 0, 1)
+script = ExtResource("8_il8ev")
+alarm_high = 0.8
+log_scale = true
+
+[node name="BAR_TEMPLATE31" type="ColorRect" parent="HBoxContainer2" unique_id=1572605724]
+custom_minimum_size = Vector2(5, 31)
+custom_maximum_size = Vector2(5, 31)
+layout_mode = 2
+color = Color(0, 1, 0, 1)
+script = ExtResource("8_il8ev")
+alarm_high = 0.8
+log_scale = true
+
+[node name="BAR_TEMPLATE32" type="ColorRect" parent="HBoxContainer2" unique_id=724086242]
+custom_minimum_size = Vector2(5, 31)
+custom_maximum_size = Vector2(5, 31)
+layout_mode = 2
+color = Color(0, 1, 0, 1)
+script = ExtResource("8_il8ev")
+alarm_high = 0.8
+log_scale = true
+
+[node name="BAR_TEMPLATE33" type="ColorRect" parent="HBoxContainer2" unique_id=1478905528]
+custom_minimum_size = Vector2(5, 31)
+custom_maximum_size = Vector2(5, 31)
+layout_mode = 2
+color = Color(0, 1, 0, 1)
+script = ExtResource("8_il8ev")
+alarm_high = 0.8
+log_scale = true
+
+[node name="BAR_TEMPLATE34" type="ColorRect" parent="HBoxContainer2" unique_id=603342354]
+custom_minimum_size = Vector2(5, 31)
+custom_maximum_size = Vector2(5, 31)
+layout_mode = 2
+color = Color(0, 1, 0, 1)
+script = ExtResource("8_il8ev")
+alarm_high = 0.8
+log_scale = true
+
+[node name="BAR_TEMPLATE35" type="ColorRect" parent="HBoxContainer2" unique_id=1143585765]
+custom_minimum_size = Vector2(5, 31)
+custom_maximum_size = Vector2(5, 31)
+layout_mode = 2
+color = Color(0, 1, 0, 1)
+script = ExtResource("8_il8ev")
+alarm_high = 0.8
+log_scale = true
+
+[node name="BAR_TEMPLATE36" type="ColorRect" parent="HBoxContainer2" unique_id=1832222428]
+custom_minimum_size = Vector2(5, 31)
+custom_maximum_size = Vector2(5, 31)
+layout_mode = 2
+color = Color(0, 1, 0, 1)
+script = ExtResource("8_il8ev")
+alarm_high = 0.8
+log_scale = true
+
+[node name="BAR_TEMPLATE37" type="ColorRect" parent="HBoxContainer2" unique_id=99493205]
+custom_minimum_size = Vector2(5, 31)
+custom_maximum_size = Vector2(5, 31)
+layout_mode = 2
+color = Color(0, 1, 0, 1)
+script = ExtResource("8_il8ev")
+alarm_high = 0.8
+log_scale = true
+
+[node name="BAR_TEMPLATE38" type="ColorRect" parent="HBoxContainer2" unique_id=1831254512]
+custom_minimum_size = Vector2(5, 31)
+custom_maximum_size = Vector2(5, 31)
+layout_mode = 2
+color = Color(0, 1, 0, 1)
+script = ExtResource("8_il8ev")
+alarm_high = 0.8
+log_scale = true
+
+[node name="BAR_TEMPLATE39" type="ColorRect" parent="HBoxContainer2" unique_id=2066066718]
+custom_minimum_size = Vector2(5, 31)
+custom_maximum_size = Vector2(5, 31)
+layout_mode = 2
+color = Color(0, 1, 0, 1)
+script = ExtResource("8_il8ev")
+alarm_high = 0.8
+log_scale = true
+
+[node name="BAR_TEMPLATE40" type="ColorRect" parent="HBoxContainer2" unique_id=1633132342]
+custom_minimum_size = Vector2(5, 31)
+custom_maximum_size = Vector2(5, 31)
+layout_mode = 2
+color = Color(0, 1, 0, 1)
+script = ExtResource("8_il8ev")
+alarm_high = 0.8
+log_scale = true
+
+[node name="BAR_TEMPLATE41" type="ColorRect" parent="HBoxContainer2" unique_id=664550975]
+custom_minimum_size = Vector2(5, 31)
+custom_maximum_size = Vector2(5, 31)
+layout_mode = 2
+color = Color(0, 1, 0, 1)
+script = ExtResource("8_il8ev")
+alarm_high = 0.8
+log_scale = true
+
+[node name="BAR_TEMPLATE42" type="ColorRect" parent="HBoxContainer2" unique_id=72583669]
+custom_minimum_size = Vector2(5, 31)
+custom_maximum_size = Vector2(5, 31)
+layout_mode = 2
+color = Color(0, 1, 0, 1)
+script = ExtResource("8_il8ev")
+alarm_high = 0.8
+log_scale = true
+
+[node name="BAR_TEMPLATE43" type="ColorRect" parent="HBoxContainer2" unique_id=1272559189]
+custom_minimum_size = Vector2(5, 31)
+custom_maximum_size = Vector2(5, 31)
+layout_mode = 2
+color = Color(0, 1, 0, 1)
+script = ExtResource("8_il8ev")
+alarm_high = 0.8
+log_scale = true
+
+[node name="BAR_TEMPLATE44" type="ColorRect" parent="HBoxContainer2" unique_id=1512905504]
+custom_minimum_size = Vector2(5, 31)
+custom_maximum_size = Vector2(5, 31)
+layout_mode = 2
+color = Color(0, 1, 0, 1)
+script = ExtResource("8_il8ev")
+alarm_high = 0.8
+log_scale = true
+
+[node name="BAR_TEMPLATE45" type="ColorRect" parent="HBoxContainer2" unique_id=251510719]
+custom_minimum_size = Vector2(5, 31)
+custom_maximum_size = Vector2(5, 31)
+layout_mode = 2
+color = Color(0, 1, 0, 1)
+script = ExtResource("8_il8ev")
+alarm_high = 0.8
+log_scale = true
+
+[node name="BAR_TEMPLATE46" type="ColorRect" parent="HBoxContainer2" unique_id=487452311]
+custom_minimum_size = Vector2(5, 31)
+custom_maximum_size = Vector2(5, 31)
+layout_mode = 2
+color = Color(0, 1, 0, 1)
+script = ExtResource("8_il8ev")
+alarm_high = 0.8
+log_scale = true
+
+[node name="BAR_TEMPLATE47" type="ColorRect" parent="HBoxContainer2" unique_id=442333254]
+custom_minimum_size = Vector2(5, 31)
+custom_maximum_size = Vector2(5, 31)
+layout_mode = 2
+color = Color(0, 1, 0, 1)
+script = ExtResource("8_il8ev")
+alarm_high = 0.8
+log_scale = true
+
+[node name="BAR_TEMPLATE48" type="ColorRect" parent="HBoxContainer2" unique_id=1205612137]
+custom_minimum_size = Vector2(5, 31)
+custom_maximum_size = Vector2(5, 31)
+layout_mode = 2
+color = Color(0, 1, 0, 1)
+script = ExtResource("8_il8ev")
+alarm_high = 0.8
+log_scale = true
+
+[node name="BAR_TEMPLATE49" type="ColorRect" parent="HBoxContainer2" unique_id=1457628868]
+custom_minimum_size = Vector2(5, 31)
+custom_maximum_size = Vector2(5, 31)
+layout_mode = 2
+color = Color(0, 1, 0, 1)
+script = ExtResource("8_il8ev")
+alarm_high = 0.8
+log_scale = true
+
+[node name="BAR_TEMPLATE50" type="ColorRect" parent="HBoxContainer2" unique_id=678495742]
+custom_minimum_size = Vector2(5, 31)
+custom_maximum_size = Vector2(5, 31)
+layout_mode = 2
+color = Color(0, 1, 0, 1)
+script = ExtResource("8_il8ev")
+alarm_high = 0.8
+log_scale = true
+
+[node name="BAR_TEMPLATE51" type="ColorRect" parent="HBoxContainer2" unique_id=121053707]
+custom_minimum_size = Vector2(5, 31)
+custom_maximum_size = Vector2(5, 31)
+layout_mode = 2
+color = Color(0, 1, 0, 1)
+script = ExtResource("8_il8ev")
+alarm_high = 0.8
+log_scale = true
+
+[node name="BAR_TEMPLATE52" type="ColorRect" parent="HBoxContainer2" unique_id=514281901]
+custom_minimum_size = Vector2(5, 31)
+custom_maximum_size = Vector2(5, 31)
+layout_mode = 2
+color = Color(0, 1, 0, 1)
+script = ExtResource("8_il8ev")
+alarm_high = 0.8
+log_scale = true
+
+[node name="BAR_TEMPLATE53" type="ColorRect" parent="HBoxContainer2" unique_id=992007703]
+custom_minimum_size = Vector2(5, 31)
+custom_maximum_size = Vector2(5, 31)
+layout_mode = 2
+color = Color(0, 1, 0, 1)
+script = ExtResource("8_il8ev")
+alarm_high = 0.8
+log_scale = true
+
+[node name="BAR_TEMPLATE54" type="ColorRect" parent="HBoxContainer2" unique_id=1754950918]
+custom_minimum_size = Vector2(5, 31)
+custom_maximum_size = Vector2(5, 31)
+layout_mode = 2
+color = Color(0, 1, 0, 1)
+script = ExtResource("8_il8ev")
+alarm_high = 0.8
+log_scale = true
+
+[node name="BAR_TEMPLATE55" type="ColorRect" parent="HBoxContainer2" unique_id=815665969]
+custom_minimum_size = Vector2(5, 31)
+custom_maximum_size = Vector2(5, 31)
+layout_mode = 2
+color = Color(0, 1, 0, 1)
+script = ExtResource("8_il8ev")
+alarm_high = 0.8
+log_scale = true
+
+[node name="BAR_TEMPLATE56" type="ColorRect" parent="HBoxContainer2" unique_id=1477631288]
+custom_minimum_size = Vector2(5, 31)
+custom_maximum_size = Vector2(5, 31)
+layout_mode = 2
+color = Color(0, 1, 0, 1)
+script = ExtResource("8_il8ev")
+alarm_high = 0.8
+log_scale = true
+
+[node name="BAR_TEMPLATE57" type="ColorRect" parent="HBoxContainer2" unique_id=2022666106]
+custom_minimum_size = Vector2(5, 31)
+custom_maximum_size = Vector2(5, 31)
+layout_mode = 2
+color = Color(0, 1, 0, 1)
+script = ExtResource("8_il8ev")
+alarm_high = 0.8
+log_scale = true
+
+[node name="BAR_TEMPLATE58" type="ColorRect" parent="HBoxContainer2" unique_id=1092594988]
+custom_minimum_size = Vector2(5, 31)
+custom_maximum_size = Vector2(5, 31)
+layout_mode = 2
+color = Color(0, 1, 0, 1)
+script = ExtResource("8_il8ev")
+alarm_high = 0.8
+log_scale = true
+
+[node name="BAR_TEMPLATE59" type="ColorRect" parent="HBoxContainer2" unique_id=369443458]
+custom_minimum_size = Vector2(5, 31)
+custom_maximum_size = Vector2(5, 31)
+layout_mode = 2
+color = Color(0, 1, 0, 1)
+script = ExtResource("8_il8ev")
+alarm_high = 0.8
+log_scale = true
+
+[node name="BAR_TEMPLATE60" type="ColorRect" parent="HBoxContainer2" unique_id=1159140947]
+custom_minimum_size = Vector2(5, 31)
+custom_maximum_size = Vector2(5, 31)
+layout_mode = 2
+color = Color(0, 1, 0, 1)
+script = ExtResource("8_il8ev")
+alarm_high = 0.8
+log_scale = true

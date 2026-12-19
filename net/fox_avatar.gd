@@ -10,7 +10,8 @@ const HEIGHT := 1.1 # metres, head top to feet (the player capsule is 1.6 m)
 const FLOOR_Y := -0.8 # bottom of the player capsule, relative to the player origin
 const MAX_EDGE_DEG := 40.0 # 0 = always face the viewer (full billboard), 90 = never turn toward them
 const HEAD_PITCH_SCALE := 1.0 # the sender already aims the head at what its player looks at (see Net._pose_tick)
-const HEAD_PITCH_MAX := 0.8 # rad
+const HEAD_PITCH_MIN := -0.4 # rad, looking down: past this the chin sinks into the poncho
+const HEAD_PITCH_MAX := 0.25 # rad, looking up: past this the head lifts off the collar
 const MOVING_MPS := 0.4
 
 # Sheet data: grid, frame count, fps, neck pivot (px inside a frame), x (px) of the front foot, which sits at the player origin
@@ -103,7 +104,7 @@ func _process(dt: float) -> void:
 	_body.frame = f
 	_clothes.frame = f
 	_head.frame = f
-	_neck.rotation.z = clampf(_pitch * HEAD_PITCH_SCALE, -HEAD_PITCH_MAX, HEAD_PITCH_MAX)
+	_neck.rotation.z = clampf(_pitch * HEAD_PITCH_SCALE, HEAD_PITCH_MIN, HEAD_PITCH_MAX)
 	_face_viewer(dt)
 
 func _face_viewer(dt: float) -> void:

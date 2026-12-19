@@ -25,6 +25,9 @@ var CB_TR_S2_D
 var BusC
 var BusD
 
+# Condensate Storage Tank
+var CST
+
 # Blending stage
 var BananaHopper
 var BananaBlenderBreaker
@@ -195,6 +198,17 @@ var FeedwaterPumpA
 var FeedwaterPumpB
 var FeedwaterPumpABreaker
 var FeedwaterPumpBBreaker
+var V701 # Condensate Startup Bypass
+var V703 # Startup Feed Control Valve
+var AuxFeedwaterPumpA
+var AuxFeedwaterPumpB
+var AuxFeedwaterPumpABreaker
+var AuxFeedwaterPumpBBreaker
+var V700 # Bypass to Feed Preheater
+var V704 # Feed Control Valve
+var V703Controller # SG level, startup feed (C-703)
+var V704Controller # SG level, main feed (C-704)
+var V702 # Bypass to Condenser (liquid drain of the SG to the hotwell)
 
 # Turbine Systems
 var MainTurbine
@@ -339,6 +353,8 @@ func _ready():
 # controller.gd writes the same values from the scene when a panel loads, but a dedicated server
 # has no scene, and PIDController's defaults (0..100, 0.1) clamp e.g. the turbine speed reference
 # to 100 MW (about 818 rpm), so the numbers must live here too. Keep in step with scene.tscn.
+const SG_LEVEL_SETPOINT = 12.0 # m of SteamGenerator.HEIGHT (60 %), above the tube bundle
+
 const CONTROLLER_RANGES = {
 	"C_207": [0.0, 20.0, 0.1],
 	"C_206": [0.0, 20.0, 0.1],
@@ -355,6 +371,8 @@ const CONTROLLER_RANGES = {
 	"NeutralBeamDController": [0.0, 10.0, 0.1],
 	"GasPuffingAController": [0.0, 8.0, 0.1],
 	"GasPuffingBController": [0.0, 8.0, 0.1],
+	"V703Controller": [0.0, 20.0, 0.01],
+	"V704Controller": [0.0, 20.0, 0.01],
 }
 
 func _configureControllers() -> void:
@@ -416,6 +434,9 @@ func setupPlant() -> void:
 	reset_a.connect(RPS.resetRPSA)
 	reset_b.connect(RPS.resetRPSB)
 	
+	# Condensate Storage
+	CST = GenericContainer.new(0.0, Units.CtoK(AMBIENT_TEMPERATURE), 1100, {Common.Materials.H2O: 1.1e6}) # the steam cycle only boils H2O, so not natural Water
+	
 	# Blending stage
 	BananaHopper = GenericContainer.new(8, Units.CtoK(AMBIENT_TEMPERATURE), 34500 / Common.Info[Common.Materials.Banana].Density, {Common.Materials.Banana: 5000})
 	BananaBlender = Blender.new(2, Units.CtoK(AMBIENT_TEMPERATURE), BananaBlenderBreaker, 100 / Common.Info[Common.Materials.Banana].Density, 0.5)
@@ -434,12 +455,14 @@ func setupPlant() -> void:
 	WaterTank = GenericContainer.new(0, Units.CtoK(AMBIENT_TEMPERATURE), 100 / Common.Info[Common.Materials.Banana].Density)
 	PulpStill = Still.new(0, Units.CtoK(AMBIENT_TEMPERATURE), PulpStillBreaker, WaterTank)
 	PulpPump = Pump.new(PulpTank, PulpStill, 1.0, PulpPumpBreaker, 15.0)
+	PulpPump.ratedRpm = 450
 	links.append(PulpPump)
 	SludgeValveBreaker = Breaker.new(BusA, null, false)
 	SludgePumpBreaker = Breaker.new(BusA, null, false)
 	SludgeValve = MotorOperatedValve.new(SludgeValveBreaker)
 	links.append(SludgeValve)
 	SludgePump = Pump.new(PulpStill, SludgeTank, 1.0, SludgePumpBreaker)
+	SludgePump.ratedRpm = 300
 	SludgePump.gates.append(SludgeValve)
 	links.append(SludgePump)
 	
@@ -454,13 +477,16 @@ func setupPlant() -> void:
 	SeparatorEffluent = GenericContainer.new(0, Units.CtoK(AMBIENT_TEMPERATURE), 0.2)
 	SeparatorGirdlerSeparator = GirdlerSeparator.new(0, Units.CtoK(AMBIENT_TEMPERATURE), SeparatorGirdlerSeparatorBreaker, SeparatorProduct, SeparatorEffluent, 0.05)
 	SeparatorSourcePump = Pump.new(WaterTank, SeparatorGirdlerSeparator, 1.0, SeparatorSourcePumpBreaker)
+	SeparatorSourcePump.ratedRpm = 3560
 	SeparatorRecirculationPump = Pump.new(SeparatorEffluent, SeparatorGirdlerSeparator, 1.0, SeparatorRecirculationPumpBreaker)
+	SeparatorRecirculationPump.ratedRpm = 1780
 	SeparatorRecirculationIsolationValve = MotorOperatedValve.new(SeparatorRecirculationIsolationValveBreaker)
 	links.append(SeparatorRecirculationIsolationValve)
 	SeparatorRecirculationPump.gates.append(SeparatorRecirculationIsolationValve)
 	links.append(SeparatorSourcePump)
 	links.append(SeparatorRecirculationPump)
 	SeparatorEffluentDischargeToRadwastePump = Pump.new(SeparatorEffluent, EquipmentDrainCollectorTank, 1.0, SeparatorEffluentDischargeToRadwastePumpBreaker)
+	SeparatorEffluentDischargeToRadwastePump.ratedRpm = 1780
 	SeparatorEffluentDischargeToRadwasteIsolationValve = MotorOperatedValve.new(SeparatorEffluentDischargeToRadwasteIsolationValveBreaker)
 	links.append(SeparatorEffluentDischargeToRadwasteIsolationValve)
 	SeparatorEffluentDischargeToRadwastePump.gates.append(SeparatorEffluentDischargeToRadwasteIsolationValve)
@@ -473,6 +499,7 @@ func setupPlant() -> void:
 	OxygenVent = GenericContainer.new(0, Units.CtoK(AMBIENT_TEMPERATURE), 1_000_000_000)
 	D2Electrolyser = Electrolyser.new(0, Units.CtoK(AMBIENT_TEMPERATURE), D2ElectrolyserBreaker, DeuteriumTank, OxygenVent)
 	D2ElectrolyserFeedPump = Pump.new(SeparatorProduct, D2Electrolyser, 1.0, D2ElectrolyserFeedPumpBreaker, 5.0)
+	D2ElectrolyserFeedPump.ratedRpm = 1725
 	D2ElectrolyserFeedPump.ratedKw = 0.5
 	links.append(D2ElectrolyserFeedPump)
 	
@@ -580,9 +607,13 @@ func setupPlant() -> void:
 	P_202Breaker = Breaker.new(BusD, null, false)
 	P_203Breaker = Breaker.new(BusD, null, false)
 	P_200 = Pump.new(TerraTokamak, TGSAtmosphere, 30.0, P_200Breaker, 0.0, 20.0, 1.0e4)
+	P_200.ratedRpm = 1750
 	P_201 = Pump.new(TerraTokamak, TGSAtmosphere, 30.0, P_201Breaker, 0.0, 20.0, 1.0e4)
+	P_201.ratedRpm = 1750
 	P_202 = Pump.new(TerraTokamak, TGSAtmosphere, 30.0, P_202Breaker, 0.0, 20.0, 1.0e4)
+	P_202.ratedRpm = 3500
 	P_203 = Pump.new(TerraTokamak, TGSAtmosphere, 30.0, P_203Breaker, 0.0, 20.0, 1.0e4)
+	P_203.ratedRpm = 3500
 	links.append(P_200)
 	links.append(P_201)
 	links.append(P_202)
@@ -612,7 +643,9 @@ func setupPlant() -> void:
 	P_204Breaker = Breaker.new(BusC, null, false)
 	P_205Breaker = Breaker.new(BusD, null, false)
 	P_204 = Pump.new(TerraTokamak, TGSAtmosphere, 1.0, P_204Breaker, 0.0, 100.0, 1.0e10)
+	P_204.ratedRpm = 27000
 	P_205 = Pump.new(TerraTokamak, TGSAtmosphere, 1.0, P_205Breaker, 0.0, 100.0, 1.0e10)
+	P_205.ratedRpm = 24000
 	links.append(P_204)
 	links.append(P_205)
 	
@@ -655,9 +688,11 @@ func setupPlant() -> void:
 	RCPABreaker = Breaker.new(BusA, null, false)
 	RCPBBreaker = Breaker.new(BusB, null, false)
 	ReactorCoolantPumpA = Pump.new(PrimaryHeatLoop, PrimaryHeatLoop, 1.0, RCPABreaker, 100.0)
+	ReactorCoolantPumpA.ratedRpm = 1185
 	ReactorCoolantPumpA.ratedKw = 4000.0
 	ReactorCoolantPumpA.coastDown = 0.04
 	ReactorCoolantPumpB = Pump.new(PrimaryHeatLoop, PrimaryHeatLoop, 1.0, RCPBBreaker, 100.0)
+	ReactorCoolantPumpB.ratedRpm = 1185
 	ReactorCoolantPumpB.ratedKw = 4000.0
 	ReactorCoolantPumpB.coastDown = 0.04
 	links.append(ReactorCoolantPumpA)
@@ -666,9 +701,11 @@ func setupPlant() -> void:
 	DPHABreaker = Breaker.new(BusA, null, false)
 	DPHBBreaker = Breaker.new(BusB, null, false)
 	DivertorPreheatPumpA = Pump.new(PreheatingHeatLoop, PreheatingHeatLoop, 1.0, DPHABreaker, 100.0)
+	DivertorPreheatPumpA.ratedRpm = 1780
 	DivertorPreheatPumpA.ratedKw = 1000.0
 	DivertorPreheatPumpA.coastDown = 0.04
 	DivertorPreheatPumpB = Pump.new(PreheatingHeatLoop, PreheatingHeatLoop, 1.0, DPHBBreaker, 100.0)
+	DivertorPreheatPumpB.ratedRpm = 1780
 	DivertorPreheatPumpB.ratedKw = 1000.0
 	DivertorPreheatPumpB.coastDown = 0.04
 	links.append(DivertorPreheatPumpA)
@@ -681,9 +718,11 @@ func setupPlant() -> void:
 	CondCircPumpBBreaker = Breaker.new(BusB, null, false)
 	CondenserCW = GenericContainer.new(1.0, TerraLake.getTemperature(), 75.0, {Common.Materials.H2O: 74865.0})
 	CondCircPumpA = Pump.new(TerraLake, CondenserCW, 6000.0, CondCircPumpABreaker, 12.0)
+	CondCircPumpA.ratedRpm = 356
 	CondCircPumpA.coefficient = 1600.0
 	CondCircPumpA.ratedKw = 750.0
 	CondCircPumpB = Pump.new(TerraLake, CondenserCW, 6000.0, CondCircPumpBBreaker, 12.0)
+	CondCircPumpB.ratedRpm = 356
 	CondCircPumpB.coefficient = 1600.0
 	CondCircPumpB.ratedKw = 750.0
 	var CWReturn = Link.new(CondenserCW, TerraLake, 10600.0)
@@ -704,14 +743,18 @@ func setupPlant() -> void:
 	CondensatePumpABreaker = Breaker.new(BusA, null, false)
 	CondensatePumpBBreaker = Breaker.new(BusB, null, false)
 	CondensatePumpA = Pump.new(MainCondenser, LowPressureFeedwater, 150.0, CondensatePumpABreaker, 60.0)
+	CondensatePumpA.ratedRpm = 1185
 	CondensatePumpA.coefficient = 20.0
 	CondensatePumpB = Pump.new(MainCondenser, LowPressureFeedwater, 150.0, CondensatePumpBBreaker, 60.0)
+	CondensatePumpB.ratedRpm = 1185
 	CondensatePumpB.coefficient = 20.0
 	FeedwaterPumpABreaker = Breaker.new(BusA, null, false)
 	FeedwaterPumpBBreaker = Breaker.new(BusB, null, false)
 	FeedwaterPumpA = Pump.new(LowPressureFeedwater, HighPressureFeedwater, 150.0, FeedwaterPumpABreaker, 60.0)
+	FeedwaterPumpA.ratedRpm = 5100
 	FeedwaterPumpA.coefficient = 20.0
 	FeedwaterPumpB = Pump.new(LowPressureFeedwater, HighPressureFeedwater, 150.0, FeedwaterPumpBBreaker, 60.0)
+	FeedwaterPumpB.ratedRpm = 5100
 	FeedwaterPumpB.coefficient = 20.0
 	var FeedwaterLink = Link.new(HighPressureFeedwater, SGSecondary, 250.0) # feed valve and level control later
 	FeedwaterLink.coefficient = 150.0
@@ -720,6 +763,66 @@ func setupPlant() -> void:
 	links.append(FeedwaterPumpA)
 	links.append(FeedwaterPumpB)
 	links.append(FeedwaterLink)
+
+	# Feed control valve CV-704 sits on the feedwater pump discharge, upstream of the HP heater (see the P&ID).
+	# MotorOperatedValve(supply, full stroke s): close() commands it open, open() commands it shut. All start shut.
+	var V704Supply = Breaker.new(BusA, null, true)
+	V704 = MotorOperatedValve.new(V704Supply, 12.0, true)
+	V704.close() # commanded open; the level controller (C-704) sets how far
+	FeedwaterPumpA.gates.append(V704)
+	FeedwaterPumpB.gates.append(V704)
+	links.append(V704)
+
+	# Auxiliary feedwater: two small motor-driven pumps take suction on the condensate storage tank and
+	# discharge through V-700 into the HP heater inlet, downstream of CV-704 (so it bypasses the feed control valve).
+	AuxFeedwaterPumpABreaker = Breaker.new(BusA, null, false)
+	AuxFeedwaterPumpBBreaker = Breaker.new(BusB, null, false)
+	AuxFeedwaterPumpA = Pump.new(CST, HighPressureFeedwater, 30.0, AuxFeedwaterPumpABreaker, 60.0)
+	AuxFeedwaterPumpA.ratedRpm = 3560
+	AuxFeedwaterPumpA.ratedKw = 150.0
+	AuxFeedwaterPumpA.coefficient = 10.0
+	AuxFeedwaterPumpB = Pump.new(CST, HighPressureFeedwater, 30.0, AuxFeedwaterPumpBBreaker, 60.0)
+	AuxFeedwaterPumpB.ratedRpm = 3560
+	AuxFeedwaterPumpB.ratedKw = 150.0
+	AuxFeedwaterPumpB.coefficient = 10.0
+	var V700Supply = Breaker.new(BusB, null, true)
+	V700 = MotorOperatedValve.new(V700Supply, 20.0, true)
+	AuxFeedwaterPumpA.gates.append(V700)
+	AuxFeedwaterPumpB.gates.append(V700)
+	links.append(V700)
+	links.append(AuxFeedwaterPumpA)
+	links.append(AuxFeedwaterPumpB)
+
+	# Condensate startup feed: the condensate pumps straight into the SG through V-701 and CV-703, for filling and
+	# level control while the feedwater pumps are off. The condensate pumps only have about 60 m (0.6 MPa) of head, so
+	# the driving head below falls with SG pressure and the line stops delivering once the SG is up in pressure.
+	var V701Supply = Breaker.new(BusB, null, true)
+	V701 = MotorOperatedValve.new(V701Supply, 20.0, true)
+	var V703Supply = Breaker.new(BusA, null, true)
+	V703 = MotorOperatedValve.new(V703Supply, 12.0, true)
+	var StartupFeedLink = Link.new(LowPressureFeedwater, SGSecondary, 40.0)
+	StartupFeedLink.coefficient = 6.0 # ~40 kg/s at 40+ m of head
+	StartupFeedLink.head_override = func():
+		var pumpHead = 0.0
+		for pump in [CondensatePumpA, CondensatePumpB]:
+			pumpHead = maxf(pumpHead, pump.rated_head_m * pow(pump.rpm / pump.ratedRpm, 2))
+		return pumpHead - (SGSecondary.elevation - LowPressureFeedwater.elevation) - SGSecondary.getPressure() / 9806.65 # m of water
+	StartupFeedLink.gates.append(V701)
+	StartupFeedLink.gates.append(V703)
+	links.append(V701)
+	links.append(V703)
+	links.append(StartupFeedLink)
+	V703.close() # commanded open; the level controller (C-703) sets how far
+
+	# SG level control. The level reads 0..SteamGenerator.HEIGHT m. Both start in manual with the valve shut; auto holds
+	# the setpoint. Gains: full valve travel is worth ~0.03 m/s on the main feed and ~0.01 m/s on the startup feed, and
+	# the integral time is kept well above the loop's response so it does not hunt.
+	V704Controller = PIDController.new(V704, "demand", SGSecondary, "levelM", 1.0, 0.6, 0.004, 0.0)
+	V704Controller.setpoint = SG_LEVEL_SETPOINT
+	V703Controller = PIDController.new(V703, "demand", SGSecondary, "levelM", 1.0, 1.0, 0.002, 0.0)
+	V703Controller.setpoint = SG_LEVEL_SETPOINT
+	links.append(V704Controller)
+	links.append(V703Controller)
 
 	# Heat path: each exchanger joins two containers
 	SG = HeatExchanger.new(PrimaryHeatLoop, SGSecondary, 1.5e7)
@@ -801,6 +904,15 @@ func setupPlant() -> void:
 	links.append(BypassLinkB)
 	links.append(BypassLinkC)
 	links.append(BypassLinkD)
+	# V-702 drains the steam generator (liquid) to the condenser hotwell, for a flooded SG. It is a plain on/off MOV with
+	# no controller. Sized just under what both condensate pumps can take away (2 x 150 kg/s) so the hotwell is not swamped.
+	var V702Supply = Breaker.new(BusA, null, true)
+	V702 = MotorOperatedValve.new(V702Supply, 15.0, true)
+	var V702Link = Link.new(SGSecondary, MainCondenser, 270.0)
+	V702Link.coefficient = 270.0 / sqrt(SGSecondary.elevation - MainCondenser.elevation) # gravity head, SG is above the condenser
+	V702Link.gates.append(V702)
+	links.append(V702)
+	links.append(V702Link)
 	BPVAController.setAuto()
 	BPVAController.setDemand(6.50)
 	BPVBController.setAuto()

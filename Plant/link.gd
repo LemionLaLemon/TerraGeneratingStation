@@ -8,7 +8,11 @@ var max_flow_kgs: float = 1.0
 var flow_kgs: float = 0.0
 var coefficient: float = 1 # kg/s per sqrt(mass)
 
+var head_override: Callable # optional: gives the driving head (m) for lines that are pressure driven, not gravity driven
+
 func _head():
+	if head_override.is_valid():
+		return head_override.call()
 	return source.elevation - sink.elevation
 
 func _init(from, to, max_flow = 1.0):

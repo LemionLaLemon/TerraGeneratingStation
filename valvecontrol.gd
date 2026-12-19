@@ -8,8 +8,10 @@ var closed: bool = false
 @onready var collideArea = $StaticBody3D
 @onready var sound = $Sound
 @onready var handle = $Handle
-var closedPosition = -90
-var openPosition = -180
+# Handle angle (rotation_degrees.y). The painted arrow points at 0 = away from the lamps, -90 = toward them, and each
+# state sits 45 deg to one side of that, aimed at its own lamp: closed -> green lamp, open -> red lamp.
+var closedPosition = -135
+var openPosition = -45
 var tween
 
 func _press():

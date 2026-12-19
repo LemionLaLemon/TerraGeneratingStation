@@ -5,7 +5,10 @@ const HFG = 1.6e6
 const VENT_PA = 101325.0 # atmospheric 
 
 var steam
-var level: float = 0.0
+const HEIGHT = 20.0 # m, overall height; a Westinghouse Model F is 20.6 m. Level 0..HEIGHT is the instrument span
+
+var level: float = 0.0 # fraction of the vessel volume
+var levelM: float = 0.0 # m
 var steamFlowKgs: float = 0.0
 var boiled: float = 0.0
 
@@ -46,5 +49,6 @@ func step(dt):
 		temperature = tb
 		_boil(excess)
 	level = fill_fraction()
+	levelM = level * HEIGHT
 	steamFlowKgs = boiled / max(dt, 0.0001)
 	boiled = 0.0

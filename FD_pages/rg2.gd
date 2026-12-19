@@ -13,8 +13,8 @@ func refresh():
 	var rga = Plant.RGA
 	if rga == null:
 		return
-	$RUN/Label.text = "STO" if rga.hold else "RUN"
-	$RUN.color = Color(0, 1, 0) if rga.hold else (Color(1, 0, 0) if clk else Color(0, 0, 0))
+	$RUN/Label.text = "HLD" if rga.hold else "RUN"
+	$RUN.color = Color(1, 1, 0) if rga.hold else (Color(1, 0, 0) if clk else Color(0, 0, 0))
 	for i in range(1, BARS + 1):
 		var mass = i + rga.Offset
 		var pressure = rga.spectrum[mass] if mass < rga.spectrum.size() else 0.0

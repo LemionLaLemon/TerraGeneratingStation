@@ -28,8 +28,9 @@ func refresh():
 	var rga = Plant.RGA
 	if rga == null:
 		return
-	$RUN/Label.text = "STO" if rga.trendHold else "RUN" # Trend View RUN / HOLD
-	$RUN.color = Color(0, 1, 0) if rga.trendHold else (Color(1, 0, 0) if clk else Color(0, 0, 0))
+	$RUN/Label.text = "HLD" if rga.trendHold else "RUN" # Trend View RUN / HOLD
+	$RUN.color = Color(1, 1, 0) if rga.trendHold else (Color(1, 0, 0) if clk else Color(0, 0, 0))
+	$REC.color = Color(0, 1, 0) if rga.trendHold else Color(1, 0, 0)
 
 	var now = _now()
 	var vals = []

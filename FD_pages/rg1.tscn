@@ -45,7 +45,7 @@ offset_left = 60.0
 offset_top = 1.0
 offset_right = 120.0
 offset_bottom = 20.0
-color = Color(0, 1, 0, 1)
+color = Color(1, 0, 0, 1)
 
 [node name="Label" type="Label" parent="REC" unique_id=430021550]
 custom_maximum_size = Vector2(60, 20)

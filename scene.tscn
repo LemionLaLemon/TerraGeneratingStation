@@ -140,8 +140,14 @@ paper_label_text = "Steam Header Flow"
 unit_text = "kg/s"
 metadata/_custom_type_script = "uid://doddov2e23i40"
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cy07d"]
+albedo_color = Color(0.80770767, 2.189949e-06, 1.0588765e-06, 1)
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_73fnb"]
-albedo_color = Color(0.920025, 0.920025, 7.70092e-07, 1)
+albedo_color = Color(0.87841314, 0.8784134, 7.70092e-07, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jlvtx"]
+albedo_color = Color(0.20727369, 7.835686e-05, 0.98011905, 1)
 
 [sub_resource type="Resource" id="Resource_gu47o"]
 script = ExtResource("13_akxrc")
@@ -2290,9 +2296,10 @@ size = Vector3(0.20287108, 0.025, 0.005)
 material = SubResource("StandardMaterial3D_yried")
 
 [node name="Cooling" type="Node3D" parent="ControlRoom" unique_id=540753191]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.074834, 0, -0.028282)
 
 [node name="Label5" type="CSGBox3D" parent="ControlRoom/Cooling" unique_id=330780628]
-transform = Transform3D(0.935425, -0.325399, 0.138185, 7.45058e-09, 0.390877, 0.920444, -0.353525, -0.861005, 0.365637, 1.1878586, 0.40675545, -0.07110596)
+transform = Transform3D(0.935425, -0.325399, 0.138185, 7.45058e-09, 0.390877, 0.920444, -0.353525, -0.861005, 0.365637, 1.2439841, 0.40675545, -0.09231746)
 size = Vector3(0.145, 0.001, 0.015)
 material = SubResource("StandardMaterial3D_xlvrw")
 
@@ -2305,7 +2312,7 @@ PARAMETERS"
 vertical_alignment = 0
 
 [node name="Label6" type="CSGBox3D" parent="ControlRoom/Cooling" unique_id=61631425]
-transform = Transform3D(0.935425, -0.325399, 0.138185, 0, 0.390878, 0.920443, -0.353525, -0.861005, 0.365638, 1.2230186, 0.42286682, -0.07707977)
+transform = Transform3D(0.935425, -0.325399, 0.138185, 0, 0.390878, 0.920443, -0.353525, -0.861005, 0.365638, 1.2791442, 0.42286682, -0.09829128)
 size = Vector3(0.065, 0.001, 0.01)
 material = SubResource("StandardMaterial3D_xlvrw")
 
@@ -2317,7 +2324,7 @@ text = "WIDE RANGE"
 vertical_alignment = 0
 
 [node name="Label7" type="CSGBox3D" parent="ControlRoom/Cooling" unique_id=835191428]
-transform = Transform3D(0.935425, -0.325399, 0.138185, 0, 0.390878, 0.920443, -0.353525, -0.861005, 0.365638, 1.1575394, 0.42286587, -0.05233383)
+transform = Transform3D(0.935425, -0.325399, 0.138185, 0, 0.390878, 0.920443, -0.353525, -0.861005, 0.365638, 1.2136649, 0.42286587, -0.07354534)
 size = Vector3(0.065, 0.001, 0.01)
 material = SubResource("StandardMaterial3D_xlvrw")
 
@@ -2329,7 +2336,7 @@ text = "NARROW RANGE"
 vertical_alignment = 0
 
 [node name="Label8" type="CSGBox3D" parent="ControlRoom/Cooling" unique_id=1882584147]
-transform = Transform3D(0.935425, -0.325399, 0.138185, 7.45058e-09, 0.390877, 0.920444, -0.353525, -0.861005, 0.365637, 1.0288391, 0.40675545, -0.011005402)
+transform = Transform3D(0.935425, -0.325399, 0.138185, 7.45058e-09, 0.390877, 0.920444, -0.353525, -0.861005, 0.365637, 1.0849646, 0.40675545, -0.032216903)
 size = Vector3(0.145, 0.001, 0.015)
 material = SubResource("StandardMaterial3D_xlvrw")
 
@@ -2342,7 +2349,7 @@ PARAMETERS"
 vertical_alignment = 0
 
 [node name="Label9" type="CSGBox3D" parent="ControlRoom/Cooling" unique_id=220201992]
-transform = Transform3D(0.935425, -0.325399, 0.138185, 0, 0.390878, 0.920443, -0.353525, -0.861005, 0.365638, 1.0639954, 0.42286682, -0.016979218)
+transform = Transform3D(0.935425, -0.325399, 0.138185, 0, 0.390878, 0.920443, -0.353525, -0.861005, 0.365638, 1.1201209, 0.42286682, -0.03819072)
 size = Vector3(0.065, 0.001, 0.01)
 material = SubResource("StandardMaterial3D_xlvrw")
 
@@ -2354,7 +2361,7 @@ text = "WIDE RANGE"
 vertical_alignment = 0
 
 [node name="Label10" type="CSGBox3D" parent="ControlRoom/Cooling" unique_id=1623611550]
-transform = Transform3D(0.935425, -0.325399, 0.138185, 0, 0.390878, 0.920443, -0.353525, -0.861005, 0.365638, 0.9985161, 0.42286587, 0.0077667236)
+transform = Transform3D(0.935425, -0.325399, 0.138185, 0, 0.390878, 0.920443, -0.353525, -0.861005, 0.365638, 1.0546416, 0.42286587, -0.013444778)
 size = Vector3(0.065, 0.001, 0.01)
 material = SubResource("StandardMaterial3D_xlvrw")
 
@@ -2366,13 +2373,13 @@ text = "NARROW RANGE"
 vertical_alignment = 0
 
 [node name="VAC_dx1002" parent="ControlRoom/Cooling" unique_id=771894092 instance=ExtResource("12_5c1cw")]
-transform = Transform3D(-0.935425, 0.138185, -0.325399, -7.45058e-09, 0.920443, 0.390877, 0.353525, 0.365636, -0.861005, 0.87843704, 0.4955082, 0.086704254)
+transform = Transform3D(-0.935425, 0.138185, -0.325399, -7.45058e-09, 0.920443, 0.390877, 0.353525, 0.365636, -0.861005, 0.91585404, 0.4955082, 0.07256325)
 channels = Array[ExtResource("13_akxrc")]([SubResource("Resource_7842m"), SubResource("Resource_jrtx1"), SubResource("Resource_aobm4")])
 dx_ID = "PRIM (GROUP 3)"
 chart_max = 360.0
 
 [node name="edgewisegauge18" parent="ControlRoom/Cooling" unique_id=1394620922 instance=ExtResource("18_8j1ou")]
-transform = Transform3D(-0.935425, -0.325399, -0.138185, 0, 0.390878, -0.920442, 0.353525, -0.861005, -0.365637, 1.2812042, 0.45929527, 0.027877808)
+transform = Transform3D(-0.935425, -0.325399, -0.138185, 0, 0.390878, -0.920442, 0.353525, -0.861005, -0.365637, 1.3326526, 0.45929527, 0.008433932)
 expression = "PrimaryHeatLoop.getPressure()/1e6"
 maxValue = 16.0
 majorStep = 2.0
@@ -2380,7 +2387,7 @@ minorDivisions = 4
 unit = "MPaA"
 
 [node name="edgewisegauge22" parent="ControlRoom/Cooling" unique_id=2010495578 instance=ExtResource("18_8j1ou")]
-transform = Transform3D(-0.935425, -0.325399, -0.138185, 0, 0.390878, -0.920442, 0.353525, -0.861005, -0.365637, 1.1221848, 0.45929527, 0.08797836)
+transform = Transform3D(-0.935425, -0.325399, -0.138185, 0, 0.390878, -0.920442, 0.353525, -0.861005, -0.365637, 1.1736331, 0.45929527, 0.068534486)
 expression = "PreheatingHeatLoop.getPressure()/1e6"
 maxValue = 16.0
 majorStep = 2.0
@@ -2388,21 +2395,21 @@ minorDivisions = 4
 unit = "MPaA"
 
 [node name="edgewisegauge19" parent="ControlRoom/Cooling" unique_id=1881714367 instance=ExtResource("18_8j1ou")]
-transform = Transform3D(-0.935425, -0.325399, -0.138185, 0, 0.390878, -0.920442, 0.353525, -0.861005, -0.365637, 1.2484665, 0.45929527, 0.040252686)
+transform = Transform3D(-0.935425, -0.325399, -0.138185, 0, 0.390878, -0.920442, 0.353525, -0.861005, -0.365637, 1.2999148, 0.45929527, 0.02080881)
 expression = "PrimaryHeatLoop.getTemperature()-273.15"
 maxValue = 360.0
 majorStep = 40.0
 unit = "DEG_C"
 
 [node name="edgewisegauge23" parent="ControlRoom/Cooling" unique_id=588372495 instance=ExtResource("18_8j1ou")]
-transform = Transform3D(-0.935425, -0.325399, -0.138185, 0, 0.390878, -0.920442, 0.353525, -0.861005, -0.365637, 1.0894432, 0.45929527, 0.10035324)
+transform = Transform3D(-0.935425, -0.325399, -0.138185, 0, 0.390878, -0.920442, 0.353525, -0.861005, -0.365637, 1.1408916, 0.45929527, 0.080909364)
 expression = "PreheatingHeatLoop.getTemperature()-273.15"
 maxValue = 360.0
 majorStep = 40.0
 unit = "DEG_C"
 
 [node name="edgewisegauge21" parent="ControlRoom/Cooling" unique_id=1542888381 instance=ExtResource("18_8j1ou")]
-transform = Transform3D(-0.935425, -0.325399, -0.138185, 0, 0.390878, -0.920442, 0.353525, -0.861005, -0.365637, 1.1829872, 0.45929527, 0.06499863)
+transform = Transform3D(-0.935425, -0.325399, -0.138185, 0, 0.390878, -0.920442, 0.353525, -0.861005, -0.365637, 1.2344356, 0.45929527, 0.04555475)
 expression = "PrimaryHeatLoop.getTemperature()-273.15"
 minValue = 280.0
 maxValue = 340.0
@@ -2410,7 +2417,7 @@ majorStep = 10.0
 unit = "DEG_C"
 
 [node name="edgewisegauge25" parent="ControlRoom/Cooling" unique_id=578303472 instance=ExtResource("18_8j1ou")]
-transform = Transform3D(-0.935425, -0.325399, -0.138185, 0, 0.390878, -0.920442, 0.353525, -0.861005, -0.365637, 1.0239639, 0.45929527, 0.12509918)
+transform = Transform3D(-0.935425, -0.325399, -0.138185, 0, 0.390878, -0.920442, 0.353525, -0.861005, -0.365637, 1.0754123, 0.45929527, 0.105655305)
 expression = "PreheatingHeatLoop.getTemperature()-273.15"
 minValue = 240.0
 maxValue = 310.0
@@ -2418,7 +2425,7 @@ majorStep = 10.0
 unit = "DEG_C"
 
 [node name="edgewisegauge20" parent="ControlRoom/Cooling" unique_id=1441095809 instance=ExtResource("18_8j1ou")]
-transform = Transform3D(-0.935425, -0.325399, -0.138185, 0, 0.390878, -0.920442, 0.353525, -0.861005, -0.365637, 1.215725, 0.45929527, 0.05262375)
+transform = Transform3D(-0.935425, -0.325399, -0.138185, 0, 0.390878, -0.920442, 0.353525, -0.861005, -0.365637, 1.2671733, 0.45929527, 0.03317987)
 expression = "PrimaryHeatLoop.getPressure()/1e6"
 minValue = 15.0
 maxValue = 16.0
@@ -2426,175 +2433,25 @@ majorStep = 0.1
 unit = "MPaA"
 
 [node name="edgewisegauge24" parent="ControlRoom/Cooling" unique_id=404206127 instance=ExtResource("18_8j1ou")]
-transform = Transform3D(-0.935425, -0.325399, -0.138185, 0, 0.390878, -0.920442, 0.353525, -0.861005, -0.365637, 1.0567055, 0.45929527, 0.112724304)
+transform = Transform3D(-0.935425, -0.325399, -0.138185, 0, 0.390878, -0.920442, 0.353525, -0.861005, -0.365637, 1.1081538, 0.45929527, 0.09328043)
 expression = "PreheatingHeatLoop.getPressure()/1e6"
 minValue = 15.0
 maxValue = 16.0
 majorStep = 0.1
 unit = "MPaA"
 
-[node name="SBM" parent="ControlRoom/Cooling" unique_id=353537325 instance=ExtResource("21_302uq")]
-transform = Transform3D(-0.935426, -0.08185578, -0.34391594, -7.45058e-09, 0.9728248, -0.23154296, 0.353523, -0.21659096, -0.9100048, 1.063076, 0.09603596, -0.4204712)
-breakerName = "RCPABreaker"
-equipmentTag = "Reactor Coolant Pump A"
-description = "In the CLOSED position, allows power to be fed from Bus A to the Reactor Coolant Pump"
-
-[node name="Label2" type="CSGBox3D" parent="ControlRoom/Cooling/SBM" unique_id=642893518]
-transform = Transform3D(-1, -2.9802298e-08, 1.589321e-08, -2.9802298e-08, 1, -5.96047e-08, 7.351369e-08, -1.4901198e-08, -1, 3.1786418e-10, 0.0009999988, -0.065000005)
-size = Vector3(0.065, 0.001, 0.015)
-material = SubResource("StandardMaterial3D_xlvrw")
-
-[node name="Label3D" type="Label3D" parent="ControlRoom/Cooling/SBM/Label2" unique_id=1118980725]
-transform = Transform3D(-0.032, 4.83187e-09, 2.11208e-16, 0, -1.39876e-09, 0.032, 4.83187e-09, 0.032, 1.39876e-09, 1.15965e-09, 0.00104, 0.00768)
-modulate = Color(0, 0, 0, 1)
-outline_modulate = Color(0, 0, 0, 0)
-text = "RCP PUMP A
-BREAKER"
-vertical_alignment = 0
-
-[node name="Label3D2" type="Label3D" parent="ControlRoom/Cooling/SBM/Label2" unique_id=1504135898]
-transform = Transform3D(-0.022, 3.32191e-09, 1.45205e-16, 0, -9.61651e-10, 0.022, 3.32191e-09, 0.022, 9.61651e-10, 0.0312968, 0.00104, -0.00414001)
-modulate = Color(0, 0, 0, 1)
-outline_modulate = Color(0, 0, 0, 0)
-text = "CB-700"
-horizontal_alignment = 0
-
-[node name="pilotlamp" parent="ControlRoom/Cooling/SBM" unique_id=674691482 instance=ExtResource("18_iss77")]
-transform = Transform3D(1, 0, -1.589321e-08, -7.45058e-09, 1, 2.235178e-08, -1.3909089e-08, -7.4505797e-09, 1, -5.9876095e-07, 0.0062027, -0.04499809)
-condition = "RCPABreaker.isClosed()"
-
-[node name="SBM2" parent="ControlRoom/Cooling" unique_id=1600491164 instance=ExtResource("21_302uq")]
-transform = Transform3D(-0.935426, -0.08185578, -0.34391594, -7.45058e-09, 0.9728248, -0.23154296, 0.353523, -0.21659096, -0.9100048, 0.97421265, 0.09603596, -0.3868866)
-breakerName = "RCPBBreaker"
-equipmentTag = "Reactor Coolant Pump B Control Breaker"
-description = "In the CLOSED position, allows power to be fed from Bus B to the Reactor Coolant Pump"
-
-[node name="Label2" type="CSGBox3D" parent="ControlRoom/Cooling/SBM2" unique_id=1074820969]
-transform = Transform3D(-1, -2.9802298e-08, 1.589321e-08, -2.9802298e-08, 1, -5.96047e-08, 7.351369e-08, -1.4901198e-08, -1, 3.1786418e-10, 0.0009999988, -0.065000005)
-size = Vector3(0.065, 0.001, 0.015)
-material = SubResource("StandardMaterial3D_xlvrw")
-
-[node name="Label3D" type="Label3D" parent="ControlRoom/Cooling/SBM2/Label2" unique_id=2104758711]
-transform = Transform3D(-0.032, 4.83187e-09, 2.11208e-16, 0, -1.39876e-09, 0.032, 4.83187e-09, 0.032, 1.39876e-09, 1.15965e-09, 0.00104, 0.00768)
-modulate = Color(0, 0, 0, 1)
-outline_modulate = Color(0, 0, 0, 0)
-text = "RCP PUMP B
-BREAKER"
-vertical_alignment = 0
-
-[node name="Label3D2" type="Label3D" parent="ControlRoom/Cooling/SBM2/Label2" unique_id=495804486]
-transform = Transform3D(-0.022, 3.32191e-09, 1.45205e-16, 0, -9.61651e-10, 0.022, 3.32191e-09, 0.022, 9.61651e-10, 0.0312968, 0.00104, -0.00414001)
-modulate = Color(0, 0, 0, 1)
-outline_modulate = Color(0, 0, 0, 0)
-text = "CB-701"
-horizontal_alignment = 0
-
-[node name="pilotlamp" parent="ControlRoom/Cooling/SBM2" unique_id=920685425 instance=ExtResource("18_iss77")]
-transform = Transform3D(1, 0, -1.589321e-08, -7.45058e-09, 1, 2.235178e-08, -1.3909089e-08, -7.4505797e-09, 1, -5.9876095e-07, 0.0062027, -0.04499809)
-condition = "RCPBBreaker.isClosed()"
-
-[node name="SBM3" parent="ControlRoom/Cooling" unique_id=1732066519 instance=ExtResource("21_302uq")]
-transform = Transform3D(-0.935426, -0.08185578, -0.34391594, -7.45058e-09, 0.9728248, -0.23154296, 0.353523, -0.21659096, -0.9100048, 1.1191368, 0.13377762, -0.2721405)
-breakerName = "DPHABreaker"
-equipmentTag = "Divertor Pre Heating A Control Breaker"
-description = "In the CLOSED position, allows power to be fed from Bus A to the Divertor Pre Heating A Pump"
-
-[node name="Label2" type="CSGBox3D" parent="ControlRoom/Cooling/SBM3" unique_id=1634375688]
-transform = Transform3D(-1, -2.9802298e-08, 1.589321e-08, -2.9802298e-08, 1, -5.96047e-08, 7.351369e-08, -1.4901198e-08, -1, 3.1786418e-10, 0.0009999988, -0.065000005)
-size = Vector3(0.065, 0.001, 0.015)
-material = SubResource("StandardMaterial3D_xlvrw")
-
-[node name="Label3D" type="Label3D" parent="ControlRoom/Cooling/SBM3/Label2" unique_id=1252871426]
-transform = Transform3D(-0.032, 4.83187e-09, 2.11208e-16, 0, -1.39876e-09, 0.032, 4.83187e-09, 0.032, 1.39876e-09, 1.15965e-09, 0.00104, 0.00768)
-modulate = Color(0, 0, 0, 1)
-outline_modulate = Color(0, 0, 0, 0)
-text = "DPH PUMP A
-BREAKER"
-vertical_alignment = 0
-
-[node name="Label3D2" type="Label3D" parent="ControlRoom/Cooling/SBM3/Label2" unique_id=531440122]
-transform = Transform3D(-0.022, 3.32191e-09, 1.45205e-16, 0, -9.61651e-10, 0.022, 3.32191e-09, 0.022, 9.61651e-10, 0.0312968, 0.00104, -0.00414001)
-modulate = Color(0, 0, 0, 1)
-outline_modulate = Color(0, 0, 0, 0)
-text = "CB-702"
-horizontal_alignment = 0
-
-[node name="pilotlamp" parent="ControlRoom/Cooling/SBM3" unique_id=1058141171 instance=ExtResource("18_iss77")]
-transform = Transform3D(1, 0, -1.589321e-08, -7.45058e-09, 1, 2.235178e-08, -1.3909089e-08, -7.4505797e-09, 1, -5.9876095e-07, 0.0062027, -0.04499809)
-condition = "DPHABreaker.isClosed()"
-
-[node name="SBM4" parent="ControlRoom/Cooling" unique_id=1523758150 instance=ExtResource("21_302uq")]
-transform = Transform3D(-0.935426, -0.08185578, -0.34391594, -7.45058e-09, 0.9728248, -0.23154296, 0.353523, -0.21659096, -0.9100048, 1.0302696, 0.13377762, -0.23855591)
-breakerName = "DPHBBreaker"
-equipmentTag = "Divertor Pre Heating B Control Breaker"
-description = "In the CLOSED position, allows power to be fed from Bus B to the Divertor Pre Heating B Pump"
-
-[node name="Label2" type="CSGBox3D" parent="ControlRoom/Cooling/SBM4" unique_id=476017978]
-transform = Transform3D(-1, -2.9802298e-08, 1.589321e-08, -2.9802298e-08, 1, -5.96047e-08, 7.351369e-08, -1.4901198e-08, -1, 3.1786418e-10, 0.0009999988, -0.065000005)
-size = Vector3(0.065, 0.001, 0.015)
-material = SubResource("StandardMaterial3D_xlvrw")
-
-[node name="Label3D" type="Label3D" parent="ControlRoom/Cooling/SBM4/Label2" unique_id=1471949598]
-transform = Transform3D(-0.032, 4.83187e-09, 2.11208e-16, 0, -1.39876e-09, 0.032, 4.83187e-09, 0.032, 1.39876e-09, 1.15965e-09, 0.00104, 0.00768)
-modulate = Color(0, 0, 0, 1)
-outline_modulate = Color(0, 0, 0, 0)
-text = "DPH PUMP B
-BREAKER"
-vertical_alignment = 0
-
-[node name="Label3D2" type="Label3D" parent="ControlRoom/Cooling/SBM4/Label2" unique_id=1584063572]
-transform = Transform3D(-0.022, 3.32191e-09, 1.45205e-16, 0, -9.61651e-10, 0.022, 3.32191e-09, 0.022, 9.61651e-10, 0.0312968, 0.00104, -0.00414001)
-modulate = Color(0, 0, 0, 1)
-outline_modulate = Color(0, 0, 0, 0)
-text = "CB-703"
-horizontal_alignment = 0
-
-[node name="pilotlamp" parent="ControlRoom/Cooling/SBM4" unique_id=1624195093 instance=ExtResource("18_iss77")]
-transform = Transform3D(1, 0, -1.589321e-08, -7.45058e-09, 1, 2.235178e-08, -1.3909089e-08, -7.4505797e-09, 1, -5.9876095e-07, 0.0062027, -0.04499809)
-condition = "DPHBBreaker.isClosed()"
-
-[node name="SBM5" parent="ControlRoom/Cooling" unique_id=82391236 instance=ExtResource("21_302uq")]
-transform = Transform3D(-0.935426, -0.08185578, -0.34391594, -7.45058e-09, 0.9728248, -0.23154296, 0.353523, -0.21659096, -0.9100048, 0.8002243, 0.09603596, -0.32113266)
-breakerName = "CondensatePumpABreaker"
-equipmentTag = "Condensate Pump A Control Breaker"
-description = "In the CLOSED position, allows power to be fed from Bus A to the Condensate Pump"
-
-[node name="Label2" type="CSGBox3D" parent="ControlRoom/Cooling/SBM5" unique_id=1852411417]
-transform = Transform3D(-1, -2.9802298e-08, 1.589321e-08, -2.9802298e-08, 1, -5.96047e-08, 7.351369e-08, -1.4901198e-08, -1, 3.1786418e-10, 0.0009999988, -0.065000005)
-size = Vector3(0.065, 0.001, 0.015)
-material = SubResource("StandardMaterial3D_xlvrw")
-
-[node name="Label3D" type="Label3D" parent="ControlRoom/Cooling/SBM5/Label2" unique_id=1886883333]
-transform = Transform3D(-0.032, 4.83187e-09, 2.11208e-16, 0, -1.39876e-09, 0.032, 4.83187e-09, 0.032, 1.39876e-09, 1.15965e-09, 0.00104, 0.00768)
-modulate = Color(0, 0, 0, 1)
-outline_modulate = Color(0, 0, 0, 0)
-text = "COND PUMP A
-BREAKER"
-vertical_alignment = 0
-
-[node name="Label3D2" type="Label3D" parent="ControlRoom/Cooling/SBM5/Label2" unique_id=853308736]
-transform = Transform3D(-0.022, 3.32191e-09, 1.45205e-16, 0, -9.61651e-10, 0.022, 3.32191e-09, 0.022, 9.61651e-10, 0.0312968, 0.00104, -0.00414001)
-modulate = Color(0, 0, 0, 1)
-outline_modulate = Color(0, 0, 0, 0)
-text = "CB-704"
-horizontal_alignment = 0
-
-[node name="pilotlamp" parent="ControlRoom/Cooling/SBM5" unique_id=251250821 instance=ExtResource("18_iss77")]
-transform = Transform3D(1, 0, -1.589321e-08, -7.45058e-09, 1, 2.235178e-08, -1.3909089e-08, -7.4505797e-09, 1, -5.9876095e-07, 0.0062027, -0.04499809)
-condition = "CondensatePumpABreaker.isClosed()"
-
-[node name="SBM6" parent="ControlRoom/Cooling" unique_id=988400767 instance=ExtResource("21_302uq")]
-transform = Transform3D(-0.935426, -0.08185578, -0.34391594, -7.45058e-09, 0.9728248, -0.23154296, 0.353523, -0.21659096, -0.9100048, 0.7113571, 0.09603596, -0.28754807)
+[node name="16mm_pushbutton18" parent="ControlRoom/Cooling" unique_id=1427436941 instance=ExtResource("11_fy5k1")]
+transform = Transform3D(0.34391585, -0.081855804, -0.9354252, 0.23154287, 0.97282505, 2.670482e-09, 0.9100045, -0.216591, 0.35352272, 0.7673181, 0.13308282, -0.14229985)
 breakerName = "CondensatePumpBBreaker"
 equipmentTag = "Condensate Pump B Control Breaker"
 description = "In the CLOSED position, allows power to be fed from Bus B to the Condensate Pump"
 
-[node name="Label2" type="CSGBox3D" parent="ControlRoom/Cooling/SBM6" unique_id=408471573]
-transform = Transform3D(-1, -2.9802298e-08, 1.589321e-08, -2.9802298e-08, 1, -5.96047e-08, 7.351369e-08, -1.4901198e-08, -1, 3.1786418e-10, 0.0009999988, -0.065000005)
+[node name="Label2" type="CSGBox3D" parent="ControlRoom/Cooling/16mm_pushbutton18" unique_id=1186325926]
+transform = Transform3D(-2.98023e-08, -2.98023e-08, 1, -1.49012e-08, 1, -1.49012e-08, -1, -1.49012e-08, 5.96046e-08, 0.0326582, 0.000501633, -0.000205993)
 size = Vector3(0.065, 0.001, 0.015)
 material = SubResource("StandardMaterial3D_xlvrw")
 
-[node name="Label3D" type="Label3D" parent="ControlRoom/Cooling/SBM6/Label2" unique_id=1069043337]
+[node name="Label3D" type="Label3D" parent="ControlRoom/Cooling/16mm_pushbutton18/Label2" unique_id=238125452]
 transform = Transform3D(-0.032, 4.83187e-09, 2.11208e-16, 0, -1.39876e-09, 0.032, 4.83187e-09, 0.032, 1.39876e-09, 1.15965e-09, 0.00104, 0.00768)
 modulate = Color(0, 0, 0, 1)
 outline_modulate = Color(0, 0, 0, 0)
@@ -2602,59 +2459,779 @@ text = "COND PUMP B
 BREAKER"
 vertical_alignment = 0
 
-[node name="Label3D2" type="Label3D" parent="ControlRoom/Cooling/SBM6/Label2" unique_id=1232507550]
+[node name="Label3D2" type="Label3D" parent="ControlRoom/Cooling/16mm_pushbutton18/Label2" unique_id=1444725164]
 transform = Transform3D(-0.022, 3.32191e-09, 1.45205e-16, 0, -9.61651e-10, 0.022, 3.32191e-09, 0.022, 9.61651e-10, 0.0312968, 0.00104, -0.00414001)
 modulate = Color(0, 0, 0, 1)
 outline_modulate = Color(0, 0, 0, 0)
 text = "CB-705"
 horizontal_alignment = 0
 
-[node name="pilotlamp" parent="ControlRoom/Cooling/SBM6" unique_id=55585929 instance=ExtResource("18_iss77")]
-transform = Transform3D(1, 0, -1.589321e-08, -7.45058e-09, 1, 2.235178e-08, -1.3909089e-08, -7.4505797e-09, 1, -5.9876095e-07, 0.0062027, -0.04499809)
+[node name="pilotlamp" parent="ControlRoom/Cooling/16mm_pushbutton18" unique_id=1036316931 instance=ExtResource("18_iss77")]
+transform = Transform3D(-2.98023e-08, 0, -1, 0, 1, 1.49012e-08, 1, -7.45058e-09, -5.96046e-08, 0.0149994, 0.0062027, 1.90735e-06)
 condition = "CondensatePumpBBreaker.isClosed()"
 
-[node name="SBM7" parent="ControlRoom/Cooling" unique_id=1072352432 instance=ExtResource("21_302uq")]
-transform = Transform3D(-0.935426, -0.08185578, -0.34391594, -7.45058e-09, 0.9728248, -0.23154296, 0.353523, -0.21659096, -0.9100048, 0.8562813, 0.13377762, -0.17280197)
-breakerName = "FeedwaterPumpABreaker"
-equipmentTag = "Feedwater Pump A Control Breaker"
-description = "In the CLOSED position, allows power to be fed from Bus A to the Feedwater Pump"
-
-[node name="Label2" type="CSGBox3D" parent="ControlRoom/Cooling/SBM7" unique_id=146131744]
-transform = Transform3D(-1, -2.9802298e-08, 1.589321e-08, -2.9802298e-08, 1, -5.96047e-08, 7.351369e-08, -1.4901198e-08, -1, 3.1786418e-10, 0.0009999988, -0.065000005)
+[node name="Label3" type="CSGBox3D" parent="ControlRoom/Cooling" unique_id=1454131227]
+transform = Transform3D(0.9354252, -0.0818558, 0.3439158, -2.4067253e-08, 0.97282505, 0.23154286, -0.35352275, -0.21659103, 0.9100045, 0.82347906, 0.14923663, -0.09328645)
 size = Vector3(0.065, 0.001, 0.015)
 material = SubResource("StandardMaterial3D_xlvrw")
 
-[node name="Label3D" type="Label3D" parent="ControlRoom/Cooling/SBM7/Label2" unique_id=1339620869]
+[node name="Label3D" type="Label3D" parent="ControlRoom/Cooling/Label3" unique_id=403003905]
 transform = Transform3D(-0.032, 4.83187e-09, 2.11208e-16, 0, -1.39876e-09, 0.032, 4.83187e-09, 0.032, 1.39876e-09, 1.15965e-09, 0.00104, 0.00768)
 modulate = Color(0, 0, 0, 1)
 outline_modulate = Color(0, 0, 0, 0)
-text = "FEED PUMP A
-BREAKER"
+text = "CONDENSER
+HOTWELL"
 vertical_alignment = 0
 
-[node name="Label3D2" type="Label3D" parent="ControlRoom/Cooling/SBM7/Label2" unique_id=863238439]
+[node name="Label12" type="CSGBox3D" parent="ControlRoom/Cooling" unique_id=768248738]
+transform = Transform3D(0.9354252, -0.0818558, 0.3439158, -2.4067253e-08, 0.97282505, 0.23154286, -0.35352275, -0.21659103, 0.9100045, 1.0199183, 0.14923663, -0.16752622)
+size = Vector3(0.065, 0.001, 0.015)
+material = SubResource("StandardMaterial3D_xlvrw")
+
+[node name="Label3D" type="Label3D" parent="ControlRoom/Cooling/Label12" unique_id=1341764337]
+transform = Transform3D(-0.032, 4.83187e-09, 2.11208e-16, 0, -1.39876e-09, 0.032, 4.83187e-09, 0.032, 1.39876e-09, 1.15965e-09, 0.00104, 0.00768)
+modulate = Color(0, 0, 0, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "CONDENSATE STORAGE
+TANK"
+vertical_alignment = 0
+
+[node name="Line9" type="CSGBox3D" parent="ControlRoom/Cooling" unique_id=1408296491]
+transform = Transform3D(0.93542445, -0.08185582, 0.3439157, -2.4067234e-08, 0.9728253, 0.23154278, -0.35352245, -0.21659108, 0.9100042, 1.0160141, 0.14752674, -0.17785645)
+size = Vector3(0.005, 0.001, 0.007)
+material = SubResource("StandardMaterial3D_cy07d")
+
+[node name="Line41" type="CSGBox3D" parent="ControlRoom/Cooling" unique_id=839270948]
+transform = Transform3D(0.93542445, -0.08185582, 0.3439157, -2.4067234e-08, 0.9728253, 0.23154278, -0.35352245, -0.21659108, 0.9100042, 1.1233063, 0.13537025, -0.27300644)
+size = Vector3(0.005, 0.001, 0.008)
+material = SubResource("StandardMaterial3D_73fnb")
+
+[node name="Line43" type="CSGBox3D" parent="ControlRoom/Cooling" unique_id=1449924579]
+transform = Transform3D(0.93542445, -0.08185582, 0.3439157, -2.4067234e-08, 0.9728253, 0.23154278, -0.35352245, -0.21659108, 0.9100042, 1.0964808, 0.11730991, -0.34398675)
+size = Vector3(0.005, 0.001, 0.008)
+material = SubResource("StandardMaterial3D_73fnb")
+
+[node name="Line42" type="CSGBox3D" parent="ControlRoom/Cooling" unique_id=1436772548]
+transform = Transform3D(0.93542445, -0.08185582, 0.3439157, -2.4067234e-08, 0.9728253, 0.23154278, -0.35352245, -0.21659108, 0.9100042, 1.1098938, 0.12633991, -0.30849838)
+size = Vector3(0.005, 0.001, 0.040000003)
+material = SubResource("StandardMaterial3D_73fnb")
+
+[node name="Line10" type="CSGBox3D" parent="ControlRoom/Cooling" unique_id=1766397189]
+transform = Transform3D(0.93542445, -0.08185582, 0.3439157, -2.4067234e-08, 0.9728253, 0.23154278, -0.35352245, -0.21659108, 0.9100042, 1.0435189, 0.14463234, -0.20125073)
+size = Vector3(0.005, 0.001, 0.008)
+material = SubResource("StandardMaterial3D_cy07d")
+
+[node name="Line11" type="CSGBox3D" parent="ControlRoom/Cooling" unique_id=13314203]
+transform = Transform3D(0.93542445, -0.08185582, 0.3439157, -2.4067234e-08, 0.9728253, 0.23154278, -0.35352245, -0.21659108, 0.9100042, 0.9780388, 0.14463234, -0.17650223)
+size = Vector3(0.005, 0.001, 0.008)
+material = SubResource("StandardMaterial3D_cy07d")
+
+[node name="Line30" type="CSGBox3D" parent="ControlRoom/Cooling" unique_id=2049672956]
+transform = Transform3D(0.93542445, -0.08185582, 0.3439157, -2.4067234e-08, 0.9728253, 0.23154278, -0.35352245, -0.21659108, 0.9100042, 1.0261536, 0.13293934, -0.24720764)
+size = Vector3(0.005, 0.001, 0.063)
+material = SubResource("StandardMaterial3D_cy07d")
+
+[node name="Line40" type="CSGBox3D" parent="ControlRoom/Cooling" unique_id=1951710978]
+transform = Transform3D(0.93542445, -0.08185582, 0.3439157, -2.4067234e-08, 0.9728253, 0.23154278, -0.35352245, -0.21659108, 0.9100042, 1.1588669, 0.13097095, -0.30620575)
+size = Vector3(0.005, 0.001, 0.046000004)
+material = SubResource("StandardMaterial3D_73fnb")
+
+[node name="Line45" type="CSGBox3D" parent="ControlRoom/Cooling" unique_id=50083990]
+transform = Transform3D(0.93542445, -0.08185582, 0.3439157, -2.4067234e-08, 0.9728253, 0.23154278, -0.35352245, -0.21659108, 0.9100042, 1.2353172, 0.12576199, -0.35849762)
+size = Vector3(0.005, 0.001, 0.091000006)
+material = SubResource("StandardMaterial3D_73fnb")
+
+[node name="Line31" type="CSGBox3D" parent="ControlRoom/Cooling" unique_id=569323830]
+transform = Transform3D(0.93542445, -0.08185582, 0.3439157, -2.4067234e-08, 0.9728253, 0.23154278, -0.35352245, -0.21659108, 0.9100042, 0.9606705, 0.13293934, -0.22245789)
+size = Vector3(0.005, 0.001, 0.063)
+material = SubResource("StandardMaterial3D_cy07d")
+
+[node name="Line33" type="CSGBox3D" parent="ControlRoom/Cooling" unique_id=1191043199]
+transform = Transform3D(0.93542445, -0.08185582, 0.3439157, -2.4067234e-08, 0.9728253, 0.23154278, -0.35352245, -0.21659108, 0.9100042, 0.8680992, 0.11406994, -0.27222824)
+size = Vector3(0.005, 0.001, 0.080000006)
+material = SubResource("StandardMaterial3D_cy07d")
+
+[node name="Line35" type="CSGBox3D" parent="ControlRoom/Cooling" unique_id=74776552]
+transform = Transform3D(0.93542445, -0.08185582, 0.3439157, -2.4067234e-08, 0.9728253, 0.23154278, -0.35352245, -0.21659108, 0.9100042, 0.8257986, 0.0855899, -0.38415766)
+size = Vector3(0.005, 0.001, 0.018000001)
+material = SubResource("StandardMaterial3D_jlvtx")
+
+[node name="Line36" type="CSGBox3D" parent="ControlRoom/Cooling" unique_id=900904056]
+transform = Transform3D(0.93542445, -0.08185582, 0.3439157, -2.4067234e-08, 0.9728253, 0.23154278, -0.35352245, -0.21659108, 0.9100042, 0.8369751, 0.09311485, -0.35458374)
+size = Vector3(0.005, 0.001, 0.017)
+material = SubResource("StandardMaterial3D_jlvtx")
+
+[node name="Line12" type="CSGBox3D" parent="ControlRoom/Cooling" unique_id=1761403314]
+transform = Transform3D(0.93542445, -0.08185582, 0.3439157, -2.4067234e-08, 0.9728253, 0.23154278, -0.35352245, -0.21659108, 0.9100042, 1.0130196, 0.14613724, -0.1829567)
+size = Vector3(0.075, 0.001, 0.005)
+material = SubResource("StandardMaterial3D_cy07d")
+
+[node name="Line38" type="CSGBox3D" parent="ControlRoom/Cooling" unique_id=1853800067]
+transform = Transform3D(0.93542445, -0.08185582, 0.3439157, -2.4067234e-08, 0.9728253, 0.23154278, -0.35352245, -0.21659108, 0.9100042, 1.1886864, 0.13687515, -0.29094315)
+size = Vector3(0.14, 0.001, 0.005)
+material = SubResource("StandardMaterial3D_73fnb")
+
+[node name="Line44" type="CSGBox3D" parent="ControlRoom/Cooling" unique_id=823266242]
+transform = Transform3D(0.93542445, -0.08185582, 0.3439157, -2.4067234e-08, 0.9728253, 0.23154278, -0.35352245, -0.21659108, 0.9100042, 1.1550522, 0.11580467, -0.3728714)
+size = Vector3(0.135, 0.001, 0.005)
+material = SubResource("StandardMaterial3D_73fnb")
+
+[node name="Line39" type="CSGBox3D" parent="ControlRoom/Cooling" unique_id=190214878]
+transform = Transform3D(0.93542445, -0.08185582, 0.3439157, -2.4067234e-08, 0.9728253, 0.23154278, -0.35352245, -0.21659108, 0.9100042, 1.1898537, 0.12506676, -0.34442902)
+size = Vector3(0.09, 0.001, 0.005)
+material = SubResource("StandardMaterial3D_73fnb")
+
+[node name="Line46" type="CSGBox3D" parent="ControlRoom/Cooling" unique_id=2005377699]
+transform = Transform3D(0.93542445, -0.08185582, 0.3439157, -2.4067234e-08, 0.9728253, 0.23154278, -0.35352245, -0.21659108, 0.9100042, 1.0734385, 0.10179655, -0.40495706)
+size = Vector3(0.005, 0.001, 0.008)
+material = SubResource("StandardMaterial3D_73fnb")
+
+[node name="Line47" type="CSGBox3D" parent="ControlRoom/Cooling" unique_id=667751881]
+transform = Transform3D(0.93542445, -0.08185582, 0.3439157, -2.4067234e-08, 0.9728253, 0.23154278, -0.35352245, -0.21659108, 0.9100042, 1.0466131, 0.08373621, -0.47593737)
+size = Vector3(0.005, 0.001, 0.008)
+material = SubResource("StandardMaterial3D_73fnb")
+
+[node name="Line48" type="CSGBox3D" parent="ControlRoom/Cooling" unique_id=1425541894]
+transform = Transform3D(0.93542445, -0.08185582, 0.3439157, -2.4067234e-08, 0.9728253, 0.23154278, -0.35352245, -0.21659108, 0.9100042, 1.060026, 0.09276621, -0.440449)
+size = Vector3(0.005, 0.001, 0.040000003)
+material = SubResource("StandardMaterial3D_73fnb")
+
+[node name="Line49" type="CSGBox3D" parent="ControlRoom/Cooling" unique_id=2080965423]
+transform = Transform3D(0.93542445, -0.08185582, 0.3439157, -2.4067234e-08, 0.9728253, 0.23154278, -0.35352245, -0.21659108, 0.9100042, 1.1089991, 0.09739725, -0.43815637)
+size = Vector3(0.005, 0.001, 0.046000004)
+material = SubResource("StandardMaterial3D_73fnb")
+
+[node name="Line50" type="CSGBox3D" parent="ControlRoom/Cooling" unique_id=545275468]
+transform = Transform3D(0.93542445, -0.08185582, 0.3439157, -2.4067234e-08, 0.9728253, 0.23154278, -0.35352245, -0.21659108, 0.9100042, 1.1854495, 0.092188284, -0.49044824)
+size = Vector3(0.005, 0.001, 0.091000006)
+material = SubResource("StandardMaterial3D_73fnb")
+
+[node name="Line51" type="CSGBox3D" parent="ControlRoom/Cooling" unique_id=1918394680]
+transform = Transform3D(0.93542445, -0.08185582, 0.3439157, -2.4067234e-08, 0.9728253, 0.23154278, -0.35352245, -0.21659108, 0.9100042, 1.1388186, 0.10330145, -0.42289376)
+size = Vector3(0.14, 0.001, 0.005)
+material = SubResource("StandardMaterial3D_73fnb")
+
+[node name="Line52" type="CSGBox3D" parent="ControlRoom/Cooling" unique_id=866871370]
+transform = Transform3D(0.93542445, -0.08185582, 0.3439157, -2.4067234e-08, 0.9728253, 0.23154278, -0.35352245, -0.21659108, 0.9100042, 1.1051844, 0.08223097, -0.504822)
+size = Vector3(0.135, 0.001, 0.005)
+material = SubResource("StandardMaterial3D_73fnb")
+
+[node name="Line53" type="CSGBox3D" parent="ControlRoom/Cooling" unique_id=542241838]
+transform = Transform3D(0.93542445, -0.08185582, 0.3439157, -2.4067234e-08, 0.9728253, 0.23154278, -0.35352245, -0.21659108, 0.9100042, 1.1399859, 0.091493055, -0.47637963)
+size = Vector3(0.09, 0.001, 0.005)
+material = SubResource("StandardMaterial3D_73fnb")
+
+[node name="Line32" type="CSGBox3D" parent="ControlRoom/Cooling" unique_id=1041611489]
+transform = Transform3D(0.93542445, -0.08185582, 0.3439157, -2.4067234e-08, 0.9728253, 0.23154278, -0.35352245, -0.21659108, 0.9100042, 0.95412827, 0.12506676, -0.25533676)
+size = Vector3(0.134, 0.001, 0.005)
+material = SubResource("StandardMaterial3D_cy07d")
+
+[node name="Line13" type="CSGBox3D" parent="ControlRoom/Cooling" unique_id=1238186675]
+transform = Transform3D(0.93542445, -0.08185582, 0.3439157, -2.4067234e-08, 0.9728253, 0.23154278, -0.35352245, -0.21659108, 0.9100042, 0.8205104, 0.14752674, -0.103970245)
+size = Vector3(0.005, 0.001, 0.007)
+material = SubResource("StandardMaterial3D_73fnb")
+
+[node name="Line14" type="CSGBox3D" parent="ControlRoom/Cooling" unique_id=1022766810]
+transform = Transform3D(0.93542445, -0.08185582, 0.3439157, -2.4067234e-08, 0.9728253, 0.23154278, -0.35352245, -0.21659108, 0.9100042, 0.84707975, 0.14463234, -0.12701102)
+size = Vector3(0.005, 0.001, 0.008)
+material = SubResource("StandardMaterial3D_73fnb")
+
+[node name="Line15" type="CSGBox3D" parent="ControlRoom/Cooling" unique_id=437404346]
+transform = Transform3D(0.93542445, -0.08185582, 0.3439157, -2.4067234e-08, 0.9728253, 0.23154278, -0.35352245, -0.21659108, 0.9100042, 0.7825351, 0.14463234, -0.10261603)
+size = Vector3(0.005, 0.001, 0.008)
+material = SubResource("StandardMaterial3D_73fnb")
+
+[node name="Line16" type="CSGBox3D" parent="ControlRoom/Cooling" unique_id=1210423599]
+transform = Transform3D(0.93542445, -0.08185582, 0.3439157, -2.4067234e-08, 0.9728253, 0.23154278, -0.35352245, -0.21659108, 0.9100042, 0.8170471, 0.14613724, -0.10889053)
+size = Vector3(0.074, 0.001, 0.005)
+material = SubResource("StandardMaterial3D_73fnb")
+
+[node name="Line21" type="CSGBox3D" parent="ControlRoom/Cooling" unique_id=1045068148]
+transform = Transform3D(0.93542445, -0.08185582, 0.3439157, -2.4067234e-08, 0.9728253, 0.23154278, -0.35352245, -0.21659108, 0.9100042, 0.7843993, 0.12321475, -0.19952069)
+size = Vector3(0.005, 0.001, 0.007)
+material = SubResource("StandardMaterial3D_73fnb")
+
+[node name="Line22" type="CSGBox3D" parent="ControlRoom/Cooling" unique_id=1894200763]
+transform = Transform3D(0.93542445, -0.08185582, 0.3439157, -2.4067234e-08, 0.9728253, 0.23154278, -0.35352245, -0.21659108, 0.9100042, 0.81096864, 0.12032035, -0.22256146)
+size = Vector3(0.005, 0.001, 0.008)
+material = SubResource("StandardMaterial3D_73fnb")
+
+[node name="Line23" type="CSGBox3D" parent="ControlRoom/Cooling" unique_id=1777804727]
+transform = Transform3D(0.93542445, -0.08185582, 0.3439157, -2.4067234e-08, 0.9728253, 0.23154278, -0.35352245, -0.21659108, 0.9100042, 0.74642396, 0.12032035, -0.19816647)
+size = Vector3(0.005, 0.001, 0.008)
+material = SubResource("StandardMaterial3D_73fnb")
+
+[node name="Line24" type="CSGBox3D" parent="ControlRoom/Cooling" unique_id=743108120]
+transform = Transform3D(0.93542445, -0.08185582, 0.3439157, -2.4067234e-08, 0.9728253, 0.23154278, -0.35352245, -0.21659108, 0.9100042, 0.7809355, 0.12182525, -0.20444547)
+size = Vector3(0.074, 0.001, 0.005)
+material = SubResource("StandardMaterial3D_73fnb")
+
+[node name="Line17" type="CSGBox3D" parent="ControlRoom/Cooling" unique_id=1704032863]
+transform = Transform3D(-0.9354244, -0.08185585, -0.34391564, -2.682209e-07, 0.9728255, -0.23154204, 0.35352242, -0.21659115, -0.9100044, 0.79213715, 0.12842464, -0.17904282)
+size = Vector3(0.005, 0.001, 0.008)
+material = SubResource("StandardMaterial3D_73fnb")
+
+[node name="Line18" type="CSGBox3D" parent="ControlRoom/Cooling" unique_id=84256637]
+transform = Transform3D(-0.9354244, -0.08185585, -0.34391564, -2.682209e-07, 0.9728255, -0.23154204, 0.35352242, -0.21659115, -0.9100044, 0.83332443, 0.13537121, -0.16341019)
+size = Vector3(0.005, 0.001, 0.042000003)
+material = SubResource("StandardMaterial3D_73fnb")
+
+[node name="Line19" type="CSGBox3D" parent="ControlRoom/Cooling" unique_id=272292067]
+transform = Transform3D(-0.9354244, -0.08185585, -0.34391564, -2.682209e-07, 0.9728255, -0.23154204, 0.35352242, -0.21659115, -0.9100044, 0.76877975, 0.13537121, -0.1390152)
+size = Vector3(0.005, 0.001, 0.042000003)
+material = SubResource("StandardMaterial3D_73fnb")
+
+[node name="Line54" type="CSGBox3D" parent="ControlRoom/Cooling" unique_id=14322093]
+transform = Transform3D(-0.9354244, -0.08185585, -0.34391564, -2.682209e-07, 0.9728255, -0.23154204, 0.35352242, -0.21659115, -0.9100044, 0.6722542, 0.11383779, -0.1992488)
+size = Vector3(0.005, 0.001, 0.018000001)
+material = SubResource("StandardMaterial3D_73fnb")
+
+[node name="Line56" type="CSGBox3D" parent="ControlRoom/Cooling" unique_id=711369124]
+transform = Transform3D(-0.9354244, -0.08185585, -0.34391564, -2.682209e-07, 0.9728255, -0.23154204, 0.35352242, -0.21659115, -0.9100044, 0.6509323, 0.09948254, -0.25566864)
+size = Vector3(0.005, 0.001, 0.078)
+material = SubResource("StandardMaterial3D_73fnb")
+
+[node name="Line55" type="CSGBox3D" parent="ControlRoom/Cooling" unique_id=1467149362]
+transform = Transform3D(-0.9354244, -0.08185585, -0.34391564, -2.682209e-07, 0.9728255, -0.23154204, 0.35352242, -0.21659115, -0.9100044, 0.68876266, 0.12495136, -0.15557098)
+size = Vector3(0.005, 0.001, 0.048)
+material = SubResource("StandardMaterial3D_73fnb")
+
+[node name="Line20" type="CSGBox3D" parent="ControlRoom/Cooling" unique_id=878853043]
+transform = Transform3D(-0.9354244, -0.08185585, -0.34391564, -2.682209e-07, 0.9728255, -0.23154204, 0.35352242, -0.21659115, -0.9100044, 0.76303864, 0.12992954, -0.1612854)
+size = Vector3(0.13800001, 0.001, 0.005)
+material = SubResource("StandardMaterial3D_73fnb")
+
+[node name="Line25" type="CSGBox3D" parent="ControlRoom/Cooling" unique_id=634442682]
+transform = Transform3D(-0.9354244, -0.08185585, -0.34391564, -2.682209e-07, 0.9728255, -0.23154204, 0.35352242, -0.21659115, -0.9100044, 0.7551651, 0.10353279, -0.27687073)
+size = Vector3(0.005, 0.001, 0.019000001)
+material = SubResource("StandardMaterial3D_73fnb")
+
+[node name="Line26" type="CSGBox3D" parent="ControlRoom/Cooling" unique_id=1982209454]
+transform = Transform3D(-0.9354244, -0.08185585, -0.34391564, -2.682209e-07, 0.9728255, -0.23154204, 0.35352242, -0.21659115, -0.9100044, 0.7977295, 0.11140633, -0.25759506)
+size = Vector3(0.005, 0.001, 0.039)
+material = SubResource("StandardMaterial3D_73fnb")
+
+[node name="Line27" type="CSGBox3D" parent="ControlRoom/Cooling" unique_id=1706167456]
+transform = Transform3D(-0.9354244, -0.08185585, -0.34391564, -2.682209e-07, 0.9728255, -0.23154204, 0.35352242, -0.21659115, -0.9100044, 0.7331848, 0.11140633, -0.23320007)
+size = Vector3(0.005, 0.001, 0.039)
+material = SubResource("StandardMaterial3D_73fnb")
+
+[node name="Line28" type="CSGBox3D" parent="ControlRoom/Cooling" unique_id=1057715070]
+transform = Transform3D(-0.9354244, -0.08185585, -0.34391564, -2.682209e-07, 0.9728255, -0.23154204, 0.35352242, -0.21659115, -0.9100044, 0.75789315, 0.106311955, -0.2654158)
+size = Vector3(0.074, 0.001, 0.005)
+material = SubResource("StandardMaterial3D_73fnb")
+
+[node name="Line29" type="CSGBox3D" parent="ControlRoom/Cooling" unique_id=1596482836]
+transform = Transform3D(-0.9354244, -0.08185585, -0.34391564, -2.682209e-07, 0.9728255, -0.23154204, 0.35352242, -0.21659115, -0.9100044, 0.8129463, 0.10307026, -0.30077744)
+size = Vector3(0.018, 0.001, 0.005)
+material = SubResource("StandardMaterial3D_73fnb")
+
+[node name="Line60" type="CSGBox3D" parent="ControlRoom/Cooling" unique_id=945751204]
+transform = Transform3D(-0.34391525, -0.08185583, 0.9354246, -0.23154244, 0.9728254, 4.7683716e-07, -0.91000396, -0.21659113, -0.35352272, 0.7996216, 0.10133076, -0.30355453)
+size = Vector3(0.02002881, 0.001, 0.004941406)
+material = SubResource("StandardMaterial3D_73fnb")
+
+[node name="Line62" type="CSGBox3D" parent="ControlRoom/Cooling" unique_id=92082373]
+transform = Transform3D(-0.34391525, -0.08185583, 0.9354246, -0.23154244, 0.9728254, 4.7683716e-07, -0.91000396, -0.21659113, -0.35352272, 0.7877617, 0.093346596, -0.33493805)
+size = Vector3(0.035, 0.001, 0.004941406)
+material = SubResource("StandardMaterial3D_73fnb")
+
+[node name="Line59" type="CSGBox3D" parent="ControlRoom/Cooling" unique_id=1571030808]
+transform = Transform3D(-0.9354244, -0.08185585, -0.34391564, -2.682209e-07, 0.9728255, -0.23154204, 0.35352242, -0.21659115, -0.9100044, 0.7868805, 0.09959698, -0.30652618)
+size = Vector3(0.01730078, 0.001, 0.005)
+material = SubResource("StandardMaterial3D_73fnb")
+
+[node name="Line57" type="CSGBox3D" parent="ControlRoom/Cooling" unique_id=1157912062]
+transform = Transform3D(-0.9354244, -0.08185585, -0.34391564, -2.682209e-07, 0.9728255, -0.23154204, 0.35352242, -0.21659115, -0.9100044, 0.8036606, 0.096818626, -0.32534754)
+size = Vector3(0.018, 0.001, 0.005)
+material = SubResource("StandardMaterial3D_73fnb")
+
+[node name="Line61" type="CSGBox3D" parent="ControlRoom/Cooling" unique_id=1246190145]
+transform = Transform3D(-0.9354244, -0.08185585, -0.34391564, -2.682209e-07, 0.9728255, -0.23154204, 0.35352242, -0.21659115, -0.9100044, 0.772436, 0.08987221, -0.34474635)
+size = Vector3(0.01730078, 0.001, 0.005)
+material = SubResource("StandardMaterial3D_73fnb")
+
+[node name="Line58" type="CSGBox3D" parent="ControlRoom/Cooling" unique_id=18162363]
+transform = Transform3D(-0.9354244, -0.08185585, -0.34391564, -2.682209e-07, 0.9728255, -0.23154204, 0.35352242, -0.21659115, -0.9100044, 0.6689352, 0.089872666, -0.30563188)
+size = Vector3(0.074, 0.001, 0.005)
+material = SubResource("StandardMaterial3D_73fnb")
+
+[node name="Line34" type="CSGBox3D" parent="ControlRoom/Cooling" unique_id=543520612]
+transform = Transform3D(-0.9354244, -0.08185585, -0.34391564, -2.682209e-07, 0.9728255, -0.23154204, 0.35352242, -0.21659115, -0.9100044, 0.847126, 0.09994507, -0.32773972)
+size = Vector3(0.0050000004, 0.001, 0.012)
+material = SubResource("StandardMaterial3D_73fnb")
+
+[node name="Line37" type="CSGBox3D" parent="ControlRoom/Cooling" unique_id=339877648]
+transform = Transform3D(-0.9354244, -0.08185585, -0.34391564, -2.682209e-07, 0.9728255, -0.23154204, 0.35352242, -0.21659115, -0.9100044, 0.7901954, 0.081768736, -0.38786003)
+size = Vector3(0.049000002, 0.001, 0.005)
+material = SubResource("StandardMaterial3D_jlvtx")
+
+[node name="Label4" type="CSGBox3D" parent="ControlRoom/Cooling" unique_id=1408481987]
+transform = Transform3D(0.9354252, -0.0818558, 0.3439158, -2.4067253e-08, 0.97282505, 0.23154286, -0.35352275, -0.21659103, 0.9100045, 0.7873679, 0.12492464, -0.18883692)
+size = Vector3(0.065, 0.001, 0.015)
+material = SubResource("StandardMaterial3D_xlvrw")
+
+[node name="Label3D" type="Label3D" parent="ControlRoom/Cooling/Label4" unique_id=1857498724]
+transform = Transform3D(-0.032, 4.83187e-09, 2.11208e-16, 0, -1.39876e-09, 0.032, 4.83187e-09, 0.032, 1.39876e-09, 1.15965e-09, 0.00104, 0.00768)
+modulate = Color(0, 0, 0, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "LOW PRESSURE
+FEEDWATER PREHEATER"
+vertical_alignment = 0
+
+[node name="Label19" type="CSGBox3D" parent="ControlRoom/Cooling" unique_id=1690193916]
+transform = Transform3D(0.9354252, -0.0818558, 0.3439158, -2.4067253e-08, 0.97282505, 0.23154286, -0.35352275, -0.21659103, 0.9100045, 0.74850535, 0.09876029, -0.29166746)
+size = Vector3(0.065, 0.001, 0.015)
+material = SubResource("StandardMaterial3D_xlvrw")
+
+[node name="Label3D" type="Label3D" parent="ControlRoom/Cooling/Label19" unique_id=1532122544]
+transform = Transform3D(-0.032, 4.83187e-09, 2.11208e-16, 0, -1.39876e-09, 0.032, 4.83187e-09, 0.032, 1.39876e-09, 1.15965e-09, 0.00104, 0.00768)
+modulate = Color(0, 0, 0, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "FEED CONTROL
+VALVE"
+vertical_alignment = 0
+
+[node name="Label3D2" type="Label3D" parent="ControlRoom/Cooling/Label19" unique_id=450943232]
 transform = Transform3D(-0.022, 3.32191e-09, 1.45205e-16, 0, -9.61651e-10, 0.022, 3.32191e-09, 0.022, 9.61651e-10, 0.0312968, 0.00104, -0.00414001)
 modulate = Color(0, 0, 0, 1)
 outline_modulate = Color(0, 0, 0, 0)
-text = "CB-706"
+text = "C-704"
 horizontal_alignment = 0
 
-[node name="pilotlamp" parent="ControlRoom/Cooling/SBM7" unique_id=452392 instance=ExtResource("18_iss77")]
-transform = Transform3D(1, 0, -1.589321e-08, -7.45058e-09, 1, 2.235178e-08, -1.3909089e-08, -7.4505797e-09, 1, -5.9876095e-07, 0.0062027, -0.04499809)
-condition = "FeedwaterPumpABreaker.isClosed()"
+[node name="pilotlamp" parent="ControlRoom/Cooling/Label19" unique_id=674691482 instance=ExtResource("18_iss77")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -1.5736099e-09, 0, 0.018)
+floatCondition = "V704.getPosition()"
 
-[node name="SBM8" parent="ControlRoom/Cooling" unique_id=870653773 instance=ExtResource("21_302uq")]
-transform = Transform3D(-0.935426, -0.08185578, -0.34391594, -7.45058e-09, 0.9728248, -0.23154296, 0.353523, -0.21659096, -0.9100048, 0.7674141, 0.13377762, -0.13921738)
+[node name="Label20" type="CSGBox3D" parent="ControlRoom/Cooling" unique_id=672661696]
+transform = Transform3D(0.9354252, -0.0818558, 0.3439158, -2.4067253e-08, 0.97282505, 0.23154286, -0.35352275, -0.21659103, 0.9100045, 0.7340609, 0.08903549, -0.32988766)
+size = Vector3(0.065, 0.001, 0.015)
+material = SubResource("StandardMaterial3D_xlvrw")
+
+[node name="Label3D" type="Label3D" parent="ControlRoom/Cooling/Label20" unique_id=627416325]
+transform = Transform3D(-0.032, 4.83187e-09, 2.11208e-16, 0, -1.39876e-09, 0.032, 4.83187e-09, 0.032, 1.39876e-09, 1.15965e-09, 0.00104, 0.00768)
+modulate = Color(0, 0, 0, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "STARTUP FEED CONTROL
+VALVE"
+vertical_alignment = 0
+
+[node name="Label3D2" type="Label3D" parent="ControlRoom/Cooling/Label20" unique_id=1546372789]
+transform = Transform3D(-0.022, 3.32191e-09, 1.45205e-16, 0, -9.61651e-10, 0.022, 3.32191e-09, 0.022, 9.61651e-10, 0.0312968, 0.00104, -0.00414001)
+modulate = Color(0, 0, 0, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "C-703"
+horizontal_alignment = 0
+
+[node name="pilotlamp" parent="ControlRoom/Cooling/Label20" unique_id=1840229144 instance=ExtResource("18_iss77")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -1.5736099e-09, 0, 0.018)
+floatCondition = "V703.getPosition()"
+
+[node name="Label11" type="CSGBox3D" parent="ControlRoom/Cooling" unique_id=336516605]
+transform = Transform3D(0.9354252, -0.0818558, 0.3439158, -2.4067253e-08, 0.97282505, 0.23154286, -0.35352275, -0.21659103, 0.9100045, 0.85188377, 0.10223344, -0.31513727)
+size = Vector3(0.065, 0.001, 0.015)
+material = SubResource("StandardMaterial3D_xlvrw")
+
+[node name="Label3D" type="Label3D" parent="ControlRoom/Cooling/Label11" unique_id=2001417759]
+transform = Transform3D(-0.032, 4.83187e-09, 2.11208e-16, 0, -1.39876e-09, 0.032, 4.83187e-09, 0.032, 1.39876e-09, 1.15965e-09, 0.00104, 0.00768)
+modulate = Color(0, 0, 0, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "HIGH PRESSURE
+FEEDWATER PREHEATER"
+vertical_alignment = 0
+
+[node name="Label13" type="CSGBox3D" parent="ControlRoom/Cooling" unique_id=915480930]
+transform = Transform3D(0.9354252, -0.0818558, 0.3439158, -2.4067253e-08, 0.97282505, 0.23154286, -0.35352275, -0.21659103, 0.9100045, 0.84259814, 0.09598178, -0.33970737)
+size = Vector3(0.065, 0.001, 0.015)
+material = SubResource("StandardMaterial3D_xlvrw")
+
+[node name="Label3D" type="Label3D" parent="ControlRoom/Cooling/Label13" unique_id=1230381698]
+transform = Transform3D(-0.032, 4.83187e-09, 2.11208e-16, 0, -1.39876e-09, 0.032, 4.83187e-09, 0.032, 1.39876e-09, 1.15965e-09, 0.00104, 0.00768)
+modulate = Color(0, 0, 0, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "STEAM 
+GENERATOR"
+vertical_alignment = 0
+
+[node name="Label14" type="CSGBox3D" parent="ControlRoom/Cooling" unique_id=51724212]
+transform = Transform3D(0.9354252, -0.0818558, 0.3439158, -2.4067253e-08, 0.97282505, 0.23154286, -0.35352275, -0.21659103, 0.9100045, 0.73699236, 0.080931805, -0.36739373)
+size = Vector3(0.065, 0.001, 0.015)
+material = SubResource("StandardMaterial3D_xlvrw")
+
+[node name="Label3D" type="Label3D" parent="ControlRoom/Cooling/Label14" unique_id=1525012634]
+transform = Transform3D(-0.032, 4.83187e-09, 2.11208e-16, 0, -1.39876e-09, 0.032, 4.83187e-09, 0.032, 1.39876e-09, 1.15965e-09, 0.00104, 0.00768)
+modulate = Color(0, 0, 0, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "MAIN
+CONDENSER"
+vertical_alignment = 0
+
+[node name="Label15" type="CSGBox3D" parent="ControlRoom/Cooling" unique_id=247339032]
+transform = Transform3D(0.9354252, -0.0818558, 0.3439158, -2.4067253e-08, 0.97282505, 0.23154286, -0.35352275, -0.21659103, 0.9100045, 1.1014934, 0.11913637, -0.33355197)
+size = Vector3(0.065, 0.001, 0.015)
+material = SubResource("StandardMaterial3D_xlvrw")
+
+[node name="Label3D" type="Label3D" parent="ControlRoom/Cooling/Label15" unique_id=1512659920]
+transform = Transform3D(-0.032, 4.83187e-09, 2.11208e-16, 0, -1.39876e-09, 0.032, 4.83187e-09, 0.032, 1.39876e-09, 1.15965e-09, 0.00104, 0.00768)
+modulate = Color(0, 0, 0, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "HIGH PRESSURE
+FEEDWATER PREHEATER"
+vertical_alignment = 0
+
+[node name="Label16" type="CSGBox3D" parent="ControlRoom/Cooling" unique_id=11520448]
+transform = Transform3D(0.9354252, -0.0818558, 0.3439158, -2.4067253e-08, 0.97282505, 0.23154286, -0.35352275, -0.21659103, 0.9100045, 1.1204089, 0.13187122, -0.28350174)
+size = Vector3(0.065, 0.001, 0.015)
+material = SubResource("StandardMaterial3D_xlvrw")
+
+[node name="Label3D" type="Label3D" parent="ControlRoom/Cooling/Label16" unique_id=1916324628]
+transform = Transform3D(-0.032, 4.83187e-09, 2.11208e-16, 0, -1.39876e-09, 0.032, 4.83187e-09, 0.032, 1.39876e-09, 1.15965e-09, 0.00104, 0.00768)
+modulate = Color(0, 0, 0, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "DIVERTOR
+BLANKET"
+vertical_alignment = 0
+
+[node name="Label17" type="CSGBox3D" parent="ControlRoom/Cooling" unique_id=1462569171]
+transform = Transform3D(0.9354252, -0.0818558, 0.3439158, -2.4067253e-08, 0.97282505, 0.23154286, -0.35352275, -0.21659103, 0.9100045, 1.0516255, 0.085562654, -0.46550262)
+size = Vector3(0.065, 0.001, 0.015)
+material = SubResource("StandardMaterial3D_xlvrw")
+
+[node name="Label3D" type="Label3D" parent="ControlRoom/Cooling/Label17" unique_id=1375602459]
+transform = Transform3D(-0.032, 4.83187e-09, 2.11208e-16, 0, -1.39876e-09, 0.032, 4.83187e-09, 0.032, 1.39876e-09, 1.15965e-09, 0.00104, 0.00768)
+modulate = Color(0, 0, 0, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "STEAM
+GENERATOR"
+vertical_alignment = 0
+
+[node name="Label18" type="CSGBox3D" parent="ControlRoom/Cooling" unique_id=1447772236]
+transform = Transform3D(0.9354252, -0.0818558, 0.3439158, -2.4067253e-08, 0.97282505, 0.23154286, -0.35352275, -0.21659103, 0.9100045, 1.070541, 0.098297514, -0.4154524)
+size = Vector3(0.065, 0.001, 0.015)
+material = SubResource("StandardMaterial3D_xlvrw")
+
+[node name="Label3D" type="Label3D" parent="ControlRoom/Cooling/Label18" unique_id=249921058]
+transform = Transform3D(-0.032, 4.83187e-09, 2.11208e-16, 0, -1.39876e-09, 0.032, 4.83187e-09, 0.032, 1.39876e-09, 1.15965e-09, 0.00104, 0.00768)
+modulate = Color(0, 0, 0, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "PRIMARY
+BLANKET"
+vertical_alignment = 0
+
+[node name="16mm_pushbutton19" parent="ControlRoom/Cooling" unique_id=1127089875 instance=ExtResource("11_fy5k1")]
+transform = Transform3D(0.34391585, -0.081855804, -0.9354252, 0.23154287, 0.97282505, 2.670482e-09, 0.9100045, -0.216591, 0.35352272, 0.8327979, 0.13308282, -0.16704644)
+breakerName = "CondensatePumpABreaker"
+equipmentTag = "Condensate Pump A Control Breaker"
+description = "In the CLOSED position, allows power to be fed from Bus A to the Condensate Pump"
+
+[node name="Label2" type="CSGBox3D" parent="ControlRoom/Cooling/16mm_pushbutton19" unique_id=1214208003]
+transform = Transform3D(-2.98023e-08, -2.98023e-08, 1, -1.49012e-08, 1, -1.49012e-08, -1, -1.49012e-08, 5.96046e-08, 0.0326582, 0.000501633, -0.000205993)
+size = Vector3(0.065, 0.001, 0.015)
+material = SubResource("StandardMaterial3D_xlvrw")
+
+[node name="Label3D" type="Label3D" parent="ControlRoom/Cooling/16mm_pushbutton19/Label2" unique_id=607273383]
+transform = Transform3D(-0.032, 4.83187e-09, 2.11208e-16, 0, -1.39876e-09, 0.032, 4.83187e-09, 0.032, 1.39876e-09, 1.15965e-09, 0.00104, 0.00768)
+modulate = Color(0, 0, 0, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "COND PUMP A
+BREAKER"
+vertical_alignment = 0
+
+[node name="Label3D2" type="Label3D" parent="ControlRoom/Cooling/16mm_pushbutton19/Label2" unique_id=1511805677]
+transform = Transform3D(-0.022, 3.32191e-09, 1.45205e-16, 0, -9.61651e-10, 0.022, 3.32191e-09, 0.022, 9.61651e-10, 0.0312968, 0.00104, -0.00414001)
+modulate = Color(0, 0, 0, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "CB-704"
+horizontal_alignment = 0
+
+[node name="pilotlamp" parent="ControlRoom/Cooling/16mm_pushbutton19" unique_id=144091338 instance=ExtResource("18_iss77")]
+transform = Transform3D(-2.98023e-08, 0, -1, 0, 1, 1.49012e-08, 1, -7.45058e-09, -5.96046e-08, 0.0149994, 0.0062027, 1.90735e-06)
+condition = "CondensatePumpABreaker.isClosed()"
+
+[node name="16mm_pushbutton22" parent="ControlRoom/Cooling" unique_id=1977673824 instance=ExtResource("11_fy5k1")]
+transform = Transform3D(0.34391585, -0.081855804, -0.9354252, 0.23154287, 0.97282505, 2.670482e-09, 0.9100045, -0.216591, 0.35352272, 0.9637574, 0.13308282, -0.21653962)
+breakerName = "AuxFeedwaterPumpBBreaker"
+equipmentTag = "Auxiliary Feedwater Pump B Control Breaker"
+description = "In the CLOSED position, allows power to be fed from Bus B to Auxiliary Feedwater Pump B"
+
+[node name="Label2" type="CSGBox3D" parent="ControlRoom/Cooling/16mm_pushbutton22" unique_id=998959592]
+transform = Transform3D(-2.98023e-08, -2.98023e-08, 1, -1.49012e-08, 1, -1.49012e-08, -1, -1.49012e-08, 5.96046e-08, 0.0326582, 0.000501633, -0.000205993)
+size = Vector3(0.065, 0.001, 0.015)
+material = SubResource("StandardMaterial3D_xlvrw")
+
+[node name="Label3D" type="Label3D" parent="ControlRoom/Cooling/16mm_pushbutton22/Label2" unique_id=1572980153]
+transform = Transform3D(-0.032, 4.83187e-09, 2.11208e-16, 0, -1.39876e-09, 0.032, 4.83187e-09, 0.032, 1.39876e-09, 1.15965e-09, 0.00104, 0.00768)
+modulate = Color(0, 0, 0, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "AUX FEED PUMP B
+BREAKER"
+vertical_alignment = 0
+
+[node name="Label3D2" type="Label3D" parent="ControlRoom/Cooling/16mm_pushbutton22/Label2" unique_id=2129661124]
+transform = Transform3D(-0.022, 3.32191e-09, 1.45205e-16, 0, -9.61651e-10, 0.022, 3.32191e-09, 0.022, 9.61651e-10, 0.0312968, 0.00104, -0.00414001)
+modulate = Color(0, 0, 0, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "CB-705"
+horizontal_alignment = 0
+
+[node name="pilotlamp" parent="ControlRoom/Cooling/16mm_pushbutton22" unique_id=664473852 instance=ExtResource("18_iss77")]
+transform = Transform3D(-2.98023e-08, 0, -1, 0, 1, 1.49012e-08, 1, -7.45058e-09, -5.96046e-08, 0.0149994, 0.0062027, 1.90735e-06)
+condition = "AuxFeedwaterPumpBBreaker.isClosed()"
+
+[node name="16mm_pushbutton17" parent="ControlRoom/Cooling" unique_id=1190550075 instance=ExtResource("17_iss77")]
+transform = Transform3D(0.34391576, -0.081855826, -0.93542445, 0.2315428, 0.9728253, 2.6704798e-09, 0.9100042, -0.21659105, 0.35352242, 0.82021093, 0.08052264, -0.3983671)
+breakerName = "V702"
+equipmentTag = "Bypass to Condenser"
+description = "Drains the steam generator to the condenser hotwell if it is flooded"
+
+[node name="Label2" type="CSGBox3D" parent="ControlRoom/Cooling/16mm_pushbutton17" unique_id=1220317857]
+transform = Transform3D(0, -1.49012e-08, 1, -1.49012e-08, 1, 1.49012e-08, -1, 0, 0, 0.0326576, 0.000499725, -0.000205994)
+size = Vector3(0.065, 0.001, 0.015)
+material = SubResource("StandardMaterial3D_xlvrw")
+
+[node name="Label3D" type="Label3D" parent="ControlRoom/Cooling/16mm_pushbutton17/Label2" unique_id=415813642]
+transform = Transform3D(-0.032, 4.83187e-09, 2.11208e-16, 0, -1.39876e-09, 0.032, 4.83187e-09, 0.032, 1.39876e-09, 1.15965e-09, 0.00104, 0.00768)
+modulate = Color(0, 0, 0, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "BYPASS TO
+CONDENSER"
+vertical_alignment = 0
+
+[node name="Label3D2" type="Label3D" parent="ControlRoom/Cooling/16mm_pushbutton17/Label2" unique_id=1810054968]
+transform = Transform3D(-0.022, 3.32191e-09, 1.45205e-16, 0, -9.61651e-10, 0.022, 3.32191e-09, 0.022, 9.61651e-10, 0.0312968, 0.00104, -0.00414001)
+modulate = Color(0, 0, 0, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "V-702"
+horizontal_alignment = 0
+
+[node name="pilotlamp" parent="ControlRoom/Cooling/16mm_pushbutton17" unique_id=1904058436 instance=ExtResource("18_iss77")]
+transform = Transform3D(-5.96046e-08, 1.49012e-08, -1, 0, 1, -1.49012e-08, 1, 7.45058e-09, 0, 0.0150032, 0.000114441, 0)
+condition = "V702.isOpen()"
+floatCondition = "V702.getPosition()"
+
+[node name="16mm_pushbutton24" parent="ControlRoom/Cooling" unique_id=1603469248 instance=ExtResource("17_iss77")]
+transform = Transform3D(0.34391576, -0.081855826, -0.93542445, 0.2315428, 0.9728253, 2.6704798e-09, 0.9100042, -0.21659105, 0.35352242, 0.8845231, 0.12382114, -0.22819634)
+breakerName = "V700"
+equipmentTag = "Bypass to Feed Preheater"
+description = "Allows condensate to flow into the High Pressure Feedwater Heater, bypassing the Condensate and Feedwater systems"
+
+[node name="Label2" type="CSGBox3D" parent="ControlRoom/Cooling/16mm_pushbutton24" unique_id=75186288]
+transform = Transform3D(0, -1.49012e-08, 1, -1.49012e-08, 1, 1.49012e-08, -1, 0, 0, 0.0326576, 0.000499725, -0.000205994)
+size = Vector3(0.065, 0.001, 0.015)
+material = SubResource("StandardMaterial3D_xlvrw")
+
+[node name="Label3D" type="Label3D" parent="ControlRoom/Cooling/16mm_pushbutton24/Label2" unique_id=929364251]
+transform = Transform3D(-0.032, 4.83187e-09, 2.11208e-16, 0, -1.39876e-09, 0.032, 4.83187e-09, 0.032, 1.39876e-09, 1.15965e-09, 0.00104, 0.00768)
+modulate = Color(0, 0, 0, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "BYPASS TO 
+FEED PREHEATER"
+vertical_alignment = 0
+
+[node name="Label3D2" type="Label3D" parent="ControlRoom/Cooling/16mm_pushbutton24/Label2" unique_id=1395397585]
+transform = Transform3D(-0.022, 3.32191e-09, 1.45205e-16, 0, -9.61651e-10, 0.022, 3.32191e-09, 0.022, 9.61651e-10, 0.0312968, 0.00104, -0.00414001)
+modulate = Color(0, 0, 0, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "V-700"
+horizontal_alignment = 0
+
+[node name="pilotlamp" parent="ControlRoom/Cooling/16mm_pushbutton24" unique_id=1739295711 instance=ExtResource("18_iss77")]
+transform = Transform3D(-5.96046e-08, 1.49012e-08, -1, 0, 1, -1.49012e-08, 1, 7.45058e-09, 0, 0.0150032, 0.000114441, 0)
+condition = "V700.isOpen()"
+floatCondition = "V700.getPosition()"
+
+[node name="16mm_pushbutton25" parent="ControlRoom/Cooling" unique_id=1070129224 instance=ExtResource("17_iss77")]
+transform = Transform3D(0.34391576, -0.081855826, -0.93542445, 0.2315428, 0.9728253, 2.6704798e-09, 0.9100042, -0.21659105, 0.35352242, 0.66666484, 0.10877086, -0.21346042)
+breakerName = "V701"
+equipmentTag = "Condensate Startup Bypass"
+description = "Allows Condensate to flow into the Steam Generator, bypassing the Feedwater system"
+
+[node name="Label2" type="CSGBox3D" parent="ControlRoom/Cooling/16mm_pushbutton25" unique_id=1314301879]
+transform = Transform3D(0, -1.49012e-08, 1, -1.49012e-08, 1, 1.49012e-08, -1, 0, 0, 0.0326576, 0.000499725, -0.000205994)
+size = Vector3(0.065, 0.001, 0.015)
+material = SubResource("StandardMaterial3D_xlvrw")
+
+[node name="Label3D" type="Label3D" parent="ControlRoom/Cooling/16mm_pushbutton25/Label2" unique_id=450290481]
+transform = Transform3D(-0.032, 4.83187e-09, 2.11208e-16, 0, -1.39876e-09, 0.032, 4.83187e-09, 0.032, 1.39876e-09, 1.15965e-09, 0.00104, 0.00768)
+modulate = Color(0, 0, 0, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "CONDENSATE
+STARTUP BYPASS"
+vertical_alignment = 0
+
+[node name="Label3D2" type="Label3D" parent="ControlRoom/Cooling/16mm_pushbutton25/Label2" unique_id=1535355452]
+transform = Transform3D(-0.022, 3.32191e-09, 1.45205e-16, 0, -9.61651e-10, 0.022, 3.32191e-09, 0.022, 9.61651e-10, 0.0312968, 0.00104, -0.00414001)
+modulate = Color(0, 0, 0, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "V-701"
+horizontal_alignment = 0
+
+[node name="pilotlamp" parent="ControlRoom/Cooling/16mm_pushbutton25" unique_id=229670707 instance=ExtResource("18_iss77")]
+transform = Transform3D(-5.96046e-08, 1.49012e-08, -1, 0, 1, -1.49012e-08, 1, 7.45058e-09, 0, 0.0150032, 0.000114441, 0)
+floatCondition = "V701.getPosition()"
+
+[node name="16mm_pushbutton23" parent="ControlRoom/Cooling" unique_id=1090950707 instance=ExtResource("11_fy5k1")]
+transform = Transform3D(0.34391585, -0.081855804, -0.9354252, 0.23154287, 0.97282505, 2.670482e-09, 0.9100045, -0.216591, 0.35352272, 1.0292372, 0.13308282, -0.24128622)
+breakerName = "AuxFeedwaterPumpABreaker"
+equipmentTag = "Auxiliary Feedwater Pump A Control Breaker"
+description = "In the CLOSED position, allows power to be fed from Bus A to Auxiliary Feedwater Pump A"
+
+[node name="Label2" type="CSGBox3D" parent="ControlRoom/Cooling/16mm_pushbutton23" unique_id=711281283]
+transform = Transform3D(-2.98023e-08, -2.98023e-08, 1, -1.49012e-08, 1, -1.49012e-08, -1, -1.49012e-08, 5.96046e-08, 0.0326582, 0.000501633, -0.000205993)
+size = Vector3(0.065, 0.001, 0.015)
+material = SubResource("StandardMaterial3D_xlvrw")
+
+[node name="Label3D" type="Label3D" parent="ControlRoom/Cooling/16mm_pushbutton23/Label2" unique_id=198011309]
+transform = Transform3D(-0.032, 4.83187e-09, 2.11208e-16, 0, -1.39876e-09, 0.032, 4.83187e-09, 0.032, 1.39876e-09, 1.15965e-09, 0.00104, 0.00768)
+modulate = Color(0, 0, 0, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "AUX FEED PUMP A
+BREAKER"
+vertical_alignment = 0
+
+[node name="Label3D2" type="Label3D" parent="ControlRoom/Cooling/16mm_pushbutton23/Label2" unique_id=651053573]
+transform = Transform3D(-0.022, 3.32191e-09, 1.45205e-16, 0, -9.61651e-10, 0.022, 3.32191e-09, 0.022, 9.61651e-10, 0.0312968, 0.00104, -0.00414001)
+modulate = Color(0, 0, 0, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "CB-704"
+horizontal_alignment = 0
+
+[node name="pilotlamp" parent="ControlRoom/Cooling/16mm_pushbutton23" unique_id=492358950 instance=ExtResource("18_iss77")]
+transform = Transform3D(-2.98023e-08, 0, -1, 0, 1, 1.49012e-08, 1, -7.45058e-09, -5.96046e-08, 0.0149994, 0.0062027, 1.90735e-06)
+condition = "AuxFeedwaterPumpABreaker.isClosed()"
+
+[node name="16mm_pushbutton26" parent="ControlRoom/Cooling" unique_id=1965419717 instance=ExtResource("11_fy5k1")]
+transform = Transform3D(0.34391585, -0.081855804, -0.9354252, 0.23154287, 0.97282505, 2.670482e-09, 0.9100045, -0.216591, 0.35352272, 1.1932114, 0.12382111, -0.34485573)
+breakerName = "DPHBBreaker"
+equipmentTag = "Divertor Pre Heating Pump B Control Breaker"
+description = "In the CLOSED position, allows power to be fed from Bus B to the Divertor Pre Heating B Pump"
+
+[node name="Label2" type="CSGBox3D" parent="ControlRoom/Cooling/16mm_pushbutton26" unique_id=511006564]
+transform = Transform3D(-2.98023e-08, -2.98023e-08, 1, -1.49012e-08, 1, -1.49012e-08, -1, -1.49012e-08, 5.96046e-08, 0.0326582, 0.000501633, -0.000205993)
+size = Vector3(0.065, 0.001, 0.015)
+material = SubResource("StandardMaterial3D_xlvrw")
+
+[node name="Label3D" type="Label3D" parent="ControlRoom/Cooling/16mm_pushbutton26/Label2" unique_id=1723670345]
+transform = Transform3D(-0.032, 4.83187e-09, 2.11208e-16, 0, -1.39876e-09, 0.032, 4.83187e-09, 0.032, 1.39876e-09, 1.15965e-09, 0.00104, 0.00768)
+modulate = Color(0, 0, 0, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "DPH PUMP B
+BREAKER"
+vertical_alignment = 0
+
+[node name="Label3D2" type="Label3D" parent="ControlRoom/Cooling/16mm_pushbutton26/Label2" unique_id=710669267]
+transform = Transform3D(-0.022, 3.32191e-09, 1.45205e-16, 0, -9.61651e-10, 0.022, 3.32191e-09, 0.022, 9.61651e-10, 0.0312968, 0.00104, -0.00414001)
+modulate = Color(0, 0, 0, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "CB-703"
+horizontal_alignment = 0
+
+[node name="pilotlamp" parent="ControlRoom/Cooling/16mm_pushbutton26" unique_id=1971126704 instance=ExtResource("18_iss77")]
+transform = Transform3D(-2.98023e-08, 0, -1, 0, 1, 1.49012e-08, 1, -7.45058e-09, -5.96046e-08, 0.0149994, 0.0062027, 1.90735e-06)
+condition = "DPHBBreaker.isClosed()"
+
+[node name="16mm_pushbutton27" parent="ControlRoom/Cooling" unique_id=1727026729 instance=ExtResource("11_fy5k1")]
+transform = Transform3D(0.34391585, -0.081855804, -0.9354252, 0.23154287, 0.97282505, 2.670482e-09, 0.9100045, -0.216591, 0.35352272, 1.2104071, 0.13539825, -0.2993555)
+breakerName = "DPHABreaker"
+equipmentTag = "Divertor Pre Heating Pump A Control Breaker"
+description = "In the CLOSED position, allows power to be fed from Bus A to the Divertor Pre Heating A Pump"
+
+[node name="Label2" type="CSGBox3D" parent="ControlRoom/Cooling/16mm_pushbutton27" unique_id=151759307]
+transform = Transform3D(-2.98023e-08, -2.98023e-08, 1, -1.49012e-08, 1, -1.49012e-08, -1, -1.49012e-08, 5.96046e-08, 0.0326582, 0.000501633, -0.000205993)
+size = Vector3(0.065, 0.001, 0.015)
+material = SubResource("StandardMaterial3D_xlvrw")
+
+[node name="Label3D" type="Label3D" parent="ControlRoom/Cooling/16mm_pushbutton27/Label2" unique_id=1260750982]
+transform = Transform3D(-0.032, 4.83187e-09, 2.11208e-16, 0, -1.39876e-09, 0.032, 4.83187e-09, 0.032, 1.39876e-09, 1.15965e-09, 0.00104, 0.00768)
+modulate = Color(0, 0, 0, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "DPH PUMP A
+BREAKER"
+vertical_alignment = 0
+
+[node name="Label3D2" type="Label3D" parent="ControlRoom/Cooling/16mm_pushbutton27/Label2" unique_id=1732566339]
+transform = Transform3D(-0.022, 3.32191e-09, 1.45205e-16, 0, -9.61651e-10, 0.022, 3.32191e-09, 0.022, 9.61651e-10, 0.0312968, 0.00104, -0.00414001)
+modulate = Color(0, 0, 0, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "CB-702"
+horizontal_alignment = 0
+
+[node name="pilotlamp" parent="ControlRoom/Cooling/16mm_pushbutton27" unique_id=936723561 instance=ExtResource("18_iss77")]
+transform = Transform3D(-2.98023e-08, 0, -1, 0, 1, 1.49012e-08, 1, -7.45058e-09, -5.96046e-08, 0.0149994, 0.0062027, 1.90735e-06)
+condition = "DPHABreaker.isClosed()"
+
+[node name="16mm_pushbutton28" parent="ControlRoom/Cooling" unique_id=839158085 instance=ExtResource("11_fy5k1")]
+transform = Transform3D(0.34391585, -0.081855804, -0.9354252, 0.23154287, 0.97282505, 2.670482e-09, 0.9100045, -0.216591, 0.35352272, 1.1433436, 0.09024739, -0.47680634)
+breakerName = "RCPBBreaker"
+equipmentTag = "Reactor Coolant Pump B Control Breaker"
+description = "In the CLOSED position, allows power to be fed from Bus B to the Reactor Coolant Pump"
+
+[node name="Label2" type="CSGBox3D" parent="ControlRoom/Cooling/16mm_pushbutton28" unique_id=287305869]
+transform = Transform3D(-2.98023e-08, -2.98023e-08, 1, -1.49012e-08, 1, -1.49012e-08, -1, -1.49012e-08, 5.96046e-08, 0.0326582, 0.000501633, -0.000205993)
+size = Vector3(0.065, 0.001, 0.015)
+material = SubResource("StandardMaterial3D_xlvrw")
+
+[node name="Label3D" type="Label3D" parent="ControlRoom/Cooling/16mm_pushbutton28/Label2" unique_id=290776430]
+transform = Transform3D(-0.032, 4.83187e-09, 2.11208e-16, 0, -1.39876e-09, 0.032, 4.83187e-09, 0.032, 1.39876e-09, 1.15965e-09, 0.00104, 0.00768)
+modulate = Color(0, 0, 0, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "RCP PUMP B
+BREAKER"
+vertical_alignment = 0
+
+[node name="Label3D2" type="Label3D" parent="ControlRoom/Cooling/16mm_pushbutton28/Label2" unique_id=268477879]
+transform = Transform3D(-0.022, 3.32191e-09, 1.45205e-16, 0, -9.61651e-10, 0.022, 3.32191e-09, 0.022, 9.61651e-10, 0.0312968, 0.00104, -0.00414001)
+modulate = Color(0, 0, 0, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "CB-701"
+horizontal_alignment = 0
+
+[node name="pilotlamp" parent="ControlRoom/Cooling/16mm_pushbutton28" unique_id=1328682334 instance=ExtResource("18_iss77")]
+transform = Transform3D(-2.98023e-08, 0, -1, 0, 1, 1.49012e-08, 1, -7.45058e-09, -5.96046e-08, 0.0149994, 0.0062027, 1.90735e-06)
+condition = "RCPBBreaker.isClosed()"
+
+[node name="16mm_pushbutton29" parent="ControlRoom/Cooling" unique_id=1046771319 instance=ExtResource("11_fy5k1")]
+transform = Transform3D(0.34391585, -0.081855804, -0.9354252, 0.23154287, 0.97282505, 2.670482e-09, 0.9100045, -0.216591, 0.35352272, 1.1605393, 0.10182454, -0.43130612)
+breakerName = "RCPABreaker"
+equipmentTag = "Reactor Coolant Pump A"
+description = "In the CLOSED position, allows power to be fed from Bus A to the Reactor Coolant Pump"
+
+[node name="Label2" type="CSGBox3D" parent="ControlRoom/Cooling/16mm_pushbutton29" unique_id=1184940789]
+transform = Transform3D(-2.98023e-08, -2.98023e-08, 1, -1.49012e-08, 1, -1.49012e-08, -1, -1.49012e-08, 5.96046e-08, 0.0326582, 0.000501633, -0.000205993)
+size = Vector3(0.065, 0.001, 0.015)
+material = SubResource("StandardMaterial3D_xlvrw")
+
+[node name="Label3D" type="Label3D" parent="ControlRoom/Cooling/16mm_pushbutton29/Label2" unique_id=1179290358]
+transform = Transform3D(-0.032, 4.83187e-09, 2.11208e-16, 0, -1.39876e-09, 0.032, 4.83187e-09, 0.032, 1.39876e-09, 1.15965e-09, 0.00104, 0.00768)
+modulate = Color(0, 0, 0, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "RCP PUMP A
+BREAKER"
+vertical_alignment = 0
+
+[node name="Label3D2" type="Label3D" parent="ControlRoom/Cooling/16mm_pushbutton29/Label2" unique_id=879369985]
+transform = Transform3D(-0.022, 3.32191e-09, 1.45205e-16, 0, -9.61651e-10, 0.022, 3.32191e-09, 0.022, 9.61651e-10, 0.0312968, 0.00104, -0.00414001)
+modulate = Color(0, 0, 0, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "CB-700"
+horizontal_alignment = 0
+
+[node name="pilotlamp" parent="ControlRoom/Cooling/16mm_pushbutton29" unique_id=1794804209 instance=ExtResource("18_iss77")]
+transform = Transform3D(-2.98023e-08, 0, -1, 0, 1, 1.49012e-08, 1, -7.45058e-09, -5.96046e-08, 0.0149994, 0.0062027, 1.90735e-06)
+condition = "RCPABreaker.isClosed()"
+
+[node name="16mm_pushbutton20" parent="ControlRoom/Cooling" unique_id=1028722296 instance=ExtResource("11_fy5k1")]
+transform = Transform3D(0.34391585, -0.081855804, -0.9354252, 0.23154287, 0.97282505, 2.670482e-09, 0.9100045, -0.216591, 0.35352272, 0.731207, 0.108770825, -0.23785031)
 breakerName = "FeedwaterPumpBBreaker"
 equipmentTag = "Feedwater Pump B Control Breaker"
 description = "In the CLOSED position, allows power to be fed from Bus B to the Feedwater Pump"
 
-[node name="Label2" type="CSGBox3D" parent="ControlRoom/Cooling/SBM8" unique_id=544616241]
-transform = Transform3D(-1, -2.9802298e-08, 1.589321e-08, -2.9802298e-08, 1, -5.96047e-08, 7.351369e-08, -1.4901198e-08, -1, 3.1786418e-10, 0.0009999988, -0.065000005)
+[node name="Label2" type="CSGBox3D" parent="ControlRoom/Cooling/16mm_pushbutton20" unique_id=315227476]
+transform = Transform3D(-2.98023e-08, -2.98023e-08, 1, -1.49012e-08, 1, -1.49012e-08, -1, -1.49012e-08, 5.96046e-08, 0.0326582, 0.000501633, -0.000205993)
 size = Vector3(0.065, 0.001, 0.015)
 material = SubResource("StandardMaterial3D_xlvrw")
 
-[node name="Label3D" type="Label3D" parent="ControlRoom/Cooling/SBM8/Label2" unique_id=1045197588]
+[node name="Label3D" type="Label3D" parent="ControlRoom/Cooling/16mm_pushbutton20/Label2" unique_id=2099730563]
 transform = Transform3D(-0.032, 4.83187e-09, 2.11208e-16, 0, -1.39876e-09, 0.032, 4.83187e-09, 0.032, 1.39876e-09, 1.15965e-09, 0.00104, 0.00768)
 modulate = Color(0, 0, 0, 1)
 outline_modulate = Color(0, 0, 0, 0)
@@ -2662,19 +3239,111 @@ text = "FEED PUMP B
 BREAKER"
 vertical_alignment = 0
 
-[node name="Label3D2" type="Label3D" parent="ControlRoom/Cooling/SBM8/Label2" unique_id=816571432]
+[node name="Label3D2" type="Label3D" parent="ControlRoom/Cooling/16mm_pushbutton20/Label2" unique_id=1595950567]
 transform = Transform3D(-0.022, 3.32191e-09, 1.45205e-16, 0, -9.61651e-10, 0.022, 3.32191e-09, 0.022, 9.61651e-10, 0.0312968, 0.00104, -0.00414001)
 modulate = Color(0, 0, 0, 1)
 outline_modulate = Color(0, 0, 0, 0)
 text = "CB-707"
 horizontal_alignment = 0
 
-[node name="pilotlamp" parent="ControlRoom/Cooling/SBM8" unique_id=586444228 instance=ExtResource("18_iss77")]
-transform = Transform3D(1, 0, -1.589321e-08, -7.45058e-09, 1, 2.235178e-08, -1.3909089e-08, -7.4505797e-09, 1, -5.9876095e-07, 0.0062027, -0.04499809)
+[node name="pilotlamp" parent="ControlRoom/Cooling/16mm_pushbutton20" unique_id=2110898009 instance=ExtResource("18_iss77")]
+transform = Transform3D(-2.98023e-08, 0, -1, 0, 1, 1.49012e-08, 1, -7.45058e-09, -5.96046e-08, 0.0149994, 0.0062027, 1.90735e-06)
 condition = "FeedwaterPumpBBreaker.isClosed()"
 
+[node name="16mm_pushbutton21" parent="ControlRoom/Cooling" unique_id=829389855 instance=ExtResource("11_fy5k1")]
+transform = Transform3D(0.34391585, -0.081855804, -0.9354252, 0.23154287, 0.97282505, 2.670482e-09, 0.9100045, -0.216591, 0.35352272, 0.7966881, 0.10877037, -0.26259613)
+breakerName = "FeedwaterPumpABreaker"
+equipmentTag = "Feedwater Pump A Control Breaker"
+description = "In the CLOSED position, allows power to be fed from Bus A to the Feedwater Pump"
+
+[node name="Label2" type="CSGBox3D" parent="ControlRoom/Cooling/16mm_pushbutton21" unique_id=692507561]
+transform = Transform3D(-2.98023e-08, -2.98023e-08, 1, -1.49012e-08, 1, -1.49012e-08, -1, -1.49012e-08, 5.96046e-08, 0.0326582, 0.000501633, -0.000205993)
+size = Vector3(0.065, 0.001, 0.015)
+material = SubResource("StandardMaterial3D_xlvrw")
+
+[node name="Label3D" type="Label3D" parent="ControlRoom/Cooling/16mm_pushbutton21/Label2" unique_id=91476178]
+transform = Transform3D(-0.032, 4.83187e-09, 2.11208e-16, 0, -1.39876e-09, 0.032, 4.83187e-09, 0.032, 1.39876e-09, 1.15965e-09, 0.00104, 0.00768)
+modulate = Color(0, 0, 0, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "FEED PUMP A
+BREAKER"
+vertical_alignment = 0
+
+[node name="Label3D2" type="Label3D" parent="ControlRoom/Cooling/16mm_pushbutton21/Label2" unique_id=240873713]
+transform = Transform3D(-0.022, 3.32191e-09, 1.45205e-16, 0, -9.61651e-10, 0.022, 3.32191e-09, 0.022, 9.61651e-10, 0.0312968, 0.00104, -0.00414001)
+modulate = Color(0, 0, 0, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "CB-706"
+horizontal_alignment = 0
+
+[node name="pilotlamp" parent="ControlRoom/Cooling/16mm_pushbutton21" unique_id=1842096414 instance=ExtResource("18_iss77")]
+transform = Transform3D(-2.98023e-08, 0, -1, 0, 1, 1.49012e-08, 1, -7.45058e-09, -5.96046e-08, 0.0149994, 0.0062027, 1.90735e-06)
+condition = "FeedwaterPumpABreaker.isClosed()"
+
+[node name="controller" parent="ControlRoom/Cooling" unique_id=751792108 instance=ExtResource("30_otx46")]
+transform = Transform3D(-0.9354252, -0.08185581, -0.34391564, -7.4505784e-09, 0.97282517, -0.23154277, 0.3535227, -0.21659103, -0.9100041, 0.9823189, 0.086073875, -0.36543655)
+rate = 0.01
+controllerName = "V703Controller"
+maxValue = 20.0
+majorStep = 2.0
+minorDivisions = 2
+unit = "METERS"
+equipmentTag = "Startup Feed Control Valve Level Controller"
+description = "Controls the Steam Generator level via throttling V-703 \"STARTUP FEED CONTROL VALVE\""
+
+[node name="Label2" type="CSGBox3D" parent="ControlRoom/Cooling/controller" unique_id=743621601]
+transform = Transform3D(-1, -2.23517e-08, 2.98023e-08, -1.49012e-08, 1, -1.49012e-08, 5.96046e-08, 1.49012e-08, -1, 1.90735e-06, 0.0164413, -0.0649986)
+size = Vector3(0.065, 0.001, 0.015)
+material = SubResource("StandardMaterial3D_xlvrw")
+
+[node name="Label3D" type="Label3D" parent="ControlRoom/Cooling/controller/Label2" unique_id=385591092]
+transform = Transform3D(-0.032, 4.83187e-09, 2.11208e-16, 0, -1.39876e-09, 0.032, 4.83187e-09, 0.032, 1.39876e-09, 1.15965e-09, 0.00104, 0.00768)
+modulate = Color(0, 0, 0, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "STARTUP FEED CONTROL
+VALVE"
+vertical_alignment = 0
+
+[node name="Label3D2" type="Label3D" parent="ControlRoom/Cooling/controller/Label2" unique_id=603582719]
+transform = Transform3D(-0.022, 3.32191e-09, 1.45205e-16, 0, -9.61651e-10, 0.022, 3.32191e-09, 0.022, 9.61651e-10, 0.0312968, 0.00104, -0.00414001)
+modulate = Color(0, 0, 0, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "C-703"
+horizontal_alignment = 0
+
+[node name="controller2" parent="ControlRoom/Cooling" unique_id=133386093 instance=ExtResource("30_otx46")]
+transform = Transform3D(-0.9354252, -0.08185581, -0.34391564, -7.4505784e-09, 0.97282517, -0.23154277, 0.3535227, -0.21659103, -0.9100041, 0.9149666, 0.086073875, -0.3399849)
+rate = 0.01
+controllerName = "V704Controller"
+maxValue = 20.0
+majorStep = 2.0
+minorDivisions = 2
+unit = "METERS"
+equipmentTag = "Feed Control Valve Level Controller"
+description = "Controls the Steam Generator level via throttling V-704 \"FEED CONTROL VALVE\""
+
+[node name="Label2" type="CSGBox3D" parent="ControlRoom/Cooling/controller2" unique_id=730135499]
+transform = Transform3D(-1, -2.23517e-08, 2.98023e-08, -1.49012e-08, 1, -1.49012e-08, 5.96046e-08, 1.49012e-08, -1, 1.90735e-06, 0.0164413, -0.0649986)
+size = Vector3(0.065, 0.001, 0.015)
+material = SubResource("StandardMaterial3D_xlvrw")
+
+[node name="Label3D" type="Label3D" parent="ControlRoom/Cooling/controller2/Label2" unique_id=1809769800]
+transform = Transform3D(-0.032, 4.83187e-09, 2.11208e-16, 0, -1.39876e-09, 0.032, 4.83187e-09, 0.032, 1.39876e-09, 1.15965e-09, 0.00104, 0.00768)
+modulate = Color(0, 0, 0, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "FEED CONTROL
+VALVE"
+vertical_alignment = 0
+
+[node name="Label3D2" type="Label3D" parent="ControlRoom/Cooling/controller2/Label2" unique_id=1068421358]
+transform = Transform3D(-0.022, 3.32191e-09, 1.45205e-16, 0, -9.61651e-10, 0.022, 3.32191e-09, 0.022, 9.61651e-10, 0.0312968, 0.00104, -0.00414001)
+modulate = Color(0, 0, 0, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "C-704"
+horizontal_alignment = 0
+
 [node name="FD10" parent="ControlRoom/Cooling" unique_id=1251060559 instance=ExtResource("12_akxrc")]
-transform = Transform3D(0.935425, -0.325399, 0.138185, 7.45058e-09, 0.390877, 0.920443, -0.353525, -0.861005, 0.365637, 1.1307678, 0.2678957, -0.11195755)
+transform = Transform3D(0.935425, -0.325399, 0.138185, 7.45058e-09, 0.390877, 0.920443, -0.353525, -0.861005, 0.365637, 1.1681849, 0.2678957, -0.12609854)
 page = ExtResource("34_p7oqj")
 updateEvery = 0.25
 
@@ -2699,7 +3368,7 @@ text = "FD-PRIM"
 horizontal_alignment = 0
 
 [node name="FD11" parent="ControlRoom/Cooling" unique_id=2124972060 instance=ExtResource("12_akxrc")]
-transform = Transform3D(0.935425, -0.325399, 0.138185, 7.45058e-09, 0.390877, 0.920443, -0.353525, -0.861005, 0.365637, 0.8651085, 0.2678957, -0.011554718)
+transform = Transform3D(0.935425, -0.325399, 0.138185, 7.45058e-09, 0.390877, 0.920443, -0.353525, -0.861005, 0.365637, 0.9025255, 0.2678957, -0.025695719)
 page = ExtResource("35_aobm4")
 updateEvery = 0.25
 
@@ -5413,8 +6082,8 @@ vertical_alignment = 0
 [node name="T_CenterLeft_edgewisegauge12" parent="ControlRoom/Turbine" unique_id=1743056112 instance=ExtResource("18_8j1ou")]
 transform = Transform3D(-0.935444, 0.32850468, 0.1304958, 0.0056992774, 0.3831491, -0.9236689, -0.3534289, -0.86329675, -0.36028677, -2.1440253, 0.47913596, 0.09429505)
 expression = "CondCircPumpA.getRpm()"
-maxValue = 1500.0
-majorStep = 100.0
+maxValue = 400.0
+majorStep = 50.0
 minorDivisions = 4
 unit = "RPM"
 previewValue = 1800.0
@@ -5443,8 +6112,8 @@ previewValue = 1800.0
 [node name="T_CenterLeft_edgewisegauge14" parent="ControlRoom/Turbine" unique_id=9596867 instance=ExtResource("18_8j1ou")]
 transform = Transform3D(-0.935444, 0.32850468, 0.1304958, 0.0056992774, 0.3831491, -0.9236689, -0.3534289, -0.86329675, -0.36028677, -2.2113776, 0.47954604, 0.06884339)
 expression = "CondCircPumpB.getRpm()"
-maxValue = 1500.0
-majorStep = 100.0
+maxValue = 400.0
+majorStep = 50.0
 minorDivisions = 4
 unit = "RPM"
 previewValue = 1800.0
@@ -6242,7 +6911,7 @@ horizontal_alignment = 0
 transform = Transform3D(-2.98023e-08, 0, -1, 0, 1, 1.49012e-08, 1, -7.45058e-09, -5.96046e-08, 0.0149994, 0.0062027, 1.90735e-06)
 condition = "NeutralBeamD.energized()"
 
-[node name="16mm_pushbutton21" parent="ControlRoom/Plasma" unique_id=1427436941 instance=ExtResource("11_fy5k1")]
+[node name="16mm_pushbutton21" parent="ControlRoom/Plasma" unique_id=990082296 instance=ExtResource("11_fy5k1")]
 transform = Transform3D(5.0246716e-05, -1.2032688e-05, -0.99999917, 0.23154302, 0.972825, -2.663798e-09, 0.97282434, -0.23154272, 5.173683e-05, -41.326427, 8.613765, -45.609512)
 breakerName = "FilamentBreaker"
 equipmentTag = "Ion Filament Breaker"
@@ -6272,7 +6941,7 @@ horizontal_alignment = 0
 transform = Transform3D(-2.98023e-08, 0, -1, 0, 1, 1.49012e-08, 1, -7.45058e-09, -5.96046e-08, 0.0149994, 0.0062027, 1.90735e-06)
 condition = "FilamentBreaker.isClosed() and not RGA.interlock"
 
-[node name="T_CenterLeft_valvecontrol3" parent="ControlRoom/Plasma" unique_id=1190550075 instance=ExtResource("17_iss77")]
+[node name="T_CenterLeft_valvecontrol3" parent="ControlRoom/Plasma" unique_id=120844289 instance=ExtResource("17_iss77")]
 transform = Transform3D(5.024671e-05, -1.2032687e-05, -0.99999917, 0.23154299, 0.97282493, -2.663798e-09, 0.9728242, -0.2315427, 5.173683e-05, -41.256428, 8.613765, -45.609516)
 breakerName = "RGAIsolValve"
 equipmentTag = "RGA Isolation Valve"
@@ -6303,7 +6972,7 @@ transform = Transform3D(-2.98023e-08, 0, -1, 0, 1, 1.49012e-08, 1, -7.45058e-09,
 floatCondition = "RGAIsolValve.getPosition()"
 
 [node name="16mm_pushbutton22" parent="ControlRoom/Plasma" unique_id=692425810 instance=ExtResource("11_fy5k1")]
-transform = Transform3D(5.0246716e-05, -1.2032688e-05, -0.99999917, 0.23154302, 0.972825, -2.663798e-09, 0.97282434, -0.23154272, 5.173683e-05, -41.246433, 8.591768, -45.70193)
+transform = Transform3D(5.0246716e-05, -1.2032688e-05, -0.99999917, 0.23154302, 0.972825, -2.663798e-09, 0.97282434, -0.23154272, 5.173683e-05, -41.246433, 8.585769, -45.70193)
 breakerName = "RGARunButton"
 equipmentTag = "Mass Sweep Run"
 description = "Allows the graph to update"
@@ -6333,7 +7002,7 @@ text = "RUN"
 vertical_alignment = 0
 
 [node name="16mm_pushbutton23" parent="ControlRoom/Plasma" unique_id=86879336 instance=ExtResource("11_fy5k1")]
-transform = Transform3D(5.0246716e-05, -1.2032688e-05, -0.99999917, 0.23154302, 0.972825, -2.663798e-09, 0.97282434, -0.23154272, 5.173683e-05, -41.266434, 8.591768, -45.70193)
+transform = Transform3D(5.0246716e-05, -1.2032688e-05, -0.99999917, 0.23154302, 0.972825, -2.663798e-09, 0.97282434, -0.23154272, 5.173683e-05, -41.266434, 8.585769, -45.70193)
 breakerName = "RGAHoldButton"
 equipmentTag = "Mass Sweep Hold"
 description = "Inhibits the graph from updating"
@@ -6399,7 +7068,7 @@ text = "HOLD"
 vertical_alignment = 0
 
 [node name="16mm_pushbutton24" parent="ControlRoom/Plasma" unique_id=1230874224 instance=ExtResource("11_fy5k1")]
-transform = Transform3D(5.0246716e-05, -1.2032688e-05, -0.99999917, 0.23154302, 0.972825, -2.663798e-09, 0.97282434, -0.23154272, 5.173683e-05, -41.316433, 8.591768, -45.701927)
+transform = Transform3D(5.0246716e-05, -1.2032688e-05, -0.99999917, 0.23154302, 0.972825, -2.663798e-09, 0.97282434, -0.23154272, 5.173683e-05, -41.316433, 8.585769, -45.701927)
 breakerName = "RGAPanLeftBreaker"
 equipmentTag = "Mass Sweep Pan Left"
 description = "Pans the Mass Sweep graph left"
@@ -6429,7 +7098,7 @@ text = "L"
 vertical_alignment = 0
 
 [node name="16mm_pushbutton25" parent="ControlRoom/Plasma" unique_id=77162580 instance=ExtResource("11_fy5k1")]
-transform = Transform3D(5.0246716e-05, -1.2032688e-05, -0.99999917, 0.23154302, 0.972825, -2.663798e-09, 0.97282434, -0.23154272, 5.173683e-05, -41.336433, 8.591768, -45.701927)
+transform = Transform3D(5.0246716e-05, -1.2032688e-05, -0.99999917, 0.23154302, 0.972825, -2.663798e-09, 0.97282434, -0.23154272, 5.173683e-05, -41.336433, 8.585769, -45.701927)
 breakerName = "RGAPanRightBreaker"
 equipmentTag = "Mass Sweep Pan Right"
 description = "Pans the Mass Sweep graph right"
@@ -6447,7 +7116,7 @@ text = "R"
 vertical_alignment = 0
 
 [node name="Label2" type="CSGBox3D" parent="ControlRoom/Plasma" unique_id=1985802598]
-transform = Transform3D(0.99999917, -1.2017788e-05, 5.018711e-05, -1.8732976e-08, 0.972825, 0.231543, -5.1762374e-05, -0.23154275, 0.97282434, -41.396225, 8.596345, -45.68486)
+transform = Transform3D(0.99999917, -1.2017788e-05, 5.018711e-05, -1.8732976e-08, 0.972825, 0.231543, -5.1762374e-05, -0.23154275, 0.97282434, -41.396225, 8.590345, -45.68486)
 size = Vector3(0.065, 0.001, 0.015)
 material = SubResource("StandardMaterial3D_xlvrw")
 
@@ -6459,7 +7128,7 @@ text = "MASS CURSOR"
 vertical_alignment = 0
 
 [node name="16mm_pushbutton28" parent="ControlRoom/Plasma" unique_id=695736240 instance=ExtResource("11_fy5k1")]
-transform = Transform3D(5.0246716e-05, -1.2032688e-05, -0.99999917, 0.23154302, 0.972825, -2.663798e-09, 0.97282434, -0.23154272, 5.173683e-05, -41.39643, 8.591768, -45.701923)
+transform = Transform3D(5.0246716e-05, -1.2032688e-05, -0.99999917, 0.23154302, 0.972825, -2.663798e-09, 0.97282434, -0.23154272, 5.173683e-05, -41.39643, 8.585769, -45.701923)
 breakerName = "RGAMassCursorLeftBreaker"
 equipmentTag = "Mass Sweep Cursor Left"
 description = "Moves the cursor left on the Mass Sweep graph"
@@ -6477,7 +7146,7 @@ text = "L"
 vertical_alignment = 0
 
 [node name="16mm_pushbutton30" parent="ControlRoom/Plasma" unique_id=717506094 instance=ExtResource("11_fy5k1")]
-transform = Transform3D(5.0246716e-05, -1.2032688e-05, -0.99999917, 0.23154302, 0.972825, -2.663798e-09, 0.97282434, -0.23154272, 5.173683e-05, -41.37643, 8.591768, -45.701923)
+transform = Transform3D(5.0246716e-05, -1.2032688e-05, -0.99999917, 0.23154302, 0.972825, -2.663798e-09, 0.97282434, -0.23154272, 5.173683e-05, -41.37643, 8.585769, -45.701923)
 breakerName = "RGAMassCursorEnableBreaker"
 equipmentTag = "Mass Sweep Cursor Enable"
 description = "Toggles cursor visibility on the Mass Sweep graph"
@@ -6495,7 +7164,7 @@ text = "ENA"
 vertical_alignment = 0
 
 [node name="16mm_pushbutton29" parent="ControlRoom/Plasma" unique_id=427178013 instance=ExtResource("11_fy5k1")]
-transform = Transform3D(5.0246716e-05, -1.2032688e-05, -0.99999917, 0.23154302, 0.972825, -2.663798e-09, 0.97282434, -0.23154272, 5.173683e-05, -41.41643, 8.591768, -45.701923)
+transform = Transform3D(5.0246716e-05, -1.2032688e-05, -0.99999917, 0.23154302, 0.972825, -2.663798e-09, 0.97282434, -0.23154272, 5.173683e-05, -41.41643, 8.585769, -45.701923)
 breakerName = "RGAMassCursorRightBreaker"
 equipmentTag = "Mass Sweep Cursor Right"
 description = "Moves the cursor right on the Mass Sweep graph"

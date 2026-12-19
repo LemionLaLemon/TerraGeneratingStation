@@ -65,6 +65,7 @@ corner_detail = 5
 [node name="Loading" type="CanvasLayer" unique_id=1865358053 node_paths=PackedStringArray("bar", "label", "hide_when_done")]
 layer = 50
 script = ExtResource("1_ecfth")
+bypass_loading = true
 bar = NodePath("MarginContainer/ProgressBar")
 label = NodePath("MarginContainer/ProgressBar/Label")
 hide_when_done = NodePath("MarginContainer/ProgressBar")

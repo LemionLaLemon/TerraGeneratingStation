@@ -1,7 +1,7 @@
 extends ColorRect
 
-@export var min_value: float = 1e-11
-@export var max_value: float = 1e-5
+@export var min_value: float = 1e-9
+@export var max_value: float = 1e-1
 @export var alarm_low: float = -INF
 @export var alarm_high: float = INF
 @export var normal_color: Color = Color("#00FF00")

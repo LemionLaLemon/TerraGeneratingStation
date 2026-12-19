@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://du1i8vrdghanp" path="res://FD_pages/rg2.gd" id="1_40wnl"]
 [ext_resource type="Texture2D" uid="uid://dthpn8m7ohgn4" path="res://imported/FD-RG2.svg" id="2_40wnl"]
 [ext_resource type="FontFile" uid="uid://dh04hvxxdo5mk" path="res://external/VCR_OSD_MONO_1.001.ttf" id="3_vgydu"]
+[ext_resource type="Texture2D" uid="uid://c71tby446o44w" path="res://imported/arrow.png" id="5_36li7"]
 [ext_resource type="Script" uid="uid://be35edo75vck4" path="res://FD_pages/element_bar.gd" id="8_il8ev"]
 
 [node name="Rg2" type="Control" unique_id=2039524964]
@@ -69,6 +70,190 @@ offset_bottom = 39.0
 theme_override_fonts/font = ExtResource("3_vgydu")
 theme_override_font_sizes/font_size = 20
 text = "0.25s"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CURSORPOS" type="Label" parent="." unique_id=10197735]
+custom_maximum_size = Vector2(60, 20)
+layout_mode = 0
+offset_left = 602.0
+offset_top = 1.0
+offset_right = 639.0
+offset_bottom = 20.0
+theme_override_fonts/font = ExtResource("3_vgydu")
+theme_override_font_sizes/font_size = 20
+text = "100"
+vertical_alignment = 1
+
+[node name="Label5" type="Label" parent="." unique_id=713123351]
+custom_maximum_size = Vector2(60, 20)
+layout_mode = 0
+offset_left = 380.0
+offset_top = 1.0
+offset_right = 440.0
+offset_bottom = 20.0
+theme_override_fonts/font = ExtResource("3_vgydu")
+theme_override_font_sizes/font_size = 20
+text = "CUSOR POSITION"
+vertical_alignment = 1
+
+[node name="Label6" type="Label" parent="." unique_id=1516956098]
+custom_maximum_size = Vector2(60, 20)
+layout_mode = 0
+offset_left = 415.0
+offset_top = 21.0
+offset_right = 475.0
+offset_bottom = 40.0
+theme_override_fonts/font = ExtResource("3_vgydu")
+theme_override_font_sizes/font_size = 20
+text = "PRESSURE Pa"
+vertical_alignment = 1
+
+[node name="PRESSURE" type="Label" parent="." unique_id=2039031610]
+custom_maximum_size = Vector2(60, 20)
+layout_mode = 0
+offset_left = 555.0
+offset_top = 20.0
+offset_right = 615.0
+offset_bottom = 39.0
+theme_override_fonts/font = ExtResource("3_vgydu")
+theme_override_font_sizes/font_size = 20
+text = "1.00e-9"
+vertical_alignment = 1
+
+[node name="XLabels" type="Control" parent="." unique_id=602470086]
+anchors_preset = 0
+offset_left = 104.0
+offset_top = 452.0
+offset_right = 144.0
+offset_bottom = 492.0
+
+[node name="1" type="Label" parent="XLabels" unique_id=857236926]
+custom_maximum_size = Vector2(60, 20)
+layout_mode = 0
+offset_top = -4.0
+offset_right = 60.0
+offset_bottom = 15.0
+theme_override_fonts/font = ExtResource("3_vgydu")
+theme_override_font_sizes/font_size = 12
+text = "6"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="2" type="Label" parent="XLabels" unique_id=150783310]
+custom_maximum_size = Vector2(60, 20)
+layout_mode = 0
+offset_left = 54.0
+offset_top = -4.0
+offset_right = 114.0
+offset_bottom = 15.0
+theme_override_fonts/font = ExtResource("3_vgydu")
+theme_override_font_sizes/font_size = 12
+text = "6"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="3" type="Label" parent="XLabels" unique_id=80551633]
+custom_maximum_size = Vector2(60, 20)
+layout_mode = 0
+offset_left = 108.0
+offset_top = -4.0
+offset_right = 168.0
+offset_bottom = 15.0
+theme_override_fonts/font = ExtResource("3_vgydu")
+theme_override_font_sizes/font_size = 12
+text = "6"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="4" type="Label" parent="XLabels" unique_id=335071171]
+custom_maximum_size = Vector2(60, 20)
+layout_mode = 0
+offset_left = 162.0
+offset_top = -4.0
+offset_right = 222.0
+offset_bottom = 15.0
+theme_override_fonts/font = ExtResource("3_vgydu")
+theme_override_font_sizes/font_size = 12
+text = "6"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="5" type="Label" parent="XLabels" unique_id=2111338075]
+custom_maximum_size = Vector2(60, 20)
+layout_mode = 0
+offset_left = 216.0
+offset_top = -4.0
+offset_right = 276.0
+offset_bottom = 15.0
+theme_override_fonts/font = ExtResource("3_vgydu")
+theme_override_font_sizes/font_size = 12
+text = "6"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="6" type="Label" parent="XLabels" unique_id=878870606]
+custom_maximum_size = Vector2(60, 20)
+layout_mode = 0
+offset_left = 270.0
+offset_top = -4.0
+offset_right = 330.0
+offset_bottom = 15.0
+theme_override_fonts/font = ExtResource("3_vgydu")
+theme_override_font_sizes/font_size = 12
+text = "6"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="7" type="Label" parent="XLabels" unique_id=1243503045]
+custom_maximum_size = Vector2(60, 20)
+layout_mode = 0
+offset_left = 324.0
+offset_top = -4.0
+offset_right = 384.0
+offset_bottom = 15.0
+theme_override_fonts/font = ExtResource("3_vgydu")
+theme_override_font_sizes/font_size = 12
+text = "6"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="8" type="Label" parent="XLabels" unique_id=1628400163]
+custom_maximum_size = Vector2(60, 20)
+layout_mode = 0
+offset_left = 378.0
+offset_top = -4.0
+offset_right = 438.0
+offset_bottom = 15.0
+theme_override_fonts/font = ExtResource("3_vgydu")
+theme_override_font_sizes/font_size = 12
+text = "6"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="9" type="Label" parent="XLabels" unique_id=527732569]
+custom_maximum_size = Vector2(60, 20)
+layout_mode = 0
+offset_left = 432.0
+offset_top = -4.0
+offset_right = 492.0
+offset_bottom = 15.0
+theme_override_fonts/font = ExtResource("3_vgydu")
+theme_override_font_sizes/font_size = 12
+text = "6"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="10" type="Label" parent="XLabels" unique_id=913715426]
+custom_maximum_size = Vector2(60, 20)
+layout_mode = 0
+offset_left = 486.0
+offset_top = -4.0
+offset_right = 546.0
+offset_bottom = 15.0
+theme_override_fonts/font = ExtResource("3_vgydu")
+theme_override_font_sizes/font_size = 12
+text = "6"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -1126,3 +1311,12 @@ color = Color(0, 1, 0, 1)
 script = ExtResource("8_il8ev")
 alarm_high = 0.8
 log_scale = true
+
+[node name="Cursor_Template" type="TextureRect" parent="." unique_id=313770467]
+visible = false
+layout_mode = 0
+offset_left = -2.0
+offset_top = -10.0
+offset_right = 7.0
+texture = ExtResource("5_36li7")
+expand_mode = 1

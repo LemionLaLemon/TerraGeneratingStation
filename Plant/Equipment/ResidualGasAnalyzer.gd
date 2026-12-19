@@ -13,7 +13,10 @@ var gates = []
 var spectrum = PackedFloat32Array()
 var filament: Breaker # filament power
 var Offset: int = 0 # min 1 max 100 graph offset
+var Cursor:  int = 1 # min 1 max 100 cursor position1
 var hold: bool = false # Mass Sweep HOLD: the trace stops updating
+var trendHold: bool = false # Trend View HOLD: the history graph freezes on screen (it keeps recording underneath)
+var sweepT: float = 0.0
 
 const CRACK = { 18: {17: 0.21, 16: 0.01}, 28: {14: 0.07}, 32: {16: 0.11}, 44: {28: 0.11} } # Random peaks
 
@@ -50,10 +53,16 @@ func step(dt):
 				continue
 			var mol = source.contents[content] / Common.MolarMass[content]
 			var partial = mol * Common.R * source.temperature / source.volume * flow
-			var mass = clampi(int(round(Common.MolarMass[content] * 1000.0)), 1, 50)
+			var mass = clampi(int(round(Common.MolarMass[content] * 1000.0)), 1, spectrum.size() - 1)
 			target[mass] += partial
 			if CRACK.has(mass):
 				for fragment in CRACK[mass]:
 					target[fragment] += partial * CRACK[mass][fragment]
+	sweepT += dt
+	if sweepT < 0.5:
+		return
+	sweepT = 0.0
 	for mass in range(1, spectrum.size()):
-		spectrum[mass] = target[mass] * randf_range(1.0, 1.5)
+		var s = target[mass]
+		s += MINIMUM_PRSESURE * (pow(10.0, randf_range(0.0, 1.2)) - 1.0)
+		spectrum[mass] = s * (1.0 + 0.05 * randfn(0.0, 1.0))

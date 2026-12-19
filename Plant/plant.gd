@@ -241,7 +241,12 @@ var RGAPanRightBreaker
 var RGAPanLeftBreaker
 var RGARunButton # Mass Sweep RUN / HOLD, a radio pair (the lit one is the state)
 var RGAHoldButton
+var RGATrendRunButton # Trend View RUN / HOLD, same radio pair idea
+var RGATrendHoldButton
 var RGAMassGraphUpdateBreaker
+var RGAMassCursorEnableBreaker
+var RGAMassCursorLeftBreaker
+var RGAMassCursorRightBreaker
 
 var SynchroscopeBreaker
 
@@ -829,7 +834,13 @@ func setupPlant() -> void:
 	RGAPanLeftBreaker = Breaker.new (BusA, null, false)
 	RGARunButton = Breaker.new(BusA, null, true)
 	RGAHoldButton = Breaker.new(BusA, null, false)
+	RGATrendRunButton = Breaker.new(BusA, null, true)
+	RGATrendHoldButton = Breaker.new(BusA, null, false)
 	RGAMassGraphUpdateBreaker = Breaker.new(BusA, null, false)
+	
+	RGAMassCursorEnableBreaker = Breaker.new(BusA, null, false)
+	RGAMassCursorLeftBreaker = Breaker.new(BusA, null, false)
+	RGAMassCursorRightBreaker = Breaker.new(BusA, null, false)
 	
 	print("Ready")
 	print(TerraTokamak.MajorRadius)
@@ -1021,6 +1032,12 @@ func onSingleplayerPhysicsProcess(dt) -> void:
 	if RGAPanLeftBreaker.isClosed():
 		RGAPanLeftBreaker.open()
 		RGA.Offset = clampi(RGA.Offset - 1, 0, 40)
+	if RGAMassCursorLeftBreaker.isClosed():
+		RGAMassCursorLeftBreaker.open()
+		RGA.Cursor = clampi(RGA.Cursor - 1, 1, 100)
+	if RGAMassCursorRightBreaker.isClosed():
+		RGAMassCursorRightBreaker.open()
+		RGA.Cursor = clampi(RGA.Cursor + 1, 1, 100)
 	
 	if RGAHoldButton.isClosed() and not RGA.hold:
 		RGA.hold = true
@@ -1032,6 +1049,16 @@ func onSingleplayerPhysicsProcess(dt) -> void:
 	else:
 		RGARunButton.close()
 		RGAHoldButton.open()
+	if RGATrendHoldButton.isClosed() and not RGA.trendHold:
+		RGA.trendHold = true
+	elif RGATrendRunButton.isClosed() and RGA.trendHold:
+		RGA.trendHold = false
+	if RGA.trendHold:
+		RGATrendRunButton.open()
+		RGATrendHoldButton.close()
+	else:
+		RGATrendRunButton.close()
+		RGATrendHoldButton.open()
 	
 	# Stepping
 	Annunciators.step(dt)

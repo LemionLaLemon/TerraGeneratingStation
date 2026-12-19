@@ -31,6 +31,7 @@ func _press(dx):
 	pushTween.tween_property(button, "position:y", normalButtonHeight - dx, 0.06)
 
 func _ready():
+	_setup_sounds()
 	breaker = Plant.get(breakerName)
 	tag = equipmentTag + ".roto"
 	Plant.registry[tag] = self
@@ -47,6 +48,31 @@ func _ready():
 	collideArea.input_ray_pickable = true
 	collideArea.input_event.connect(_on_input_event)
 
+var _pending: int = 0 # own clicks whose echo (the replicated press) has not come back yet
+var _pendingUntil: int = 0
+var remoteSound: AudioStreamPlayer3D
+
+# Two sources: `sound` is for this player's own clicks, played the instant they happen (spam-able, overlaps).
+# `remoteSound` is for presses that arrive from other players. Our own click is echoed back by the plant however
+# late; each local click remembers one echo is coming and swallows the first matching change, so it is never heard twice.
+func _setup_sounds():
+	sound.max_polyphony = 4
+	remoteSound = sound.duplicate()
+	remoteSound.name = "RemoteSound"
+	add_child(remoteSound)
+
+func _click_sound():
+	_pending += 1
+	_pendingUntil = Time.get_ticks_msec() + 3000 # a click the plant rejects never echoes, don't wait forever
+	sound.play()
+
+func _remote_sound():
+	if _pending > 0 and Time.get_ticks_msec() < _pendingUntil:
+		_pending -= 1
+		return
+	_pending = 0
+	remoteSound.play()
+
 func _process(_dt):
 	if breaker == null:
 		return
@@ -58,7 +84,7 @@ func _process(_dt):
 		closed = c
 		_press(0.003 if closed else 0.0)
 		if closed:
-			sound.play()
+			_remote_sound()
 
 func _on_input_event(_camera, event, _pos, _normal, _shape_idx):
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
@@ -70,6 +96,7 @@ func _on_input_event(_camera, event, _pos, _normal, _shape_idx):
 		elif not armed:
 			Plant.command(tag, "armed", [true])
 		elif armed and not closed:
+			_click_sound()
 			Plant.command(breakerName, "open")
 		else: # reset
 			Plant.command(tag, "armed", [false])

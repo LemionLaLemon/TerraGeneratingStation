@@ -40,6 +40,7 @@ func _topMaterial():
 	return topMaterial
 
 func _ready():
+	_setup_sounds()
 	_topMaterial().albedo_color = buttonColor
 	
 	if not Engine.is_editor_hint():
@@ -54,6 +55,31 @@ func _ready():
 		
 		fireSignal = Plant.has_signal(signalName)
 
+var _pending: int = 0 # own clicks whose echo (the replicated press) has not come back yet
+var _pendingUntil: int = 0
+var remoteSound: AudioStreamPlayer3D
+
+# Two sources: `sound` is for this player's own clicks, played the instant they happen (spam-able, overlaps).
+# `remoteSound` is for presses that arrive from other players. Our own click is echoed back by the plant however
+# late; each local click remembers one echo is coming and swallows the first matching change, so it is never heard twice.
+func _setup_sounds():
+	sound.max_polyphony = 4
+	remoteSound = sound.duplicate()
+	remoteSound.name = "RemoteSound"
+	add_child(remoteSound)
+
+func _click_sound():
+	_pending += 1
+	_pendingUntil = Time.get_ticks_msec() + 3000 # a click the plant rejects never echoes, don't wait forever
+	sound.play()
+
+func _remote_sound():
+	if _pending > 0 and Time.get_ticks_msec() < _pendingUntil:
+		_pending -= 1
+		return
+	_pending = 0
+	remoteSound.play()
+
 func _process(_dt):
 	if Engine.is_editor_hint():
 		return
@@ -61,7 +87,7 @@ func _process(_dt):
 		downShown = down
 		_press(0.0025 if down else 0.0)
 		if down:
-			sound.play()
+			_remote_sound()
 
 func _press(dx):
 	if tween:
@@ -72,6 +98,7 @@ func _press(dx):
 func _on_input_event(_camera, event, _pos, _normal, _shape_idx):
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		held = true
+		_click_sound()
 		Plant.command(equipmentTag + ".btn", "down", [true])
 		if breaker and not pressTrip:
 			Plant.command(breakerName, "close")

@@ -8,6 +8,7 @@ const AMBIENT_TEMPERATURE = 25 # DEG C
 
 # Environment
 var TGSAtmosphere
+var VesselBreak # Link atmosphere -> tokamak. VesselBreak.max_flow_kgs is the break size (0 = intact)
 
 # Electrical
 var Grid
@@ -822,6 +823,8 @@ func setupPlant() -> void:
 	RGA = ResidualGasAnalyzer.new(TerraTokamak, FilamentBreaker)
 	RGA.gates.append(RGAIsolValve)
 	links.append(RGAIsolValve)
+	VesselBreak = Link.new(TGSAtmosphere, TerraTokamak, 0.0)
+	links.append(VesselBreak)
 	RGAPanRightBreaker = Breaker.new(BusA, null, false)
 	RGAPanLeftBreaker = Breaker.new (BusA, null, false)
 	RGARunButton = Breaker.new(BusA, null, true)

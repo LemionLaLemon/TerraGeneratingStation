@@ -45,6 +45,7 @@ A video of Terra Generating Station's first grid synchronization can be found [h
     - Main Turbine & Generator
 - Electrical System
 - Simulation controls
+- Multiplayer
 
 "Front end":
 - Blending up the bananas to get mush
@@ -69,14 +70,13 @@ A video of Terra Generating Station's first grid synchronization can be found [h
 ## What's to come?
 - Physical equipment inside the plant (and the plant buildings and stuff)
 - Finishing up secondary systems (Condenser vacuums, Steam line drains, Loop makeup water)
-- Multiplayer?
 
 ## How do I run this?
 Godot has very generously packaged everything into either a .x86_64 (linux) or a .exe (windows) so all you need to do is
 1. Downloads the appropriate executable for your system (sorry mac users!)
 2. Double click to run
 
-Optionally, a web build exists on [Interatom](https://terrageneratingstation.interatom.online/). It is currently on version 0.4.0. Visuals may look slightly worse, so this isn't really intended.
+Optionally, a web build exists on [Interatom](https://terrageneratingstation.interatom.online/). It is currently on version 0.5.0. Visuals may look slightly worse, so this isn't really intended.
 
 ## Controls
 Terra Generating Station locks your cursor by default.<br>
@@ -86,13 +86,16 @@ These binds are editable in settings.
 - `F` to toggle cursor lock
 - `Tab` to toggle the documents menu
 - `Q` to pin the document (press `Tab` to close the selection sidebar while pinned)
+- `/` to open the chat menu 
 - Right click in cursor locked mode to bring up arm (for point and shout human performance tools)
 - Right click in cursor unlocked mode to temporarily lock cursor (allows you to move the camera)
 
 In-game docs for every piece of interactable controls are provided in case documentation does not exist for that system.
 
 ## Procedures
-All of these procedures are also available in game via the `Tab` documents menu
+All of these procedures are also available in game via the `Tab` documents menu<br>
+Every procedure here is outdated as of v0.5.0, and are only accurate to v0.4.0 (it is too new for v0.3.0 and below)<br>
+These will be updated soon.
 
 Standard Operating Procedures used to operate the plant:
 
@@ -118,3 +121,18 @@ A mirror of these documents are also maintained on Lemion Industries InterATOM's
 - [System Descriptions](https://dss.interatom.online/Terra%20Generating%20Station/SDs)
 
 - [Annunciator Response Procedures](https://dss.interatom.online/Terra%20Generating%20Station/ARPs)
+
+## Hosting a multiplayer instance
+I have no clue why you would ever want to run a dedicated server, but:
+```
+./TerraGeneratingStation.x86_64 --headless -- --server --lobby https://terra-lobby.interatom.online --name "Server Name"
+```
+or for a private server:
+```
+./TerraGeneratingStation.x86_64 --headless -- --server --lobby https://terra-lobby.interatom.online --name "Server Name" --private
+```
+`TerraGeneratingStation.x86_64` or `TerraGeneratingStation.exe` being the release executable (yes, the client doubles as the server)
+
+Otherwise you can just use P2P hosting by pressing the "HOST" button from the main menu and naming a server, setting private and players and stuff.
+
+Multiplayer hosting does not work from the web build. This is intentional. 

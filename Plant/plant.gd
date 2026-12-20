@@ -284,6 +284,14 @@ var Accel64x
 var GridBO
 var ICMODE1 # Plasma Initial Condition
 var RPSBypass
+var VacuumBreak
+var VacuumBreakLink
+var GasPuffingStuckOpen
+var LossOfDigitalControls
+var SteamGeneratorRapidDisassembly
+var SteamGeneratorLeakLink
+var FeedwaterPumpsRapidDisassembly
+var FeedwaterPumpsRapidDisassemblyTimer: float = 0.0
 
 # "Breakers"
 var CSPrechargeButton
@@ -405,6 +413,11 @@ func setupPlant() -> void:
 	GridBO = Breaker.new(Grid, null, false)
 	ICMODE1 = Breaker.new(Grid, null, false)
 	RPSBypass = Breaker.new(Grid, null, false)
+	LossOfDigitalControls = Breaker.new(Grid, null, false)
+	VacuumBreak = Breaker.new(Grid, null, false)
+	GasPuffingStuckOpen = Breaker.new(Grid, null, false)
+	SteamGeneratorRapidDisassembly = Breaker.new(Grid, null, false)
+	FeedwaterPumpsRapidDisassembly = Breaker.new(Grid, null, false)
 	# Environment
 	TGSAtmosphere = Atmosphere.new(Units.CtoK(AMBIENT_TEMPERATURE))
 	
@@ -563,6 +576,9 @@ func setupPlant() -> void:
 		# Game scene isn't in the tree yet (menu loads it later): attach the material when it shows up.
 		get_tree().node_added.connect(_onNodeAdded)
 	TerraTokamak = Tokamak.new(8, Units.CtoK(AMBIENT_TEMPERATURE), Units.PsitoPa(30), TFMagnet, EFMagnet, CSMagnet, VSMagnet, plasma_mat, {Common.Materials.D2: 0.0003}) # Common.Materials.Air: 21400, 
+	# Air leaking into the vessel from atmosphere (the vessel is below atmospheric, so it flows in). Failure: closed by VacuumBreak.
+	VacuumBreakLink = Link.new(TGSAtmosphere, TerraTokamak, 0.0)
+	links.append(VacuumBreakLink)
 	
 	# cringe controller needs tokamak
 	CSMagnetController = PIDController.new(CSMagnet, "setpoint", CSMagnet, "current", 10000, 0, 0, 0)
@@ -861,12 +877,18 @@ func setupPlant() -> void:
 
 	# Heat path: each exchanger joins two containers
 	SG = HeatExchanger.new(PrimaryHeatLoop, SGSecondary, 1.5e7)
+	# Failure: SG rapid disassembly. A plain leak, not driven by pressure or head: while the failure is on it drains
+	# max_flow_kgs (set in the physics step) for as long as the SG has water in it.
+	SteamGeneratorLeakLink = Link.new(SGSecondary, TerraLake, 0.0)
+	SteamGeneratorLeakLink.coefficient = 1.0e6
+	SteamGeneratorLeakLink.head_override = func(): return 1.0
 	SG.pumps = [ReactorCoolantPumpA, ReactorCoolantPumpB]
 	HighPressureFeedwaterHeater = HeatExchanger.new(PreheatingHeatLoop, HighPressureFeedwater, 2.5e6)
 	HighPressureFeedwaterHeater.pumps = [DivertorPreheatPumpA, DivertorPreheatPumpB]
 	# LowPressureFeedwaterHeater waits for the turbine: its hot side is bled steam, not a container
 	links.append(SG)
 	links.append(SGSecondary)
+	links.append(SteamGeneratorLeakLink)
 	links.append(MainSteam)
 	links.append(HighPressureFeedwaterHeater)
 	
@@ -910,14 +932,14 @@ func setupPlant() -> void:
 	BypassLinkB.coefficient = 60.0 / sqrt(7.9e6)
 	BypassLinkC.coefficient = 60.0 / sqrt(7.9e6)
 	BypassLinkD.coefficient = 60.0 / sqrt(7.9e6)
-	var BPVSupply = Breaker.new(BusB, null, true)
-	BPVA = MotorOperatedValve.new(BPVSupply, 1.5, true)
+	# split across both buses so losing one leaves two of the four bypass valves working: A and C on Bus A, B and D on Bus B
+	BPVA = MotorOperatedValve.new(Breaker.new(BusA, null, true), 1.5, true)
 	BPVA.close()
-	BPVB = MotorOperatedValve.new(BPVSupply, 1.5, true)
+	BPVB = MotorOperatedValve.new(Breaker.new(BusB, null, true), 1.5, true)
 	BPVB.close()
-	BPVC = MotorOperatedValve.new(BPVSupply, 1.5, true)
+	BPVC = MotorOperatedValve.new(Breaker.new(BusA, null, true), 1.5, true)
 	BPVC.close()
-	BPVD = MotorOperatedValve.new(BPVSupply, 1.5, true)
+	BPVD = MotorOperatedValve.new(Breaker.new(BusB, null, true), 1.5, true)
 	BPVD.close()
 	BPVAController = PIDController.new(BPVA, "demand", MainSteam, "pressureMPa", 1.0, -4.0, -0.1, 0)
 	BPVBController = PIDController.new(BPVB, "demand", MainSteam, "pressureMPa", 1.0, -4.0, -0.1, 0)
@@ -1082,6 +1104,36 @@ func onSingleplayerPhysicsProcess(dt) -> void:
 		ICMode1.apply(self)
 	for link in links:
 		link.step(dt)
+	
+	# Failures. Run after the links so the forced state is what the next tick sees.
+	if GasPuffingStuckOpen.isClosed():
+		# the valve sticks fully open whatever the controller, the command or its power supply say
+		GasPuffingAValve.demand = 1.0
+		GasPuffingAValve.position = 1.0
+	
+	if FeedwaterPumpsRapidDisassembly.isClosed():
+		FeedwaterPumpsRapidDisassemblyTimer += dt
+		if FeedwaterPumpsRapidDisassemblyTimer < 5.0:
+			# violent shaking for 5 s, then both are seized
+			if FeedwaterPumpA.energized():
+				FeedwaterPumpA.rpm = randf() * FeedwaterPumpA.ratedRpm
+			if FeedwaterPumpB.energized():
+				FeedwaterPumpB.rpm = randf() * FeedwaterPumpB.ratedRpm
+		else:
+			FeedwaterPumpA.rpm = 0.0
+			FeedwaterPumpB.rpm = 0.0
+	else:
+		FeedwaterPumpsRapidDisassemblyTimer = 0.0
+	
+	if SteamGeneratorRapidDisassembly.isClosed():
+		SteamGeneratorLeakLink.max_flow_kgs = 100.0 # VERY big
+	else:
+		SteamGeneratorLeakLink.max_flow_kgs = 0.0
+	
+	if VacuumBreak.isClosed():
+		VacuumBreakLink.max_flow_kgs = 0.001 # Atom sized leak
+	else:
+		VacuumBreakLink.max_flow_kgs = 0.0
 	
 	# Interlocks and Inhibits
 	# Central Solenoid

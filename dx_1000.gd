@@ -48,6 +48,10 @@ func _ready():
 	_throttle = FixPerformance.throttle($SubViewport, self, minf(updateEvery, 1.0))
 
 func _process(_dt):
+	var dead = Plant.LossOfDigitalControls.isClosed()
+	$SubViewport/Screen.visible = not dead
+	if dead:
+		return
 	t += _dt
 	t2 += _dt
 	if t2 >= 1:

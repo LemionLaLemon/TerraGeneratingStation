@@ -34,7 +34,7 @@ set -e
 DIR=$1; PUBLIC=$2; FORCE=$3
 cd ~/$DIR
 if pm2 describe terra-lobby >/dev/null 2>&1; then
-  BUSY=$(python3 terra_lobby.py status 2>/dev/null | grep -c " udp/" || true)
+  BUSY=$(python3 terra_lobby.py status 2>/dev/null | grep -c " tcp/" || true)
   if [ "$BUSY" != "0" ] && [ "$FORCE" != "--force" ]; then
     echo "$BUSY game(s) running: files updated, manager NOT restarted (new code applies on next restart; use --force)"
     exit 0

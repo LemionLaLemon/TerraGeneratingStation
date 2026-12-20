@@ -1,0 +1,163 @@
+[gd_scene format=3 uid="uid://lraol6tobd6h"]
+
+[ext_resource type="FontFile" uid="uid://bs2q3cg21550s" path="res://external/OpenSans_SemiBold.woff2" id="1_dg5i7"]
+[ext_resource type="Script" uid="uid://dqpb3ri5gg0sf" path="res://chat.gd" id="1_yj8al"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6ncfj"]
+bg_color = Color(0.14117648, 0.14117648, 0.14117648, 0.61960787)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yj8al"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(1, 1, 1, 0.75)
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 0.75)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+expand_margin_left = 4.0
+expand_margin_top = 4.0
+expand_margin_right = 4.0
+expand_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_t67cl"]
+content_margin_left = 5.0
+content_margin_top = 5.0
+content_margin_right = 5.0
+content_margin_bottom = 5.0
+bg_color = Color(0.14056039, 0.14056057, 0.14056048, 0.61960787)
+border_width_left = 1
+border_width_top = 1
+border_width_bottom = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mp2uv"]
+content_margin_left = 5.0
+content_margin_top = 5.0
+content_margin_right = 5.0
+content_margin_bottom = 5.0
+bg_color = Color(0.14311701, 0.14311701, 0.14311695, 0.61960787)
+border_width_left = 1
+border_width_top = 1
+border_width_bottom = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1vink"]
+content_margin_left = 5.0
+content_margin_top = 5.0
+content_margin_right = 5.0
+content_margin_bottom = 5.0
+bg_color = Color(0.14056039, 0.14056057, 0.14056048, 0.61960787)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_q58uj"]
+content_margin_left = 5.0
+content_margin_top = 5.0
+content_margin_right = 5.0
+content_margin_bottom = 5.0
+bg_color = Color(0.06859146, 0.06859139, 0.06859139, 0.61960787)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jqtso"]
+content_margin_left = 5.0
+content_margin_top = 5.0
+content_margin_right = 5.0
+content_margin_bottom = 5.0
+bg_color = Color(0.28979424, 0.2897941, 0.28979406, 0.61960787)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+
+[node name="Chat" type="Control" unique_id=1681518681]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_yj8al")
+
+[node name="Control" type="Control" parent="." unique_id=584577487]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -350.0
+offset_top = -140.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control" unique_id=427632796]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 0
+alignment = 2
+
+[node name="ScrollContainer" type="ScrollContainer" parent="Control/VBoxContainer" unique_id=394392422]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_6ncfj")
+theme_override_styles/focus = SubResource("StyleBoxFlat_yj8al")
+horizontal_scroll_mode = 0
+
+[node name="Messages" type="VBoxContainer" parent="Control/VBoxContainer/ScrollContainer" unique_id=1373863826]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 1
+
+[node name="MessageItem" type="Label" parent="Control/VBoxContainer/ScrollContainer/Messages" unique_id=1446658725]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/line_spacing = -7
+theme_override_font_sizes/font_size = 12
+text = "Chat connected (probably)"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Control/VBoxContainer" unique_id=1884465492]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Message" type="LineEdit" parent="Control/VBoxContainer/HBoxContainer" unique_id=1568040902]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("1_dg5i7")
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_t67cl")
+theme_override_styles/focus = SubResource("StyleBoxFlat_mp2uv")
+placeholder_text = "Some message..."
+max_length = 200
+
+[node name="Submit" type="Button" parent="Control/VBoxContainer/HBoxContainer" unique_id=1479112898]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(30, 0)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_1vink")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_q58uj")
+theme_override_styles/hover = SubResource("StyleBoxFlat_jqtso")
+text = "↵"
+
+[connection signal="text_submitted" from="Control/VBoxContainer/HBoxContainer/Message" to="." method="_on_message_text_submitted"]
+[connection signal="pressed" from="Control/VBoxContainer/HBoxContainer/Submit" to="." method="_on_submit_pressed"]

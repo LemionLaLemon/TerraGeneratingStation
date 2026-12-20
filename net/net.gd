@@ -22,7 +22,10 @@ extends Node
 # VPS relay) / CLIENT (mirrors the server's Plant, sends Plant.command() to it) / DEDICATED
 # (headless: `godot --headless -- --server ...`, see _parse_args and the docs).
 # Only the server can emit system chat lines (_rpc_chat_msg is "authority"); clients send text only.
-# Nothing is encrypted: lobby API is HTTPS, game traffic (incl. chat) is plain ENet/UDP.
+# Transport: WebSocket (WebSocketMultiplayerPeer) everywhere, so the web build can play too. Joiners connect to
+# wss://<lobby>/g/<code> and the lobby (server/terra_lobby.py) pipes them to the dedicated server or, for a player-hosted
+# game, through the host's outbound tunnel (net/relay_agent.gd). TLS is the lobby's nginx. A browser can join and run
+# dedicated games but cannot host (no listening sockets). WebSocket is TCP: every RPC is effectively reliable.
 
 signal hosted(code: String)
 signal joined
@@ -38,11 +41,12 @@ const FoxAvatarScript := preload("res://net/fox_avatar.gd")
 
 enum Role { OFFLINE, HOST, CLIENT, DEDICATED }
 
-const PROTOCOL := 2
+const PROTOCOL := 5 # 5: movement audit (_rpc_setback); 4: button press relay (Plant._rpcBtn); 3: WebSocket transport
 const DEFAULT_LOBBY := "https://terra-lobby.interatom.online"
 const SYNC_HZ := 30.0
-const POSE_HZ := 15.0
+const POSE_HZ := 30.0 # TCP carries it all, so a stall delivers late, never lost; a higher rate keeps remote avatars from stepping
 const HELLO_TIMEOUT := 5.0
+const WS_BUFFER := 4 * 1024 * 1024 # bytes; a full plant snapshot must fit in one packet
 const JOIN_TIMEOUT := 15.0
 const HEARTBEAT_S := 5.0
 const MIN_PLAYERS := 2
@@ -83,8 +87,13 @@ signal _join_done(ok: bool, reason: String)
 func _init() -> void:
 	dedicated = OS.get_cmdline_user_args().has("--server")
 
+var _prof # net_profiler.gd, only when TERRA_PROFILE is set
+
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	if OS.has_environment("TERRA_PROFILE"):
+		_prof = load("res://net/net_profiler.gd").new()
+		add_child(_prof)
 	multiplayer.peer_connected.connect(_on_peer_connected)
 	multiplayer.peer_disconnected.connect(_on_peer_disconnected)
 	multiplayer.connected_to_server.connect(_on_connected_to_server)
@@ -151,10 +160,13 @@ func host(private := false, lobby_name := "", max_count := 8) -> String:
 		last_error = "already in a session"
 		return ""
 	last_error = ""
+	if OS.has_feature("web"):
+		last_error = "a browser cannot host a game, join one or start a dedicated server"
+		return ""
 	max_players = clampi(max_count, MIN_PLAYERS, MAX_PLAYERS_P2P)
 	game_name = clean_name(lobby_name, "%s's game" % player_name)
-	var peer := ENetMultiplayerPeer.new()
-	var local_port := _open_local_server(peer, max_players)
+	var peer := WebSocketMultiplayerPeer.new()
+	var local_port := _open_local_server(peer)
 	if local_port == 0:
 		last_error = "could not open a local server port"
 		return ""
@@ -185,12 +197,10 @@ func join(target: String) -> Error:
 		return ERR_ALREADY_IN_USE
 	last_error = ""
 	target = target.strip_edges()
-	var ip := ""
-	var port := 0
+	var url := ""
 	var c := target.to_upper()
 	if ":" in target:
-		ip = target.get_slice(":", 0)
-		port = int(target.get_slice(":", 1))
+		url = "ws://" + target # direct connection to a server's own port (LAN / testing)
 	else:
 		if c.length() != 5:
 			last_error = "codes are 5 characters"
@@ -200,8 +210,7 @@ func join(target: String) -> Error:
 		while true:
 			var r := await _http("GET", "/join/" + c)
 			if r.ok:
-				ip = r.data.host
-				port = int(r.data.port)
+				url = lobby_url.replace("https://", "wss://").replace("http://", "ws://") + str(r.data.get("path", "/g/" + c))
 				if int(r.data.get("protocol", PROTOCOL)) != PROTOCOL:
 					last_error = "game version mismatch"
 					join_failed.emit(last_error)
@@ -213,13 +222,13 @@ func join(target: String) -> Error:
 			last_error = r.error
 			join_failed.emit(last_error)
 			return ERR_CANT_CONNECT
-	var peer := ENetMultiplayerPeer.new()
-	var err := peer.create_client(ip, port)
+	var peer := WebSocketMultiplayerPeer.new()
+	_size_buffers(peer)
+	var err := peer.create_client(url, tls_options())
 	if err != OK:
 		last_error = "connect failed (%d)" % err
 		join_failed.emit(last_error)
 		return err
-	peer.host.compress(ENetConnection.COMPRESS_ZLIB)
 	multiplayer.multiplayer_peer = peer
 	role = Role.CLIENT
 	code = c if ":" not in target else target
@@ -290,12 +299,24 @@ func player_count() -> int:
 
 # ---------------------------------------------------------------- hosting internals
 
-func _open_local_server(peer: ENetMultiplayerPeer, max_clients: int) -> int:
-	peer.set_bind_ip("127.0.0.1") # private; remote players come in through the relay tunnel
-	for _i in 30:
+static func tls_options() -> TLSOptions:
+	# System trust store, unless TERRA_LOBBY_CA points at a PEM (a self-hosted lobby with its own certificate)
+	if OS.has_environment("TERRA_LOBBY_CA"):
+		var cert := X509Certificate.new()
+		if cert.load(OS.get_environment("TERRA_LOBBY_CA")) == OK:
+			return TLSOptions.client(cert)
+	return TLSOptions.client()
+
+func _size_buffers(peer: WebSocketMultiplayerPeer) -> void:
+	peer.inbound_buffer_size = WS_BUFFER
+	peer.outbound_buffer_size = WS_BUFFER
+	peer.max_queued_packets = 8192
+
+func _open_local_server(peer: WebSocketMultiplayerPeer) -> int:
+	_size_buffers(peer)
+	for _i in 30: # private, on loopback; remote players come in through the lobby tunnel
 		var port := randi_range(20000, 45000)
-		if peer.create_server(port, max_clients) == OK:
-			peer.host.compress(ENetConnection.COMPRESS_ZLIB)
+		if peer.create_server(port, "127.0.0.1") == OK:
 			return port
 	return 0
 
@@ -307,8 +328,9 @@ func _register_relay(local_port: int, private: bool, game_name: String, maxp: in
 	code = r.data.code
 	_token = r.data.token
 	_relay = RelayAgentScript.new()
+	_relay.tls_options = tls_options()
 	add_child(_relay)
-	if _relay.start(r.data.host, int(r.data.port), _token, local_port) != OK:
+	if _relay.start(lobby_url, code, _token, local_port) != OK:
 		last_error = "could not open the relay uplink"
 		_free_relay()
 		return false
@@ -318,11 +340,11 @@ func _register_relay(local_port: int, private: bool, game_name: String, maxp: in
 			get_tree().quit(4)
 		else:
 			leave("lost the relay connection"))
-	for _i in 40: # up to 4 s for the relay's HELLO ack
+	for _i in 80: # up to 8 s for the lobby to accept the control tunnel
 		if _relay.acked:
 			return true
 		await get_tree().create_timer(0.1).timeout
-	last_error = "relay did not answer"
+	last_error = "the lobby did not accept the host tunnel"
 	_http("POST", "/close", {"code": code, "token": _token}, 3.0)
 	_free_relay()
 	_token = ""
@@ -347,22 +369,23 @@ func _start_dedicated(args: Dictionary) -> void:
 	lobby_url = str(args.get("lobby", lobby_url)).rstrip("/")
 	game_name = clean_name(str(args.get("name", "Dedicated")), "Dedicated")
 	var name_ := game_name
-	var peer := ENetMultiplayerPeer.new()
+	var peer := WebSocketMultiplayerPeer.new()
+	_size_buffers(peer)
 	var direct: bool = args.has("direct") or not args.has("lobby")
 	if direct:
 		var port := int(args.get("port", 7777))
-		var err := peer.create_server(port, max_players)
+		var managed: bool = args.has("code") and args.has("token") # spawned by the VPS manager: only it may connect
+		var err := peer.create_server(port, "127.0.0.1" if managed else "*")
 		if err != OK:
-			push_error("cannot listen on udp/%d (error %d)" % [port, err])
+			push_error("cannot listen on tcp/%d (error %d)" % [port, err])
 			get_tree().quit(2)
 			return
-		peer.host.compress(ENetConnection.COMPRESS_ZLIB)
-		if args.has("code") and args.has("token"): # spawned by the VPS manager
+		if managed:
 			code = str(args.code).to_upper()
 			_token = str(args.token)
-		print("[server] listening on udp/%d%s" % [port, " as %s" % code if code != "" else " (no lobby, connect with ip:port)"])
+		print("[server] listening on tcp/%d%s" % [port, " as %s" % code if code != "" else " (no lobby, connect with ip:port)"])
 	else:
-		var lp := _open_local_server(peer, max_players)
+		var lp := _open_local_server(peer)
 		if lp == 0 or not await _register_relay(lp, bool(args.get("private", false)), name_, max_players):
 			push_error("cannot register with the lobby at %s: %s" % [lobby_url, last_error])
 			get_tree().quit(3)
@@ -414,6 +437,7 @@ func _teardown() -> void:
 	players = {}
 	_synced_peers.clear()
 	_poses.clear()
+	_move.clear()
 	chat_log.clear()
 	_chat_bucket.clear()
 	_clear_avatars()
@@ -437,6 +461,7 @@ func _on_peer_disconnected(id: int) -> void:
 		return
 	_synced_peers.erase(id)
 	_poses.erase(id)
+	_move.erase(id)
 	_chat_bucket.erase(id)
 	if players.has(id):
 		var gone: String = players[id]["name"]
@@ -572,6 +597,8 @@ func _push_chat(id: int, who: String, text: String, system: bool) -> void:
 
 @rpc("authority", "call_remote", "reliable", 1)
 func _rpc_state(d: Array) -> void:
+	if _prof:
+		_prof.state(d)
 	_sync.apply_delta(d)
 
 @rpc("any_peer", "call_remote", "unreliable_ordered", 2)
@@ -580,10 +607,55 @@ func _rpc_pose(pos: Vector3, yaw: float, pitch: float) -> void:
 		return
 	var id := multiplayer.get_remote_sender_id()
 	if players.has(id) and pos.is_finite() and is_finite(yaw) and is_finite(pitch):
-		_poses[id] = [pos, yaw, pitch]
+		if _move_ok(id, pos):
+			_poses[id] = [pos, yaw, pitch]
+
+# Movement is the client's own (player.gd walks locally, so it never waits for the server); the server only audits it.
+# Each player has a distance budget that refills at MOVE_BUDGET_MPS (walking is 4 m/s) up to MOVE_BUDGET_CAP, so a lag
+# spike that delivers several poses at once is fine. A pose that overspends it is dropped and the client is put back at the
+# last accepted position. Anything slower than that is never touched, so there are no corrections during normal play.
+const MOVE_BUDGET_MPS := 12.0
+const MOVE_BUDGET_CAP := 45.0 # m, about 4 s of fast movement saved up
+const MOVE_SLACK := 1.5 # m of tolerance on top of the budget
+const MOVE_MAX_FALL_MPS := 80.0 # vertical, falling or being pushed by physics
+const SETBACK_EVERY_MS := 250
+var _move := {} # peer id -> {pos, t, budget, setback_t}
+
+func _move_ok(id: int, pos: Vector3) -> bool:
+	var now := Time.get_ticks_msec()
+	var m = _move.get(id)
+	if m == null:
+		_move[id] = {"pos": pos, "t": now, "budget": MOVE_BUDGET_CAP, "setback_t": 0}
+		return true
+	var dt := (now - int(m.t)) / 1000.0
+	m.t = now
+	m.budget = minf(MOVE_BUDGET_CAP, float(m.budget) + dt * MOVE_BUDGET_MPS)
+	var d: Vector3 = pos - (m.pos as Vector3)
+	var flat := Vector2(d.x, d.z).length()
+	if flat <= float(m.budget) + MOVE_SLACK and absf(d.y) <= MOVE_MAX_FALL_MPS * maxf(dt, 0.1) + MOVE_SLACK:
+		m.budget = maxf(0.0, float(m.budget) - flat)
+		m.pos = pos
+		return true
+	if now - int(m.setback_t) >= SETBACK_EVERY_MS: # poses already in flight would otherwise each trigger one
+		m.setback_t = now
+		_rpc_setback.rpc_id(id, m.pos)
+	return false
+
+@rpc("authority", "call_remote", "reliable", 2)
+func _rpc_setback(pos: Vector3) -> void:
+	if not pos.is_finite():
+		return
+	var p := _local_player()
+	if p == null:
+		return
+	p.global_position = pos
+	if "velocity" in p:
+		p.velocity = Vector3.ZERO
 
 @rpc("authority", "call_remote", "unreliable_ordered", 2)
 func _rpc_poses(p: Dictionary) -> void:
+	if _prof:
+		_prof.pose()
 	_poses = p
 
 func _physics_process(dt: float) -> void:
@@ -654,8 +726,8 @@ func _process(dt: float) -> void:
 		var pose = _poses.get(id)
 		if pose:
 			var n: Node3D = _avatars[id]
-			n.global_position = n.global_position.lerp(pose[0], clampf(dt * 12.0, 0.0, 1.0))
-			n.rotation.y = lerp_angle(n.rotation.y, pose[1], clampf(dt * 12.0, 0.0, 1.0))
+			n.global_position = n.global_position.lerp(pose[0], clampf(dt * 18.0, 0.0, 1.0))
+			n.rotation.y = lerp_angle(n.rotation.y, pose[1], clampf(dt * 18.0, 0.0, 1.0))
 			n.set_pitch(pose[2])
 		var tag := _avatars[id].get_node("Tag") as Label3D
 		var nm := str(players.get(id, {}).get("name", "?"))
@@ -690,6 +762,7 @@ func _clear_avatars() -> void:
 func _http(method: String, path: String, body = null, timeout := 6.0) -> Dictionary:
 	var req := HTTPRequest.new()
 	req.timeout = timeout
+	req.set_tls_options(tls_options())
 	add_child(req)
 	var m := HTTPClient.METHOD_GET if method == "GET" else HTTPClient.METHOD_POST
 	var payload := JSON.stringify(body) if body != null else ""

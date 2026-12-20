@@ -7,7 +7,13 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	hide()
 	$TabContainer/CONTROLS/MarginContainer/Settings/ZoomMode/OptionButton.selected = 1 if Settings.get_setting("Controls", "ToggleZoom", false) else 0
-	for row in $TabContainer/CONTROLS/MarginContainer/Settings.get_children():
+	# every tab with key binds: each row is named after its input action and holds a BindButton
+	for tab in [$TabContainer/CONTROLS/MarginContainer/Settings, $TabContainer.get_node_or_null("CONTROLS (2)/MarginContainer/Settings")]:
+		if tab != null:
+			_setupBinds(tab)
+
+func _setupBinds(container: Node) -> void:
+	for row in container.get_children():
 		var b = row.find_child("BindButton", true, false)
 		if b == null:
 			continue

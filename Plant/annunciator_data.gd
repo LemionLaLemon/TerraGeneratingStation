@@ -29,7 +29,7 @@ const TILES = [
 	["ControlRoom/AnnunciatorRight/annunciator9", 1, "max(max(BPVA.getPosition(), BPVB.getPosition()), max(BPVC.getPosition(), BPVD.getPosition())) > 0.01", true],
 	["ControlRoom/AnnunciatorRight/annunciator8", 1, "K20.isOpen()", true],
 	["ControlRoom/AnnunciatorRight/annunciator11", 1, "(MainCondenser.fill_fraction() * 2) < 0.35", true],
-	["ControlRoom/AnnunciatorRight/annunciator10", 1, "K20.isOpen()", true],
+	["ControlRoom/AnnunciatorRight/annunciator10", 1, "CondCircPumpA.flow_kgs + CondCircPumpB.flow_kgs < 2500.0", true],
 	["ControlRoom/AnnunciatorRight/annunciator6", 1, "BusC.getVoltage() < 0.95 * BusC.getNominalVoltage()", true],
 	["ControlRoom/AnnunciatorRight/annunciator5", 1, "BusD.getVoltage() < 0.95 * BusD.getNominalVoltage()", true],
 	["ControlRoom/AnnunciatorRight/annunciator_half_height", 1, "BusA.getLoading() > 80", true],

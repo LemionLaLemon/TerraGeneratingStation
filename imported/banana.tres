@@ -36,7 +36,6 @@ operator = 2
 
 [sub_resource type="VisualShaderNodeFloatParameter" id="VisualShaderNodeFloatParameter_0aptw"]
 parameter_name = "bruisedness"
-qualifier = 2
 hint = 1
 default_value_enabled = true
 default_value = 0.15

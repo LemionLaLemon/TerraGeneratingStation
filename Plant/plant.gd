@@ -753,6 +753,7 @@ func setupPlant() -> void:
 	CondCircPumpA.ratedRpm = 356
 	CondCircPumpA.coefficient = 1600.0
 	CondCircPumpA.ratedKw = 750.0
+	CondCircPumpA.rpm = CondCircPumpA.ratedRpm # the plant starts with its circ pump already running
 	CondCircPumpB = Pump.new(TerraLake, CondenserCW, 6000.0, CondCircPumpBBreaker, 12.0)
 	CondCircPumpB.ratedRpm = 356
 	CondCircPumpB.coefficient = 1600.0
@@ -1044,11 +1045,13 @@ const ALLOWED_CALL = ["setManual", "setAuto", "setDemand", "open", "close", "ann
 
 const ALLOWED_SIGNALS = ["reset_a", "reset_b"]
 
-func _apply(tag, verb, args):
+func _apply(tag, verb, args, sender := 1):
 	if verb == "emit": # Plant's own signals (RPS resets), not objects in the registry
 		if tag in ALLOWED_SIGNALS:
 			emit_signal(tag)
 		return
+	if verb == "down" and args.size() == 1 and typeof(args[0]) == TYPE_BOOL and tag.ends_with(".btn") and tag.length() < 160:
+		_relayBtn(tag, args[0], sender) # before the lookup: a dedicated server has no button nodes but must still pass the click on
 	var obj = registry.get(tag)
 	if obj == null:
 		return
@@ -1065,6 +1068,23 @@ func command(tag, prop, val = []):
 		_apply(tag, prop, val)
 	else:
 		_rpcCommand.rpc_id(1, tag, prop, val)
+
+# Button nodes are not part of the replicated plant state, so a press (and with it the click sound and the pushed-in cap)
+# is forwarded to every other player here. The sender already played it locally.
+func _relayBtn(tag, down: bool, sender: int) -> void:
+	if not multiplayer.is_server():
+		return
+	for id in multiplayer.get_peers():
+		if id != sender:
+			_rpcBtn.rpc_id(id, tag, down)
+
+@rpc("authority", "call_remote", "reliable")
+func _rpcBtn(tag, down) -> void:
+	if typeof(tag) != TYPE_STRING or typeof(down) != TYPE_BOOL:
+		return
+	var obj = registry.get(tag)
+	if obj != null and tag.ends_with(".btn"):
+		obj.set("down", down)
 
 const CMD_RATE = 120 # per peer per second
 var _cmdBucket = {}
@@ -1087,7 +1107,7 @@ func _rpcCommand(tag, prop, val) -> void:
 	for a in val:
 		if not (typeof(a) in [TYPE_BOOL, TYPE_INT, TYPE_FLOAT, TYPE_STRING]):
 			return
-	_apply(tag, prop, val)
+	_apply(tag, prop, val, sender)
 
 func onSingleplayerPhysicsProcess(dt) -> void:
 	if Accel32x.isClosed():

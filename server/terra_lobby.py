@@ -1,29 +1,34 @@
 #!/usr/bin/env python3
-"""Terra Generating Station lobby / relay / dedicated-server manager.
+"""Terra Generating Station lobby / tunnel / dedicated-server manager.
 
 One stdlib-only process that provides:
-  * HTTP control API (list / host / join / dedicated / heartbeat), TCP.
-  * UDP relay for P2P hosts: the host's ENet server stays private, joiners talk to a
-    public relay port, and the host tunnels datagrams through that same port.
+  * HTTP control API (list / host / join / dedicated / heartbeat), TCP, with CORS so the web build can call it.
+  * Game traffic. Everything is WebSocket (Godot's WebSocketMultiplayerPeer), carried over this same HTTP port
+    so one nginx `location /g/` (with Upgrade headers) fronts it all and provides the TLS:
+      joiner  -> GET /g/<CODE>   a WebSocket upgrade (nginx may strip the /g, so /<CODE> works too). This process never speaks WebSocket itself: it reads the
+                                 request head, finds the game's server and then pipes raw bytes both ways, so the
+                                 game server does the handshake with the joiner directly.
+      dedicated game: the pipe goes to the game process on 127.0.0.1:<port>.
+      player-hosted game: the host keeps one outbound control tunnel to us; for each joiner we ask the host
+                                 to open a data tunnel back and pipe the joiner into it, the host pipes that into
+                                 its own local server. The host stays behind its NAT.
   * Spawns and reaps headless dedicated game servers (hard cap, destroyed when empty).
 
 Run:   terra_lobby.py serve [options]        daemon
        terra_lobby.py status [--url URL]     print sessions / free slots
        terra_lobby.py kill CODE [--url URL]  stop a session (loopback only)
 
-Relay wire format (UDP, on a relay port):
-  host -> relay   01 <token 16B>            HELLO  (relay answers 01)
-                  02 <cid u16> <payload>    DATA to joiner `cid`
-                  03                        PING   (relay answers 03)
-  relay -> host   02 <cid u16> <payload>    DATA from joiner `cid`
-                  04 <cid u16>              joiner `cid` went idle, close its socket
-  joiner <-> relay: raw ENet datagrams, no header (it is a normal ENet client).
+Host tunnels (plain HTTP/1.1 Upgrade, token in the X-Terra-Token header; after the 101 it is raw bytes):
+  GET /g/h/<CODE>      control. We send "R\n" once, then "J <id>\n" per joiner, both sides send "P\n" as a ping.
+  GET /g/h/<CODE>/<id> data for joiner <id>. After the 101 it carries the joiner's bytes unchanged.
+(Both live under /g/ so a single nginx `location /g/` with Upgrade headers fronts them; /h/... also works directly.)
 """
 import argparse
 import asyncio
 import json
 import logging
 import os
+import re
 import secrets
 import shlex
 import subprocess
@@ -33,7 +38,7 @@ import urllib.request
 
 ALPHABET = "23456789ABCDEFGHJKMNPQRSTUVWXYZ"  # no 0 O 1 I L
 CODE_LEN = 5
-PROTOCOL = 2
+PROTOCOL = 5  # 5: movement audit; 4: button press relay; 3: WebSocket transport (was ENet over UDP)
 
 log = logging.getLogger("terra-lobby")
 
@@ -80,7 +85,7 @@ class Session:
         self.name = name
         self.private = private
         self.max_players = max_players
-        self.port = port
+        self.port = port  # dedicated: the game process listens on 127.0.0.1:<port>
         self.token = secrets.token_hex(16)
         self.owner = None
         self.players = 0
@@ -91,13 +96,13 @@ class Session:
         self.had_players = False
         # dedicated
         self.proc = None
-        # relay
-        self.relay = None  # RelayPort
-        self.host_addr = None
+        # p2p tunnels
+        self.ctl = None  # writer of the host's control tunnel
         self.last_host = 0.0
-        self.clients = {}  # addr -> [cid, last_seen]
-        self.by_id = {}  # cid -> addr
+        self.pending = {}  # joiner id -> Future for the host's data tunnel (reader, writer, done)
         self.next_cid = 1
+        self.pipes = set()  # writers of every live tunnel/joiner stream, closed when the session ends
+        self.ip_conns = {}  # joiner ip -> live joiner streams
 
     def public(self):
         return {
@@ -111,84 +116,51 @@ class Session:
         }
 
 
-class RelayPort(asyncio.DatagramProtocol):
-    CLIENT_IDLE = 30.0
-    MAX_CLIENTS = 128  # headroom over the 64-player cap for reconnect churn
+MAX_STREAMS = 128  # live joiner streams per session: headroom over the 64-player cap for reconnect churn
+MAX_STREAMS_PER_IP = 8
+PIPE_CHUNK = 65536
+JOINER_PATH = re.compile(r"/[2-9A-HJKMNP-Z]{5}")  # /<CODE>: a joiner's WebSocket upgrade, after the /g prefix is gone
 
-    def __init__(self, port):
-        self.port = port
-        self.transport = None
-        self.session = None
 
-    def connection_made(self, transport):
-        self.transport = transport
+async def pipe(r1, w1, r2, w2):
+    """Copy bytes r1->w2 and r2->w1 until either side ends, then close both."""
+    async def one(r, w):
+        try:
+            while True:
+                d = await r.read(PIPE_CHUNK)
+                if not d:
+                    break
+                w.write(d)
+                await w.drain()
+        except (ConnectionError, OSError, asyncio.CancelledError):
+            pass
+        finally:
+            try:
+                w.close()
+            except Exception:
+                pass
+    await asyncio.gather(one(r1, w2), one(r2, w1), return_exceptions=True)
+    for w in (w1, w2):
+        try:
+            w.close()
+        except Exception:
+            pass
 
-    def bind_session(self, s):
-        self.session = s
-        s.relay = self
 
-    def release(self):
-        if self.session:
-            self.session.relay = None
-        self.session = None
+def plain(writer, code, msg):
+    body = json.dumps({"error": msg}).encode()
+    writer.write(b"HTTP/1.1 %d X\r\nContent-Type: application/json\r\nContent-Length: %d\r\nConnection: close\r\n\r\n"
+                 % (code, len(body)) + body)
 
-    def datagram_received(self, data, addr):
-        s = self.session
-        if s is None or not data:
-            return
-        now = time.time()
-        if len(data) == 17 and data[0] == 1 and data[1:] == bytes.fromhex(s.token)[:16]:
-            if s.host_addr != addr:
-                log.info("session %s host at %s", s.code, addr)
-            s.host_addr = addr
-            s.last_host = now
-            self.transport.sendto(b"\x01", addr)
-            return
-        if addr == s.host_addr:
-            s.last_host = now
-            t = data[0]
-            if t == 2 and len(data) > 3:
-                cid = int.from_bytes(data[1:3], "big")
-                dst = s.by_id.get(cid)
-                if dst:
-                    self.transport.sendto(data[3:], dst)
-            elif t == 3:
-                self.transport.sendto(b"\x03", addr)
-            return
-        # joiner
-        if s.host_addr is None or len(data) > 1500:
-            return
-        c = s.clients.get(addr)
-        if c is None:
-            if len(s.clients) >= self.MAX_CLIENTS:
-                return
-            cid = s.next_cid
-            s.next_cid = (s.next_cid % 65535) + 1
-            c = [cid, now]
-            s.clients[addr] = c
-            s.by_id[cid] = addr
-        c[1] = now
-        self.transport.sendto(b"\x02" + c[0].to_bytes(2, "big") + data, s.host_addr)
 
-    def sweep(self, now):
-        s = self.session
-        if not s:
-            return
-        for addr, (cid, seen) in list(s.clients.items()):
-            if now - seen > self.CLIENT_IDLE:
-                del s.clients[addr]
-                s.by_id.pop(cid, None)
-                if s.host_addr:
-                    self.transport.sendto(b"\x04" + cid.to_bytes(2, "big"), s.host_addr)
+UPGRADE_101 = b"HTTP/1.1 101 Switching Protocols\r\nConnection: Upgrade\r\nUpgrade: terra-tunnel\r\n\r\n"
 
 
 class Lobby:
     def __init__(self, a):
         self.a = a
         self.sessions = {}
-        self.relays = {}
         self.dedicated_ports = parse_ports(a.dedicated_ports)
-        self.relay_ports = parse_ports(a.relay_ports)
         self.rate = {}
         self.host_last = {}
         self.dedicated_last = {}
@@ -200,20 +172,11 @@ class Lobby:
     def free_dedicated(self):
         return [p for p in self.dedicated_ports if p not in self.used_ports()]
 
-    def free_relay(self):
-        return [p for p in self.relay_ports if self.relays[p].session is None]
+    def free_p2p(self):
+        return max(0, self.a.max_p2p_sessions - sum(1 for s in self.sessions.values() if s.kind == "p2p"))
 
     # ---- lifecycle ----
     async def start(self):
-        loop = asyncio.get_running_loop()
-        for p in self.relay_ports:
-            try:
-                tr, proto = await loop.create_datagram_endpoint(
-                    lambda p=p: RelayPort(p), local_addr=(self.a.bind, p))
-            except OSError as e:
-                log.error("cannot bind UDP %s:%d (%s). Check `board port-check %d`.", self.a.bind, p, e, p)
-                raise SystemExit(2)
-            self.relays[p] = proto
         http_bind = getattr(self.a, "http_bind", None) or self.a.bind
         try:
             self.http = await asyncio.start_server(self.on_http, http_bind, self.a.http_port)
@@ -221,14 +184,20 @@ class Lobby:
             log.error("cannot bind TCP %s:%d (%s). Check `board port-check %d`.", http_bind, self.a.http_port, e, self.a.http_port)
             raise SystemExit(2)
         asyncio.create_task(self.reaper())
-        log.info("lobby up: http %d, dedicated %s, relay %s, public host %s",
-                 self.a.http_port, self.dedicated_ports, self.relay_ports, self.a.public_host)
+        log.info("lobby up: http/ws %d, dedicated game ports (loopback) %s, p2p sessions max %d, public host %s",
+                 self.a.http_port, self.dedicated_ports, self.a.max_p2p_sessions, self.a.public_host)
 
     def destroy(self, s, why):
         log.info("destroy %s (%s): %s", s.code, s.kind, why)
         self.sessions.pop(s.code, None)
-        if s.relay:
-            s.relay.release()
+        for w in list(s.pipes) + ([s.ctl] if s.ctl else []):
+            try:
+                w.close()
+            except Exception:
+                pass
+        for fut in s.pending.values():
+            if not fut.done():
+                fut.cancel()
         if s.proc and s.proc.poll() is None:
             try:
                 s.proc.terminate()
@@ -248,11 +217,9 @@ class Lobby:
         while True:
             await asyncio.sleep(2)
             now = time.time()
-            for r in self.relays.values():
-                r.sweep(now)
             for s in list(self.sessions.values()):
                 if s.kind == "p2p":
-                    if now - max(s.last_host, s.created) > (15 if s.host_addr else 20):
+                    if now - max(s.last_host, s.created) > 20:
                         self.destroy(s, "host silent")
                 else:
                     if s.proc.poll() is not None:
@@ -291,7 +258,7 @@ class Lobby:
             "servers": [s.public() for s in self.sessions.values() if not s.private and s.ready],
             "dedicated_free": len(self.free_dedicated()),
             "dedicated_max": len(self.dedicated_ports),
-            "relay_free": len(self.free_relay()),
+            "relay_free": self.free_p2p(),  # kept for old clients; counts free player-hosted slots
         }
 
     def op_host(self, body, ip):
@@ -301,19 +268,17 @@ class Lobby:
         wait = self.cooldown_left(self.host_last, ip, self.a.host_cooldown)
         if wait > 0:
             return 429, {"error": "wait %ds before hosting again" % max(1, int(wait + 0.999))}
-        free = self.free_relay()
-        if not free:
-            return 409, {"error": "no relay slots free"}
-        port = free[0]
+        if self.free_p2p() <= 0:
+            return 409, {"error": "no player-hosted slots free"}
         s = Session("p2p", new_code(self.sessions), clean_name(body.get("name", ""), "P2P game"),
-                    bool(body.get("private")), clamp_max(body.get("max"), 8, self.a.max_p2p_players), port)
+                    bool(body.get("private")), clamp_max(body.get("max"), 8, self.a.max_p2p_players), 0)
         s.owner = ip
         s.ready = True
-        self.relays[port].bind_session(s)
         self.sessions[s.code] = s
         self.host_last[ip] = time.time()
-        log.info("p2p session %s on udp %d for %s", s.code, port, ip)
-        return 200, {"code": s.code, "token": s.token, "host": self.a.public_host, "port": port}
+        log.info("p2p session %s for %s", s.code, ip)
+        # host/port are zero: nothing is reachable directly any more, the host opens /h/<code> and joiners use /g/<code>
+        return 200, {"code": s.code, "token": s.token, "host": self.a.public_host, "port": 0, "tunnel": "/g/h/" + s.code}
 
     def op_dedicated(self, body, ip):
         mine = sum(1 for s in self.sessions.values() if s.kind == "dedicated" and s.owner == ip)
@@ -338,7 +303,7 @@ class Lobby:
         cmd += ["--", "--server", "--direct", "--port", str(port), "--lobby", "http://127.0.0.1:%d" % self.a.http_port,
                 "--code", code, "--token", s.token, "--max", str(s.max_players), "--name", name]
         cmd += shlex.split(self.a.server_extra)
-        log.info("spawn dedicated %s on udp %d: %s", code, port, " ".join(cmd[:4]))
+        log.info("spawn dedicated %s on 127.0.0.1:%d: %s", code, port, " ".join(cmd[:4]))
         s.proc = subprocess.Popen(cmd, cwd=os.path.dirname(os.path.abspath(self.a.server_bin)),
                                   stdout=open(os.path.join(self.a.log_dir, "dedicated-%d.log" % port), "ab"),
                                   stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL, start_new_session=True)
@@ -354,7 +319,7 @@ class Lobby:
             return 425, {"error": "server is starting, retry in a moment"}
         if s.players >= s.max_players:
             return 409, {"error": "game is full"}
-        return 200, {"host": self.a.public_host, "port": s.port, "kind": s.kind, "name": s.name, "protocol": PROTOCOL}
+        return 200, {"host": self.a.public_host, "port": 0, "path": "/g/" + s.code, "kind": s.kind, "name": s.name, "protocol": PROTOCOL}
 
     def op_heartbeat(self, body):
         s = self.sessions.get(str(body.get("code", "")).upper())
@@ -386,6 +351,9 @@ class Lobby:
             self.rate = {k: v for k, v in self.rate.items() if v and now - v[-1] < 60}
         return len(q) > 120
 
+    CORS = (b"Access-Control-Allow-Origin: *\r\nAccess-Control-Allow-Methods: GET, POST, OPTIONS\r\n"
+            b"Access-Control-Allow-Headers: Content-Type\r\nAccess-Control-Max-Age: 600\r\n")
+
     async def on_http(self, reader, writer):
         peer_ip = writer.get_extra_info("peername")[0]
         ip = peer_ip
@@ -398,28 +366,178 @@ class Lobby:
                 if ":" in ln:
                     k, v = ln.split(":", 1)
                     hdr[k.strip().lower()] = v.strip()
+            proxied_ip = hdr.get("x-real-ip", "").strip() if peer_ip in ("127.0.0.1", "::1") else ""
+            ip = proxied_ip or peer_ip
+            path = target.split("?")[0]
+            if path.startswith("/g/"):
+                path = path[2:]  # nginx's `location /g/` may or may not strip its own prefix: accept both
+            if path.startswith("/h/") or JOINER_PATH.fullmatch(path):
+                if self.limited(ip):
+                    plain(writer, 429, "slow down")
+                    await writer.drain()
+                    writer.close()
+                    return
+                await self.on_tunnel(reader, writer, path, hdr, head, ip)  # owns the connection from here
+                return
+            if method == "OPTIONS":  # CORS preflight from the web build
+                writer.write(b"HTTP/1.1 204 No Content\r\n" + self.CORS + b"Content-Length: 0\r\nConnection: close\r\n\r\n")
+                await writer.drain()
+                writer.close()
+                return
             n = int(hdr.get("content-length", "0") or 0)
             if n > 8192:
                 raise ValueError("body too large")
             raw = await asyncio.wait_for(reader.readexactly(n), 5) if n else b""
             body = json.loads(raw) if raw else {}
-            proxied_ip = hdr.get("x-real-ip", "").strip() if peer_ip in ("127.0.0.1", "::1") else ""
-            ip = proxied_ip or peer_ip
             is_direct_loopback = (peer_ip in ("127.0.0.1", "::1")) and (not proxied_ip)
             if self.limited(ip):
                 code, out = 429, {"error": "slow down"}
             else:
-                code, out = self.route(method, target.split("?")[0], body, ip, is_direct_loopback)
+                code, out = self.route(method, path, body, ip, is_direct_loopback)
         except Exception as e:  # malformed request
             log.debug("bad request from %s: %r", ip, e)
             code, out = 400, {"error": "bad request"}
         data = json.dumps(out).encode()
-        writer.write(b"HTTP/1.1 %d X\r\nContent-Type: application/json\r\nContent-Length: %d\r\nConnection: close\r\n\r\n"
-                     % (code, len(data)) + data)
+        writer.write(b"HTTP/1.1 %d X\r\nContent-Type: application/json\r\n" % code + self.CORS
+                     + b"Content-Length: %d\r\nConnection: close\r\n\r\n" % len(data) + data)
         try:
             await writer.drain()
         finally:
             writer.close()
+
+    # ---- tunnels ----
+    async def on_tunnel(self, reader, writer, path, hdr, head, ip):
+        parts = path.strip("/").split("/")  # [CODE] (joiner) | ["h", CODE] | ["h", CODE, ID]
+        if parts[0] != "h":
+            parts = ["g"] + parts
+        try:
+            s = self.sessions.get(parts[1].upper()) if len(parts) >= 2 else None
+            if s is None:
+                plain(writer, 404, "no such game")
+            elif parts[0] == "g" and len(parts) == 2:
+                await self.tunnel_joiner(s, reader, writer, hdr, head, ip)
+                return
+            elif parts[0] == "h" and s.kind == "p2p" and hdr.get("x-terra-token") and secrets.compare_digest(
+                    hdr["x-terra-token"], s.token):
+                if len(parts) == 2:
+                    await self.tunnel_control(s, reader, writer)
+                    return
+                if len(parts) == 3 and parts[2].isdigit():
+                    await self.tunnel_data(s, int(parts[2]), reader, writer)
+                    return
+                plain(writer, 404, "not found")
+            else:
+                plain(writer, 403, "forbidden")
+            await writer.drain()
+        except Exception as e:
+            log.debug("tunnel error from %s: %r", ip, e)
+        try:
+            writer.close()
+        except Exception:
+            pass
+
+    async def tunnel_joiner(self, s, reader, writer, hdr, head, ip):
+        if "upgrade" not in hdr.get("connection", "").lower():
+            plain(writer, 400, "websocket upgrade required")
+        elif not s.ready:
+            plain(writer, 425, "server is starting, retry in a moment")
+        elif s.players >= s.max_players:
+            plain(writer, 409, "game is full")
+        elif len(s.pipes) >= MAX_STREAMS or s.ip_conns.get(ip, 0) >= MAX_STREAMS_PER_IP:
+            plain(writer, 429, "too many connections")
+        else:
+            s.ip_conns[ip] = s.ip_conns.get(ip, 0) + 1
+            try:
+                if s.kind == "dedicated":
+                    try:
+                        gr, gw = await asyncio.wait_for(asyncio.open_connection("127.0.0.1", s.port), 3)
+                    except (OSError, asyncio.TimeoutError):
+                        plain(writer, 503, "game server not reachable")
+                        await writer.drain()
+                        writer.close()
+                        return
+                    done = None
+                else:  # player-hosted: ask the host to open a data tunnel for this joiner
+                    if s.ctl is None:
+                        plain(writer, 503, "host not connected")
+                        await writer.drain()
+                        writer.close()
+                        return
+                    cid = s.next_cid
+                    s.next_cid = (s.next_cid % 65535) + 1
+                    fut = asyncio.get_running_loop().create_future()
+                    s.pending[cid] = fut
+                    try:
+                        s.ctl.write(b"J %d\n" % cid)
+                        await s.ctl.drain()
+                        gr, gw, done = await asyncio.wait_for(fut, 8)
+                    except (OSError, asyncio.TimeoutError, asyncio.CancelledError):
+                        plain(writer, 504, "the host did not answer")
+                        await writer.drain()
+                        writer.close()
+                        return
+                    finally:
+                        s.pending.pop(cid, None)
+                s.pipes.update((writer, gw))
+                gw.write(head)  # the joiner's request, unchanged: the game server answers the handshake itself
+                try:
+                    await pipe(reader, writer, gr, gw)
+                finally:
+                    s.pipes.discard(writer)
+                    s.pipes.discard(gw)
+                    if done is not None and not done.done():
+                        done.set_result(True)
+            finally:
+                n = s.ip_conns.get(ip, 1) - 1
+                if n > 0:
+                    s.ip_conns[ip] = n
+                else:
+                    s.ip_conns.pop(ip, None)
+            return
+        await writer.drain()
+        writer.close()
+
+    async def tunnel_control(self, s, reader, writer):
+        writer.write(UPGRADE_101 + b"R\n")
+        await writer.drain()
+        if s.ctl is not None:
+            try:
+                s.ctl.close()
+            except Exception:
+                pass
+        s.ctl = writer
+        s.last_host = time.time()
+        log.info("session %s host connected", s.code)
+        try:
+            while True:
+                line = await asyncio.wait_for(reader.readline(), 15)
+                if not line:
+                    break
+                s.last_host = time.time()
+                if line.strip() == b"P":
+                    writer.write(b"P\n")
+                    await writer.drain()
+        except (OSError, asyncio.TimeoutError, asyncio.CancelledError):
+            pass
+        finally:
+            if s.ctl is writer:
+                s.ctl = None
+                log.info("session %s host control lost", s.code)
+            writer.close()
+
+    async def tunnel_data(self, s, cid, reader, writer):
+        fut = s.pending.get(cid)
+        if fut is None or fut.done():
+            plain(writer, 404, "no such joiner")
+            await writer.drain()
+            writer.close()
+            return
+        writer.write(UPGRADE_101)
+        await writer.drain()
+        done = asyncio.get_running_loop().create_future()
+        fut.set_result((reader, writer, done))
+        await done  # the joiner's task pipes through us; hold the connection until it is finished
+        writer.close()
 
     def route(self, method, path, body, ip, is_direct_loopback=False):
         if method == "GET" and path == "/health":
@@ -466,8 +584,9 @@ def main():
     sv.add_argument("--http-bind", default=None, help="TCP bind address for HTTP control (defaults to --bind)")
     sv.add_argument("--public-host", default=os.environ.get("TERRA_PUBLIC_HOST", "127.0.0.1"))
     sv.add_argument("--http-port", type=int, default=7770, help="TCP control port")
-    sv.add_argument("--dedicated-ports", default="7771-7772", help="UDP, one per dedicated server (the cap)")
-    sv.add_argument("--relay-ports", default="7773-7776", help="UDP, one per concurrent P2P session")
+    sv.add_argument("--dedicated-ports", default="7771-7772", help="loopback TCP, one per dedicated server (the cap)")
+    sv.add_argument("--max-p2p-sessions", type=int, default=8, help="player-hosted sessions the lobby will carry at once")
+    sv.add_argument("--relay-ports", default="", help=argparse.SUPPRESS)  # old option, ignored
     sv.add_argument("--server-bin", default=os.environ.get("TERRA_SERVER_BIN", ""), help="game executable run headless")
     sv.add_argument("--server-pck", default="", help="optional --main-pack for the executable")
     sv.add_argument("--server-extra", default="", help="extra user args for the game server")
@@ -503,9 +622,9 @@ def cli(a):
     if a.cmd == "status":
         d = http_json(a.url + "/admin/status")
         for s in d["sessions"]:
-            print("%-6s %-9s udp/%-5d %2d/%-2d pid=%-7s %s" % (s["code"], s["kind"], s["port"], s["players"], s["max"], s["pid"], s["name"]))
+            print("%-6s %-9s tcp/%-5d %2d/%-2d pid=%-7s %s" % (s["code"], s["kind"], s["port"], s["players"], s["max"], s["pid"], s["name"]))
         l = http_json(a.url + "/list")
-        print("free: dedicated %d/%d, relay %d" % (l["dedicated_free"], l["dedicated_max"], l["relay_free"]))
+        print("free: dedicated %d/%d, player-hosted %d" % (l["dedicated_free"], l["dedicated_max"], l["relay_free"]))
     elif a.cmd == "kill":
         print(http_json(a.url + "/admin/kill", {"code": a.code}))
 

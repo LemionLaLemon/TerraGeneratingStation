@@ -40,6 +40,10 @@ func _ready():
 		zoomToggled = false
 	)
 
+func _typing() -> bool: # a text box has the keyboard (chat), so keys are for it and not for walking around
+	var f = get_viewport().gui_get_focus_owner()
+	return (f is LineEdit and f.is_editing()) or f is TextEdit
+
 func _overUI() -> bool:
 	return Input.mouse_mode == Input.MOUSE_MODE_VISIBLE and get_viewport().gui_get_hovered_control() != null
 
@@ -97,7 +101,7 @@ func _process(dt):
 	Dot.visible = captured and not rmb
 	
 	var target: float = cameraFOVNormal
-	var wantZoom = zoomToggled if toggleZoom else Input.is_action_pressed("Zoom")
+	var wantZoom = zoomToggled if toggleZoom else (Input.is_action_pressed("Zoom") and not _typing())
 	if wantZoom:
 		target = cameraFOVZoomed
 	if not toggleZoom and not wantZoom:
@@ -109,10 +113,11 @@ func _physics_process(dt):
 	if %SettingsMenu.menu_open:
 		return
 	var dir = Vector3.ZERO
-	if Input.is_physical_key_pressed(KEY_W): dir -= transform.basis.z
-	if Input.is_physical_key_pressed(KEY_S): dir += transform.basis.z
-	if Input.is_physical_key_pressed(KEY_A): dir -= transform.basis.x
-	if Input.is_physical_key_pressed(KEY_D): dir += transform.basis.x
+	if not _typing():
+		if Input.is_physical_key_pressed(KEY_W): dir -= transform.basis.z
+		if Input.is_physical_key_pressed(KEY_S): dir += transform.basis.z
+		if Input.is_physical_key_pressed(KEY_A): dir -= transform.basis.x
+		if Input.is_physical_key_pressed(KEY_D): dir += transform.basis.x
 	dir = dir.normalized()
 	velocity.x = dir.x * speed
 	velocity.z = dir.z * speed

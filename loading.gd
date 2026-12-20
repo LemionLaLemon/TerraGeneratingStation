@@ -82,6 +82,10 @@ func _setup_menus() -> void:
 	%InteratomHostButton.pressed.connect(host_a_dedicated_game)
 	%P2PHostButton.pressed.connect(host_p2p_game)
 	%P2PHostEdit.text_submitted.connect(func(_t): host_p2p_game())
+	if OS.has_environment("TERRA_AUTOJOIN"): # diagnostics: skip the menu
+		_join.call_deferred(OS.get_environment("TERRA_AUTOJOIN"))
+	if OS.has_feature("web"):
+		%P2PHostButton.get_parent().get_parent().visible = false # a browser cannot listen for players; dedicated games and joining work
 
 func _process(_d: float) -> void:
 	match _phase:

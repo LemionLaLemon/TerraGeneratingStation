@@ -69,8 +69,9 @@ func _setup_sounds():
 	add_child(remoteSound)
 
 func _click_sound():
-	_pending += 1
-	_pendingUntil = Time.get_ticks_msec() + 3000 # a click the plant rejects never echoes, don't wait forever
+	if multiplayer.is_server(): # only the plant's host sees its own press come back; a client is never echoed (the relay skips the sender)
+		_pending += 1
+		_pendingUntil = Time.get_ticks_msec() + 3000 # a click the plant rejects never echoes, don't wait forever
 	sound.play()
 
 func _remote_sound():

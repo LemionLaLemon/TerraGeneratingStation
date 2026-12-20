@@ -1,0 +1,89 @@
+[gd_resource type="VisualShader" format=3 uid="uid://b4foqm4shuk7r"]
+
+[sub_resource type="Gradient" id="Gradient_kjsrj"]
+offsets = PackedFloat32Array(0.324675, 0.944805)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_vwam7"]
+
+[sub_resource type="NoiseTexture3D" id="NoiseTexture3D_c1txr"]
+width = 128
+height = 128
+depth = 128
+noise = SubResource("FastNoiseLite_vwam7")
+color_ramp = SubResource("Gradient_kjsrj")
+seamless = true
+seamless_blend_skirt = 0.311
+
+[sub_resource type="VisualShaderNodeTexture3D" id="VisualShaderNodeTexture3D_eav1x"]
+texture = SubResource("NoiseTexture3D_c1txr")
+
+[sub_resource type="VisualShaderNodeColorParameter" id="VisualShaderNodeColorParameter_vcl4g"]
+parameter_name = "banana3"
+default_value_enabled = true
+default_value = Color(0.8, 0.727117, 0.398777, 1)
+
+[sub_resource type="VisualShaderNodeMix" id="VisualShaderNodeMix_1shmv"]
+output_port_for_preview = 0
+default_input_values = [0, Vector3(0, 0, 0), 1, Vector3(1, 1, 1), 2, 0.5]
+op_type = 4
+
+[sub_resource type="VisualShaderNodeInput" id="VisualShaderNodeInput_m3hw2"]
+input_name = "uv"
+
+[sub_resource type="VisualShaderNodeVectorOp" id="VisualShaderNodeVectorOp_55o6x"]
+default_input_values = [0, Vector3(0, 0, 0), 1, Vector3(2, 2, 2)]
+operator = 2
+
+[sub_resource type="VisualShaderNodeFloatParameter" id="VisualShaderNodeFloatParameter_0aptw"]
+parameter_name = "bruisedness"
+qualifier = 2
+hint = 1
+default_value_enabled = true
+default_value = 0.15
+
+[sub_resource type="VisualShaderNodeColorParameter" id="VisualShaderNodeColorParameter_1tilt"]
+parameter_name = "banana"
+default_value_enabled = true
+default_value = Color(1, 0.882353, 0.4, 1)
+
+[sub_resource type="VisualShaderNodeTexture3D" id="VisualShaderNodeTexture3D_iexyk"]
+texture = SubResource("NoiseTexture3D_c1txr")
+
+[sub_resource type="VisualShaderNodeMix" id="VisualShaderNodeMix_hi373"]
+default_input_values = [0, Vector3(0, 0, 0), 1, Vector3(1, 1, 1), 2, 0.5]
+op_type = 4
+
+[sub_resource type="VisualShaderNodeColorParameter" id="VisualShaderNodeColorParameter_mkll8"]
+parameter_name = "banana2"
+default_value_enabled = true
+default_value = Color(0, 0, 0, 1)
+
+[sub_resource type="VisualShaderNodeFloatOp" id="VisualShaderNodeFloatOp_kanm5"]
+default_input_values = [0, 0.0, 1, 0.4]
+operator = 2
+
+[resource]
+nodes/fragment/0/position = Vector2(560, 140)
+nodes/fragment/2/node = SubResource("VisualShaderNodeColorParameter_1tilt")
+nodes/fragment/2/position = Vector2(-680, -220)
+nodes/fragment/5/node = SubResource("VisualShaderNodeTexture3D_iexyk")
+nodes/fragment/5/position = Vector2(-320, 660)
+nodes/fragment/7/node = SubResource("VisualShaderNodeMix_hi373")
+nodes/fragment/7/position = Vector2(268.734, 371.106)
+nodes/fragment/8/node = SubResource("VisualShaderNodeColorParameter_mkll8")
+nodes/fragment/8/position = Vector2(-220, 380)
+nodes/fragment/9/node = SubResource("VisualShaderNodeFloatOp_kanm5")
+nodes/fragment/9/position = Vector2(60, 640)
+nodes/fragment/10/node = SubResource("VisualShaderNodeTexture3D_eav1x")
+nodes/fragment/10/position = Vector2(-680, 280)
+nodes/fragment/11/node = SubResource("VisualShaderNodeColorParameter_vcl4g")
+nodes/fragment/11/position = Vector2(-680, 20)
+nodes/fragment/12/node = SubResource("VisualShaderNodeMix_1shmv")
+nodes/fragment/12/position = Vector2(-220, 40)
+nodes/fragment/13/node = SubResource("VisualShaderNodeInput_m3hw2")
+nodes/fragment/13/position = Vector2(-1380, 600)
+nodes/fragment/14/node = SubResource("VisualShaderNodeVectorOp_55o6x")
+nodes/fragment/14/position = Vector2(-980, 560)
+nodes/fragment/15/node = SubResource("VisualShaderNodeFloatParameter_0aptw")
+nodes/fragment/15/position = Vector2(-220, 940)
+nodes/fragment/connections = PackedInt32Array(7, 0, 0, 0, 8, 0, 7, 1, 5, 0, 9, 0, 9, 0, 7, 2, 2, 0, 12, 0, 12, 0, 7, 0, 11, 0, 12, 1, 10, 0, 12, 2, 13, 0, 14, 0, 14, 0, 5, 0, 14, 0, 10, 0, 15, 0, 9, 1)

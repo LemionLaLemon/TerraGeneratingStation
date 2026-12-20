@@ -209,6 +209,8 @@ var V704 # Feed Control Valve
 var V703Controller # SG level, startup feed (C-703)
 var V704Controller # SG level, main feed (C-704)
 var V702 # Bypass to Condenser (liquid drain of the SG to the hotwell)
+var V705 # Condensate Reject to CST (taken off after the condensate pumps)
+var V705Controller # CST level (C-705)
 
 # Turbine Systems
 var MainTurbine
@@ -288,6 +290,7 @@ var K3
 var K4
 var K5
 var K6
+var K7
 var K13A
 var K13B
 var K14A
@@ -353,6 +356,8 @@ func _ready():
 # controller.gd writes the same values from the scene when a panel loads, but a dedicated server
 # has no scene, and PIDController's defaults (0..100, 0.1) clamp e.g. the turbine speed reference
 # to 100 MW (about 818 rpm), so the numbers must live here too. Keep in step with scene.tscn.
+const ICMode1 = preload("res://Plant/ICMode1.gd")
+const CST_LEVEL_SETPOINT = 10.5 # m of CST.height (12 m): the normal level, 87.5 %, about 960 t
 const SG_LEVEL_SETPOINT = 12.0 # m of SteamGenerator.HEIGHT (60 %), above the tube bundle
 
 const CONTROLLER_RANGES = {
@@ -373,6 +378,7 @@ const CONTROLLER_RANGES = {
 	"GasPuffingBController": [0.0, 8.0, 0.1],
 	"V703Controller": [0.0, 20.0, 0.01],
 	"V704Controller": [0.0, 20.0, 0.01],
+	"V705Controller": [0.0, 12.0, 0.01],
 }
 
 func _configureControllers() -> void:
@@ -426,11 +432,12 @@ func setupPlant() -> void:
 	K4 = Breaker.new(BusA, null, true)
 	K5 = Breaker.new(BusA, null, true)
 	K6 = Breaker.new(BusA, null, true)
+	K7 = Breaker.new(BusA, null, true)
 	K13A = Breaker.new(BusA, null, true)
 	K13B = Breaker.new(BusB, null, true)
 	K14A = Breaker.new(BusA, null, true)
 	K14B = Breaker.new(BusB, null, true)
-	RPS = ReactorProtectionSystem.new(K14A, K14B, K13A, K13B, K1, K2, K3, K4, K5, K6)
+	RPS = ReactorProtectionSystem.new(K14A, K14B, K13A, K13B, K1, K2, K3, K4, K5, K6, K7)
 	reset_a.connect(RPS.resetRPSA)
 	reset_b.connect(RPS.resetRPSB)
 	
@@ -556,6 +563,7 @@ func setupPlant() -> void:
 	# Plasma current flat-top control: while discharging, this PID drives the CS controller's output (CS current demand).
 	# It is stepped before CSMagnetController, which stays in manual and just applies the output.
 	IpController = PIDController.new(CSMagnetController, "out", TerraTokamak, "plasmaCurrent", 1, IP_KP, IP_KI, 0.0)
+	CSMagnetController.handoffTarget = IpController # the panel's AUTO / MAN button on the CS controller drives this one
 	links.append(IpController)
 	links.append(CSMagnetController)
 	CSDischargeButton = Breaker.new(BusC, null, false)
@@ -729,12 +737,12 @@ func setupPlant() -> void:
 	CWReturn.coefficient = 10600.0
 	MainCondenser = Condenser.new(0, Units.CtoK(AMBIENT_TEMPERATURE), 100.0, {Common.Materials.H2O: 59892.0}, CondenserCW, 3.0e7)
 	LowPressureFeedwater = GenericContainer.new(0, Units.CtoK(AMBIENT_TEMPERATURE), 20.0, {Common.Materials.H2O: 11978.0})
-	HighPressureFeedwater = GenericContainer.new(8, Units.CtoK(AMBIENT_TEMPERATURE), 20.0, {Common.Materials.H2O: 11978.0}) # above SGSecondary so the feed Link has head
+	HighPressureFeedwater = GenericContainer.new(8, Units.CtoK(AMBIENT_TEMPERATURE), 20.0, {Common.Materials.H2O: 0.4 * 20.0 * 998.2}) # starts at 1.2 m of its 3 m # above SGSecondary so the feed Link has head
 	CST.height = 12.0 # m, 1100 m3 tank
 	LowPressureFeedwater.height = 3.0 # m, 20 m3 tanks
 	HighPressureFeedwater.height = 3.0
 	MainSteam = SteamHeader.new(5, Units.CtoK(AMBIENT_TEMPERATURE), 8.0e6, 200.0)
-	SGSecondary = SteamGenerator.new(5, Units.CtoK(AMBIENT_TEMPERATURE), MainSteam, 80.0, {Common.Materials.H2O: 39928.0})
+	SGSecondary = SteamGenerator.new(5, Units.CtoK(AMBIENT_TEMPERATURE), MainSteam, 80.0, {Common.Materials.H2O: 10.5 / 20.0 * 80.0 * 998.2}) # starts at 10.5 m of its 20 m
 
 	MainCondenser.pumps = [CondCircPumpA, CondCircPumpB]
 	links.append(CondCircPumpA)
@@ -761,6 +769,9 @@ func setupPlant() -> void:
 	FeedwaterPumpB.coefficient = 20.0
 	var FeedwaterLink = Link.new(HighPressureFeedwater, SGSecondary, 250.0) # feed valve and level control later
 	FeedwaterLink.coefficient = 150.0
+	# The HP feedwater heater heats the water in this tank, and a heat exchanger does nothing with an empty side. The tank used to be
+	# drained dry by this gravity line, so the divertor preheat loop had no sink. Keep 40% of the tank as hold-up.
+	FeedwaterLink.keep_mass = 0.4 * HighPressureFeedwater.volume * Common.Info[Common.Materials.H2O].Density
 	links.append(CondensatePumpA)
 	links.append(CondensatePumpB)
 	links.append(FeedwaterPumpA)
@@ -820,6 +831,27 @@ func setupPlant() -> void:
 	V703Controller.setpoint = SG_LEVEL_SETPOINT
 	links.append(V704Controller)
 	links.append(V703Controller)
+
+	# V-705 condensate reject to the CST: a line off the condensate pump discharge (the LP feedwater tank) back to the storage
+	# tank. It is pressure driven by the condensate pumps (about 60 m at rated speed, less the water column in the CST) and sized
+	# for about 30 kg/s, a tenth of the condensate flow at 220 MW (a reject takes water out of the steam cycle, so it is small). Level controller C-705 opens it when the CST is below normal.
+	var V705Supply = Breaker.new(BusA, null, true)
+	V705 = MotorOperatedValve.new(V705Supply, 12.0, true)
+	V705.close() # commanded open; the level controller (C-705) sets how far
+	var V705Link = Link.new(LowPressureFeedwater, CST, 30.0)
+	V705Link.coefficient = 4.2 # about 30 kg/s at 50 m of head
+	V705Link.keep_mass = 0.3 * LowPressureFeedwater.volume * Common.Info[Common.Materials.H2O].Density # the feedwater heaters need the tank wet
+	V705Link.head_override = func():
+		var pumpHead = 0.0
+		for pump in [CondensatePumpA, CondensatePumpB]:
+			pumpHead = maxf(pumpHead, pump.rated_head_m * pow(pump.rpm / pump.ratedRpm, 2))
+		return pumpHead - (CST.elevation - LowPressureFeedwater.elevation) - CST.getLevel()
+	V705Link.gates.append(V705)
+	links.append(V705)
+	links.append(V705Link)
+	V705Controller = PIDController.new(V705, "demand", CST, "getLevel", 1.0, 2.0, 0.0005, 0.0)
+	V705Controller.setpoint = CST_LEVEL_SETPOINT
+	links.append(V705Controller)
 
 	# Heat path: each exchanger joins two containers
 	SG = HeatExchanger.new(PrimaryHeatLoop, SGSecondary, 1.5e7)
@@ -1027,42 +1059,7 @@ func onSingleplayerPhysicsProcess(dt) -> void:
 		
 	if ICMODE1.isClosed():
 		ICMODE1.open()
-		V_204.close()
-		V_205.close()
-		P_204Breaker.close()
-		P_205Breaker.close()
-		C_206.setAuto()
-		C_206.setDemand(20)
-		C_207.setAuto()
-		C_207.setDemand(20)
-		EFMagnetController.auto = true
-		EFMagnetController.setDemand(0)
-		EFMagnetController.setpoint = 0.0
-		CB_502.close()
-		TFMagnetController.setDemand(13000)
-		TFMagnet.current = 13000
-		CSMagnet.current = -10000
-		CB_500.close()
-		CB_504.close()
-		CSDischargeButton.close()
-		RCPABreaker.close()
-		RCPBBreaker.close()
-		ReactorCoolantPumpA.rpm = ReactorCoolantPumpA.getRatedRpm()
-		ReactorCoolantPumpB.rpm = ReactorCoolantPumpB.getRatedRpm()
-		DPHABreaker.close()
-		DPHBBreaker.close()
-		DivertorPreheatPumpA.rpm = DivertorPreheatPumpA.getRatedRpm()
-		DivertorPreheatPumpB.rpm = DivertorPreheatPumpB.getRatedRpm()
-		NeutralBeamCController.setDemand(10)
-		NeutralBeamDController.setDemand(10)
-		NeutralBeamCBreaker.close()
-		NeutralBeamDBreaker.close()
-		GasPuffingAController.auto = true
-		GasPuffingAController.setpoint = 2.5
-		GasPuffingABreaker.close()
-		GasPuffingBController.auto = true
-		GasPuffingBController.setpoint = 2.5
-		GasPuffingBBreaker.close()
+		ICMode1.apply(self)
 	for link in links:
 		link.step(dt)
 	

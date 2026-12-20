@@ -7,7 +7,7 @@ extends RefCounted
 var relays: Dictionary
 var rpsTripLatch: bool = false
 
-func _init(K14A, K14B, K13A, K13B, K1, K2, K3, K4, K5, K6):
+func _init(K14A, K14B, K13A, K13B, K1, K2, K3, K4, K5, K6, K7):
 	relays["manualA"] = K13A
 	relays["manualB"] = K13B
 	relays["RPSA"] = K14A
@@ -16,8 +16,9 @@ func _init(K14A, K14B, K13A, K13B, K1, K2, K3, K4, K5, K6):
 	relays["safetyMargin"] = K2
 	relays["plasmaDensity"] = K3
 	relays["plasmaShift"] = K4
-	relays["BKTempHi"] = K5
+	relays["PRTempHi"] = K5
 	relays["DVTempHi"] = K6
+	relays["SGTempHi"] = K7
 
 var excludedRelays = ["manualA", "manualB", "RPSA", "RPSB"]
 
@@ -87,7 +88,7 @@ func step(_dt):
 		relays["manualB"].open()
 	
 	if (Plant.PrimaryHeatLoop.getTemperature() > 613.15):
-		relays["BKTempHi"].open()
+		relays["PRTempHi"].open()
 		relays["RPSA"].open()
 		relays["RPSB"].open()
 		relays["manualA"].open()
@@ -95,6 +96,13 @@ func step(_dt):
 	
 	if (Plant.PreheatingHeatLoop.getTemperature() > 613.15):
 		relays["DVTempHi"].open()
+		relays["RPSA"].open()
+		relays["RPSB"].open()
+		relays["manualA"].open()
+		relays["manualB"].open()
+	
+	if (Plant.SGSecondary.getTemperature() > 563.15):
+		relays["SGTempHi"].open()
 		relays["RPSA"].open()
 		relays["RPSB"].open()
 		relays["manualA"].open()

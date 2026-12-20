@@ -8,6 +8,7 @@ var max_flow_kgs: float = 1.0
 var flow_kgs: float = 0.0
 var coefficient: float = 1 # kg/s per sqrt(mass)
 
+var keep_mass: float = 0.0 # kg the source keeps: the link only drains what is above this (a tank that must stay wet, e.g. for a heat exchanger)
 var head_override: Callable # optional: gives the driving head (m) for lines that are pressure driven, not gravity driven
 
 func _head():
@@ -56,7 +57,11 @@ func step(dt):
 		flow_kgs = 0.0
 		return
 	
-	var amount = min(cap * dt, mass)
+	var avail = mass - keep_mass
+	if not (avail > 0.0):
+		flow_kgs = 0.0
+		return
+	var amount = min(cap * dt, avail)
 	var fraction = amount / mass
 	for stuff in source.contents.keys():
 		var got = source.take(stuff, source.contents[stuff] * fraction)

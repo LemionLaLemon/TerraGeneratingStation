@@ -13,10 +13,22 @@ var majorWidth = 6
 var minorWidth = 3
 
 var posTickBase = 144
-var posTickStart = 983 # y of 0
+var posTickStart = 983 # y of the scale's minimum (0, or -100 on a bipolar controller)
 var posTickEnd = 38 # y of 100
 var posMajorStep = 20.0
 var posMinorDivisions = 4
+# A controller whose minimum is below zero (e.g. the central solenoid, -10 kA..+10 kA) has a bipolar output, so its
+# position scale reads -100..100 instead of 0..100.
+var posBipolarMajorStep = 50.0
+var posBipolarMinorDivisions = 5
+
+# Scale and label textures are the same for most controllers (every POSITION label, every 0..100 position scale, units shared by
+# several controllers). Instead of keeping five SubViewports (render targets) alive per controller, each distinct one is rendered
+# once, copied to an ImageTexture and shared; the viewports are then freed. Not done in the editor or on a headless server.
+static var bake: bool = true
+static var _texCache: Dictionary = {} # key -> ImageTexture
+static var _pending: Dictionary = {} # key -> Array of Callables waiting for the first instance to finish rendering
+var _skipViews: Array = [] # views that are baked or taken from the cache, so they need no render
 
 var fontSize = 36
 var tickFontSize = 22
@@ -83,6 +95,9 @@ var setpoint: float = 50.0:
 @onready var demUnitView = $DemUnitView
 @onready var actUnitView = $ActUnitView
 @onready var posUnitView = $PosUnitView
+@onready var actGauge = $ACTGAUGE
+@onready var demGauge = $DEMGAUGE
+@onready var posGauge = $POSGAUGE
 @onready var ticks = $ScaleView/Ticks
 @onready var posTicks = $PosScaleView/Ticks
 @onready var demUnitLabel = $DemUnitView/Label
@@ -108,15 +123,18 @@ func _ready():
 		posTicks.draw.connect(drawPosTicks)
 	demUnitLabel.add_theme_font_size_override("font_size", fontSize)
 	actUnitLabel.add_theme_font_size_override("font_size", fontSize)
+	var bakeKeys = _claimTextures() if _shouldBake() else {}
 	refreshViews()
 	setDemand(setpoint)
 	setActual(previewActual)
+	if not bakeKeys.is_empty():
+		_bakeTextures(bakeKeys)
 
 func _process(dt):
 	if Engine.is_editor_hint() or controller == null:
 		return
-	if controller.auto != modeShown:
-		modeShown = controller.auto
+	if controller.isAuto() != modeShown:
+		modeShown = controller.isAuto()
 		_pressButton(auto, modeShown)
 		_pressButton(man, not modeShown)
 	if controller.holdDir != holdShown:
@@ -129,7 +147,7 @@ func _process(dt):
 	var d = controller.getDemand()
 	demShown = d if is_nan(demShown) else lerp(demShown, float(d), 1.0 - exp(-response * dt))
 	setDemand(demShown)
-	setPos(clamp(controller.out, 0.0, 1.0))
+	setPos(controller.out)
 
 func _sendHold():
 	Plant.command(controllerName, "holdDir", [int(raiseHeld) - int(lowerHeld)])
@@ -194,11 +212,15 @@ func setDemand(v):
 		return
 	demNeedle.rotation_degrees.x = needleAngle(v)
 
+func isBipolar() -> bool:
+	return minValue < 0.0
+
 func setPos(v):
-	# v is the controlled device's position, 0..1 (the scale reads v * 100)
+	# v is the controller's output: 0..1 (the scale reads v * 100), or -1..1 (scale -100..100) on a bipolar controller
 	if not is_node_ready():
 		return
-	posNeedle.rotation_degrees.x = lerp(minNeedleAngle, maxNeedleAngle, clamp(v, 0.0, 1.0))
+	var f = (clamp(v, -1.0, 1.0) + 1.0) / 2.0 if isBipolar() else clamp(v, 0.0, 1.0)
+	posNeedle.rotation_degrees.x = lerp(minNeedleAngle, maxNeedleAngle, f)
 
 func setActual(v):
 	if not is_node_ready():
@@ -222,11 +244,9 @@ func refreshViews():
 	ticks.queue_redraw()
 	posTicks.queue_redraw()
 	await get_tree().process_frame
-	scaleView.render_target_update_mode = SubViewport.UPDATE_ONCE
-	posScaleView.render_target_update_mode = SubViewport.UPDATE_ONCE
-	demUnitView.render_target_update_mode = SubViewport.UPDATE_ONCE
-	actUnitView.render_target_update_mode = SubViewport.UPDATE_ONCE
-	posUnitView.render_target_update_mode = SubViewport.UPDATE_ONCE
+	for v in [scaleView, posScaleView, demUnitView, actUnitView, posUnitView]:
+		if is_instance_valid(v) and not v in _skipViews:
+			v.render_target_update_mode = SubViewport.UPDATE_ONCE
 
 func drawTicks():
 	var font = ticks.get_theme_default_font()
@@ -248,12 +268,15 @@ func drawTicks():
 
 func drawPosTicks():
 	var font = posTicks.get_theme_default_font()
-	var minorStep = posMajorStep / posMinorDivisions
-	var count = int(floor(100.0 / minorStep + 0.0001))
+	var lo = -100.0 if isBipolar() else 0.0
+	var majorStep = posBipolarMajorStep if isBipolar() else posMajorStep
+	var divisions = posBipolarMinorDivisions if isBipolar() else posMinorDivisions
+	var minorStep = majorStep / divisions
+	var count = int(floor((100.0 - lo) / minorStep + 0.0001))
 	for i in range(count + 1):
-		var v = minorStep * i
-		var y = posTickStart - (posTickStart - posTickEnd) * v / 100.0
-		if i % posMinorDivisions == 0:
+		var v = lo + minorStep * i
+		var y = posTickStart - (posTickStart - posTickEnd) * (v - lo) / (100.0 - lo)
+		if i % divisions == 0:
 			posTicks.draw_line(Vector2(posTickBase - majorLen, y), Vector2(posTickBase, y), Color.BLACK, majorWidth)
 			var text = "%d" % int(round(v))
 			var w = font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, fontSize).x
@@ -263,3 +286,63 @@ func drawPosTicks():
 			posTicks.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 		else:
 			posTicks.draw_line(Vector2(posTickBase - minorLen, y), Vector2(posTickBase, y), Color.BLACK, minorWidth)
+
+
+# ---- shared textures ----
+
+func _shouldBake() -> bool:
+	return bake and not Engine.is_editor_hint() and DisplayServer.get_name() != "headless"
+
+# [view, its material slots] for the five views; materials are per instance (resource_local_to_scene)
+func _viewSlots() -> Dictionary:
+	var scaleKey = "S|%s|%s|%s|%d" % [minValue, maxValue, majorStep, minorDivisions]
+	return {
+		scaleKey: [scaleView, [[actGauge, 1], [demGauge, 1]]],
+		"PS|%s" % isBipolar(): [posScaleView, [[posGauge, 1]]],
+		"U|%s_DEM" % unit: [demUnitView, [[demGauge, 2]]],
+		"U|%s_ACT" % unit: [actUnitView, [[actGauge, 2]]],
+		"PU": [posUnitView, [[posGauge, 2]]],
+	}
+
+func _applyTexture(slots: Array, tex: Texture2D) -> void:
+	for sl in slots:
+		var mat = sl[0].get_surface_override_material(sl[1])
+		if mat is StandardMaterial3D:
+			mat.albedo_texture = tex
+
+# Takes cached textures straight away, queues behind another instance that is already rendering the same one, and returns
+# the views this instance has to render itself (key -> view).
+func _claimTextures() -> Dictionary:
+	var mine := {}
+	var slots = _viewSlots()
+	for key in slots:
+		var view: SubViewport = slots[key][0]
+		var mats: Array = slots[key][1]
+		if _texCache.has(key):
+			_applyTexture(mats, _texCache[key])
+		elif _pending.has(key):
+			_pending[key].append(func(t): _applyTexture(mats, t))
+		else:
+			_pending[key] = [func(t): _applyTexture(mats, t)]
+			mine[key] = view
+			continue
+		_skipViews.append(view)
+		view.queue_free()
+	return mine
+
+func _bakeTextures(mine: Dictionary) -> void:
+	var tree = get_tree()
+	await tree.process_frame
+	await RenderingServer.frame_post_draw
+	await RenderingServer.frame_post_draw
+	await RenderingServer.frame_post_draw
+	for key in mine:
+		var view: SubViewport = mine[key]
+		var img: Image = view.get_texture().get_image()
+		var tex = ImageTexture.create_from_image(img)
+		_texCache[key] = tex
+		for cb in _pending[key]:
+			cb.call(tex)
+		_pending.erase(key)
+		_skipViews.append(view)
+		view.queue_free()

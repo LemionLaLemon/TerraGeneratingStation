@@ -16,6 +16,11 @@ var controllingEquipment
 var controllingProperty
 var multiply
 
+# AUTO on a panel controller can mean "hand off to another, hidden controller" (the central solenoid's panel controller hands
+# off to the plasma current controller). The panel controller itself then stays in manual and just applies its tracked output.
+# Objects are not replicated; the client builds the same wiring in setupPlant.
+var handoffTarget: PIDController = null
+
 # Animation replication to other clients
 var holdDir: int = 0
 var demandMin: float = 0.0
@@ -33,10 +38,28 @@ func _init(ControlEquipment, ControlProperty, ControllingEquipment, ControllingP
 	kd = D
 
 func setAuto(Bool = true):
+	if handoffTarget != null:
+		if Bool and not handoffTarget.auto:
+			# bumpless: hold the process value where it is, from the output we are applying now
+			handoffTarget.setpoint = maxf(handoffTarget.getActual(), 0.0)
+			handoffTarget.out = out
+			handoffTarget._i = out
+			handoffTarget._prev = handoffTarget.getActual()
+		handoffTarget.auto = Bool
+		holdDir = 0
+		return
 	auto = Bool
 
 func setManual():
+	if handoffTarget != null:
+		handoffTarget.auto = false
 	auto = false
+
+# what the panel shows as AUTO
+func isAuto() -> bool:
+	if handoffTarget != null:
+		return handoffTarget.auto
+	return auto
 
 func setDemand(v):
 	if auto:
@@ -45,9 +68,14 @@ func setDemand(v):
 		out = clamp(v / multiply, -1.0, 1.0)
 
 func getDemand():
+	if handoffTarget != null:
+		return out * multiply # the applied output, whichever controller is driving it
 	return setpoint
 
 func getActual():
+	# a property, or the name of a method with no arguments (a tank's getLevel)
+	if controllingEquipment is Object and controllingEquipment.has_method(controllingProperty):
+		return controllingEquipment.call(controllingProperty)
 	return controllingEquipment.get(controllingProperty)
 
 func step(dt):
@@ -57,8 +85,12 @@ func step(dt):
 		if holdDir != 0:
 			setDemand(clamp(getDemand() + holdDir * holdRate * (demandMax - demandMin) * dt, demandMin, demandMax))
 	else:
-		out = clamp(out + holdDir * holdRate * dt, 0.0, 1.0)
-	var pv = controllingEquipment.get(controllingProperty)
+		# Manual raise/lower. Only the operator's hold is limited; an output the plant writes itself (the CS precharge writes -1,
+		# and IpController tracks it) must not be clamped back to 0..1 every tick. A bipolar controller (demandMin < 0) allows -1..1.
+		if holdDir != 0 and not (handoffTarget != null and handoffTarget.auto):
+			var lo = -1.0 if demandMin < 0.0 else 0.0
+			out = clamp(out + holdDir * holdRate * dt, lo, 1.0)
+	var pv = getActual()
 	if not auto:
 		_i = out
 		_prev = pv

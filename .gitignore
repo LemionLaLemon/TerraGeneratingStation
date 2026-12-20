@@ -3,4 +3,4 @@
 /android/
 dist/
 takes/
-
+__pycache__/

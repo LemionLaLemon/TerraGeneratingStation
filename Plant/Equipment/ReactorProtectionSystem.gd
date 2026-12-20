@@ -45,7 +45,8 @@ func isClosed() -> bool:
 func step(_dt):
 	if relays["RPSA"].isOpen() and relays["RPSB"].isOpen() and not rpsTripLatch:
 		rpsTripLatch = true
-		Plant.TerraTokamak.add(Common.Materials.Ar, 0.004)
+		if not Plant.ArgonInjectionFailure.isClosed(): # failure: the argon injection does not fire
+			Plant.TerraTokamak.add(Common.Materials.Ar, 0.004)
 	
 	if relays["manualA"].isOpen():
 		relays["RPSA"].open()

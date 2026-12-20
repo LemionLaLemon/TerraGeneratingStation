@@ -287,6 +287,7 @@ var RPSBypass
 var VacuumBreak
 var VacuumBreakLink
 var GasPuffingStuckOpen
+var ArgonInjectionFailure # failure: RPS argon injection does not fire
 var LossOfDigitalControls
 var SteamGeneratorRapidDisassembly
 var SteamGeneratorLeakLink
@@ -416,6 +417,7 @@ func setupPlant() -> void:
 	LossOfDigitalControls = Breaker.new(Grid, null, false)
 	VacuumBreak = Breaker.new(Grid, null, false)
 	GasPuffingStuckOpen = Breaker.new(Grid, null, false)
+	ArgonInjectionFailure = Breaker.new(Grid, null, false)
 	SteamGeneratorRapidDisassembly = Breaker.new(Grid, null, false)
 	FeedwaterPumpsRapidDisassembly = Breaker.new(Grid, null, false)
 	# Environment

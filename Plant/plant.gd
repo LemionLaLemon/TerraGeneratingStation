@@ -211,6 +211,12 @@ var V704Controller # SG level, main feed (C-704)
 var V702 # Bypass to Condenser (liquid drain of the SG to the hotwell)
 var V705 # Condensate Reject to CST (taken off after the condensate pumps)
 var V705Controller # CST level (C-705)
+var V720 # steam generator relief valves, on the main steam header, vent to atmosphere (ReliefValve)
+var V721
+var V722 # ADS
+var V723
+var V724 # ADS
+var V725
 
 # Turbine Systems
 var MainTurbine
@@ -942,6 +948,20 @@ func setupPlant() -> void:
 	V702Link.gates.append(V702)
 	links.append(V702)
 	links.append(V702Link)
+	# Steam generator relief valves V-720..725: spring valves on the main steam header that vent to atmosphere. Staggered
+	# lift pressures so they open one after another as the header climbs; each passes 60 kg/s fully open. V-722 and
+	# V-724 are the ADS pair, they lift first and the operator can also force any of them open with its switch.
+	var reliefSetpoints = {"V720": 8.5e6, "V721": 8.6e6, "V722": 8.4e6, "V723": 8.7e6, "V724": 8.45e6, "V725": 8.8e6}
+	var reliefBus = {"V720": BusA, "V722": BusA, "V723": BusA, "V721": BusB, "V724": BusB, "V725": BusB} # manual-lift solenoids
+	for tag in reliefSetpoints:
+		var rv = ReliefValve.new(MainSteam, reliefSetpoints[tag], 1.0, Breaker.new(reliefBus[tag], null, true))
+		var rl = Link.new(MainSteam, TGSAtmosphere, 60.0)
+		rl.coefficient = 60.0 / sqrt(reliefSetpoints[tag] - 101325.0)
+		rl.gates.append(rv)
+		rv.link = rl
+		set(tag, rv)
+		links.append(rv)
+		links.append(rl)
 	BPVAController.setAuto()
 	BPVAController.setDemand(6.50)
 	BPVBController.setAuto()

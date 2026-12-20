@@ -12,9 +12,10 @@ func _init(Elevation, Temperature, Volume, Contents, CW, UA):
 	cw = CW
 	ua = UA
 	vessel_cap = 5.0e7 
+	height = 2.0 # m, what the HMIs and the low-level annunciator already used
 
 func getHotwellLevel():
-	return hotwellLevel * 1.7 # hotwell is abobut ehhh.7 meters
+	return hotwellLevel * height # m, the condenser is 2 m tall
 
 func getPressure():
 	return vacuumPa

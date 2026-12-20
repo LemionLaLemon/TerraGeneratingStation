@@ -5,6 +5,7 @@
 [ext_resource type="FontFile" uid="uid://dh04hvxxdo5mk" path="res://external/VCR_OSD_MONO_1.001.ttf" id="3_sx420"]
 [ext_resource type="Texture2D" uid="uid://o77n1vsebl6y" path="res://imported/PUMP_TRIPPED.png" id="4_afwj3"]
 [ext_resource type="Script" uid="uid://be35edo75vck4" path="res://FD_pages/element_bar.gd" id="5_sx420"]
+[ext_resource type="Texture2D" uid="uid://bbuqn68sj1v0w" path="res://imported/VALVE_CLOSED.png" id="6_sx420"]
 
 [node name="Secn" type="Control" unique_id=2039524964]
 layout_mode = 3
@@ -23,10 +24,10 @@ texture = ExtResource("2_pilj2")
 
 [node name="P706RPM" type="Label" parent="." unique_id=727552960]
 layout_mode = 0
-offset_left = 190.0
-offset_top = 36.0
-offset_right = 244.0
-offset_bottom = 47.0
+offset_left = 458.0
+offset_top = 303.0
+offset_right = 512.0
+offset_bottom = 314.0
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_fonts/font = ExtResource("3_sx420")
 theme_override_font_sizes/font_size = 12
@@ -35,10 +36,34 @@ horizontal_alignment = 2
 
 [node name="P707RPM" type="Label" parent="." unique_id=1799556277]
 layout_mode = 0
-offset_left = 190.0
-offset_top = 92.0
-offset_right = 244.0
-offset_bottom = 103.0
+offset_left = 572.0
+offset_top = 303.0
+offset_right = 626.0
+offset_bottom = 314.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_sx420")
+theme_override_font_sizes/font_size = 12
+text = "1600.0"
+horizontal_alignment = 2
+
+[node name="P708RPM" type="Label" parent="." unique_id=297451529]
+layout_mode = 0
+offset_left = 142.0
+offset_top = 46.0
+offset_right = 196.0
+offset_bottom = 57.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_sx420")
+theme_override_font_sizes/font_size = 12
+text = "1600.0"
+horizontal_alignment = 2
+
+[node name="P709RPM" type="Label" parent="." unique_id=325873746]
+layout_mode = 0
+offset_left = 142.0
+offset_top = 107.0
+offset_right = 196.0
+offset_bottom = 118.0
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_fonts/font = ExtResource("3_sx420")
 theme_override_font_sizes/font_size = 12
@@ -47,10 +72,58 @@ horizontal_alignment = 2
 
 [node name="P704RPM" type="Label" parent="." unique_id=155985431]
 layout_mode = 0
-offset_left = 297.0
-offset_top = 292.0
-offset_right = 351.0
-offset_bottom = 303.0
+offset_left = 453.0
+offset_top = 152.0
+offset_right = 507.0
+offset_bottom = 163.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_sx420")
+theme_override_font_sizes/font_size = 12
+text = "1600.0"
+horizontal_alignment = 2
+
+[node name="HX700LEVEL" type="Label" parent="." unique_id=177419372]
+layout_mode = 0
+offset_left = 383.0
+offset_top = 215.0
+offset_right = 437.0
+offset_bottom = 226.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_sx420")
+theme_override_font_sizes/font_size = 12
+text = "1600.0"
+horizontal_alignment = 2
+
+[node name="HX700TEMP" type="Label" parent="." unique_id=849437198]
+layout_mode = 0
+offset_left = 383.0
+offset_top = 227.0
+offset_right = 437.0
+offset_bottom = 238.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_sx420")
+theme_override_font_sizes/font_size = 12
+text = "1600.0"
+horizontal_alignment = 2
+
+[node name="HX701LEVEL" type="Label" parent="." unique_id=775219687]
+layout_mode = 0
+offset_left = 383.0
+offset_top = 367.0
+offset_right = 437.0
+offset_bottom = 378.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_sx420")
+theme_override_font_sizes/font_size = 12
+text = "1600.0"
+horizontal_alignment = 2
+
+[node name="HX701TEMP" type="Label" parent="." unique_id=1709450202]
+layout_mode = 0
+offset_left = 383.0
+offset_top = 379.0
+offset_right = 437.0
+offset_bottom = 390.0
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_fonts/font = ExtResource("3_sx420")
 theme_override_font_sizes/font_size = 12
@@ -59,10 +132,94 @@ horizontal_alignment = 2
 
 [node name="COND100LEVEL" type="Label" parent="." unique_id=1722101439]
 layout_mode = 0
-offset_left = 557.0
-offset_top = 340.0
-offset_right = 611.0
-offset_bottom = 351.0
+offset_left = 556.0
+offset_top = 7.0
+offset_right = 610.0
+offset_bottom = 18.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_sx420")
+theme_override_font_sizes/font_size = 12
+text = "1600.0"
+horizontal_alignment = 2
+
+[node name="CSTLEVEL" type="Label" parent="." unique_id=759063514]
+layout_mode = 0
+offset_left = 201.0
+offset_top = 5.0
+offset_right = 255.0
+offset_bottom = 16.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_sx420")
+theme_override_font_sizes/font_size = 12
+text = "1600.0"
+horizontal_alignment = 2
+
+[node name="V703POS" type="Label" parent="." unique_id=1805782580]
+layout_mode = 0
+offset_left = 247.0
+offset_top = 275.0
+offset_right = 301.0
+offset_bottom = 286.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_sx420")
+theme_override_font_sizes/font_size = 12
+text = "1600.0"
+horizontal_alignment = 2
+
+[node name="V702POS" type="Label" parent="." unique_id=1405379712]
+layout_mode = 0
+offset_left = 124.0
+offset_top = 466.0
+offset_right = 178.0
+offset_bottom = 477.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_sx420")
+theme_override_font_sizes/font_size = 12
+text = "1600.0"
+horizontal_alignment = 2
+
+[node name="V704POS" type="Label" parent="." unique_id=1502968827]
+layout_mode = 0
+offset_left = 498.0
+offset_top = 351.0
+offset_right = 552.0
+offset_bottom = 362.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_sx420")
+theme_override_font_sizes/font_size = 12
+text = "1600.0"
+horizontal_alignment = 2
+
+[node name="SG700LEVEL" type="Label" parent="." unique_id=253891393]
+layout_mode = 0
+offset_left = 181.0
+offset_top = 352.0
+offset_right = 235.0
+offset_bottom = 363.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_sx420")
+theme_override_font_sizes/font_size = 12
+text = "1600.0"
+horizontal_alignment = 2
+
+[node name="SG700TEMP" type="Label" parent="." unique_id=499023546]
+layout_mode = 0
+offset_left = 181.0
+offset_top = 364.0
+offset_right = 235.0
+offset_bottom = 375.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_sx420")
+theme_override_font_sizes/font_size = 12
+text = "1600.0"
+horizontal_alignment = 2
+
+[node name="SG700PRESSURE" type="Label" parent="." unique_id=1924325382]
+layout_mode = 0
+offset_left = 181.0
+offset_top = 376.0
+offset_right = 235.0
+offset_bottom = 387.0
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_fonts/font = ExtResource("3_sx420")
 theme_override_font_sizes/font_size = 12
@@ -71,10 +228,10 @@ horizontal_alignment = 2
 
 [node name="P705RPM" type="Label" parent="." unique_id=1570123782]
 layout_mode = 0
-offset_left = 297.0
-offset_top = 348.0
-offset_right = 351.0
-offset_bottom = 359.0
+offset_left = 567.0
+offset_top = 153.0
+offset_right = 621.0
+offset_bottom = 164.0
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_fonts/font = ExtResource("3_sx420")
 theme_override_font_sizes/font_size = 12
@@ -83,46 +240,130 @@ horizontal_alignment = 2
 
 [node name="P706" type="TextureRect" parent="." unique_id=1226835426]
 layout_mode = 0
-offset_left = 124.0
-offset_top = 65.0
-offset_right = 152.0
-offset_bottom = 89.0
+offset_left = 421.0
+offset_top = 274.0
+offset_right = 449.0
+offset_bottom = 298.0
+rotation = 1.5707964
 texture = ExtResource("4_afwj3")
-flip_h = true
 
 [node name="P707" type="TextureRect" parent="." unique_id=2006077200]
 layout_mode = 0
-offset_left = 124.0
-offset_top = 121.0
-offset_right = 152.0
-offset_bottom = 145.0
+offset_left = 534.0
+offset_top = 274.0
+offset_right = 562.0
+offset_bottom = 298.0
+rotation = 1.5707964
 texture = ExtResource("4_afwj3")
-flip_h = true
 
 [node name="P704" type="TextureRect" parent="." unique_id=2026022101]
 layout_mode = 0
-offset_left = 231.0
-offset_top = 321.0
-offset_right = 259.0
-offset_bottom = 345.0
+offset_left = 416.0
+offset_top = 126.0
+offset_right = 444.0
+offset_bottom = 150.0
+rotation = 1.5707964
 texture = ExtResource("4_afwj3")
-flip_h = true
+
+[node name="P708" type="TextureRect" parent="." unique_id=902704345]
+layout_mode = 0
+offset_left = 111.0
+offset_top = 63.0
+offset_right = 139.0
+offset_bottom = 87.0
+texture = ExtResource("4_afwj3")
+
+[node name="P709" type="TextureRect" parent="." unique_id=421600343]
+layout_mode = 0
+offset_left = 111.0
+offset_top = 122.0
+offset_right = 139.0
+offset_bottom = 146.0
+texture = ExtResource("4_afwj3")
 
 [node name="P705" type="TextureRect" parent="." unique_id=1188068435]
 layout_mode = 0
-offset_left = 231.0
-offset_top = 377.0
-offset_right = 259.0
-offset_bottom = 401.0
+offset_left = 529.0
+offset_top = 126.0
+offset_right = 557.0
+offset_bottom = 150.0
+rotation = 1.5707964
 texture = ExtResource("4_afwj3")
-flip_h = true
 
 [node name="COND100BAR" type="ColorRect" parent="." unique_id=89332289]
 layout_mode = 0
-offset_left = 459.0
-offset_top = 381.0
-offset_right = 464.0
-offset_bottom = 435.0
+offset_left = 452.0
+offset_top = 48.0
+offset_right = 457.0
+offset_bottom = 102.0
 pivot_offset = Vector2(2.5, 54)
 color = Color(0, 1, 0, 1)
 script = ExtResource("5_sx420")
+max_value = 2.0
+alarm_low = 0.35
+
+[node name="TK700BAR" type="ColorRect" parent="." unique_id=1227147705]
+layout_mode = 0
+offset_left = 55.0
+offset_top = 60.0
+offset_right = 60.0
+offset_bottom = 114.0
+pivot_offset = Vector2(2.5, 54)
+color = Color(0, 1, 0, 1)
+script = ExtResource("5_sx420")
+max_value = 12.0
+
+[node name="SG700BAR" type="ColorRect" parent="." unique_id=2092928786]
+layout_mode = 0
+offset_left = 122.0
+offset_top = 338.0
+offset_right = 127.0
+offset_bottom = 392.0
+pivot_offset = Vector2(2.5, 54)
+color = Color(0, 1, 0, 1)
+script = ExtResource("5_sx420")
+max_value = 20.0
+alarm_low = 10.5
+alarm_high = 13.5
+
+[node name="V704" type="TextureRect" parent="." unique_id=1271016698]
+layout_mode = 0
+offset_left = 454.0
+offset_top = 332.0
+offset_right = 479.0
+offset_bottom = 358.0
+texture = ExtResource("6_sx420")
+
+[node name="V703" type="TextureRect" parent="." unique_id=1380384058]
+layout_mode = 0
+offset_left = 303.0
+offset_top = 254.0
+offset_right = 328.0
+offset_bottom = 280.0
+texture = ExtResource("6_sx420")
+
+[node name="V701" type="TextureRect" parent="." unique_id=423896465]
+layout_mode = 0
+offset_left = 304.0
+offset_top = 188.0
+offset_right = 329.0
+offset_bottom = 214.0
+texture = ExtResource("6_sx420")
+
+[node name="V702" type="TextureRect" parent="." unique_id=1686805080]
+layout_mode = 0
+offset_left = 157.0
+offset_top = 418.0
+offset_right = 182.0
+offset_bottom = 444.0
+rotation = 1.5707964
+texture = ExtResource("6_sx420")
+
+[node name="V700" type="TextureRect" parent="." unique_id=1934536650]
+layout_mode = 0
+offset_left = 323.0
+offset_top = 72.0
+offset_right = 348.0
+offset_bottom = 98.0
+rotation = 1.5707964
+texture = ExtResource("6_sx420")

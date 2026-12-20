@@ -435,7 +435,7 @@ func setupPlant() -> void:
 	reset_b.connect(RPS.resetRPSB)
 	
 	# Condensate Storage
-	CST = GenericContainer.new(0.0, Units.CtoK(AMBIENT_TEMPERATURE), 1100, {Common.Materials.H2O: 1.1e6}) # the steam cycle only boils H2O, so not natural Water
+	CST = GenericContainer.new(0.0, Units.CtoK(AMBIENT_TEMPERATURE), 1100, {Common.Materials.H2O: 1.0e6}) # the steam cycle only boils H2O, so not natural Water
 	
 	# Blending stage
 	BananaHopper = GenericContainer.new(8, Units.CtoK(AMBIENT_TEMPERATURE), 34500 / Common.Info[Common.Materials.Banana].Density, {Common.Materials.Banana: 5000})
@@ -730,6 +730,9 @@ func setupPlant() -> void:
 	MainCondenser = Condenser.new(0, Units.CtoK(AMBIENT_TEMPERATURE), 100.0, {Common.Materials.H2O: 59892.0}, CondenserCW, 3.0e7)
 	LowPressureFeedwater = GenericContainer.new(0, Units.CtoK(AMBIENT_TEMPERATURE), 20.0, {Common.Materials.H2O: 11978.0})
 	HighPressureFeedwater = GenericContainer.new(8, Units.CtoK(AMBIENT_TEMPERATURE), 20.0, {Common.Materials.H2O: 11978.0}) # above SGSecondary so the feed Link has head
+	CST.height = 12.0 # m, 1100 m3 tank
+	LowPressureFeedwater.height = 3.0 # m, 20 m3 tanks
+	HighPressureFeedwater.height = 3.0
 	MainSteam = SteamHeader.new(5, Units.CtoK(AMBIENT_TEMPERATURE), 8.0e6, 200.0)
 	SGSecondary = SteamGenerator.new(5, Units.CtoK(AMBIENT_TEMPERATURE), MainSteam, 80.0, {Common.Materials.H2O: 39928.0})
 
@@ -793,9 +796,6 @@ func setupPlant() -> void:
 	links.append(AuxFeedwaterPumpA)
 	links.append(AuxFeedwaterPumpB)
 
-	# Condensate startup feed: the condensate pumps straight into the SG through V-701 and CV-703, for filling and
-	# level control while the feedwater pumps are off. The condensate pumps only have about 60 m (0.6 MPa) of head, so
-	# the driving head below falls with SG pressure and the line stops delivering once the SG is up in pressure.
 	var V701Supply = Breaker.new(BusB, null, true)
 	V701 = MotorOperatedValve.new(V701Supply, 20.0, true)
 	var V703Supply = Breaker.new(BusA, null, true)
@@ -814,9 +814,6 @@ func setupPlant() -> void:
 	links.append(StartupFeedLink)
 	V703.close() # commanded open; the level controller (C-703) sets how far
 
-	# SG level control. The level reads 0..SteamGenerator.HEIGHT m. Both start in manual with the valve shut; auto holds
-	# the setpoint. Gains: full valve travel is worth ~0.03 m/s on the main feed and ~0.01 m/s on the startup feed, and
-	# the integral time is kept well above the loop's response so it does not hunt.
 	V704Controller = PIDController.new(V704, "demand", SGSecondary, "levelM", 1.0, 0.6, 0.004, 0.0)
 	V704Controller.setpoint = SG_LEVEL_SETPOINT
 	V703Controller = PIDController.new(V703, "demand", SGSecondary, "levelM", 1.0, 1.0, 0.002, 0.0)

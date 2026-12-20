@@ -5,6 +5,7 @@ var contents = {}
 var elevation: float = 0.0 # meters
 var temperature: float = 20.0 # deg k
 var volume: float = 1.0
+var height: float = 5.0 # m, internal height of the vessel. The panels' old '* 5' was this; level in metres is fill_fraction() * height
 var vessel_cap: float = 0.0 # heat capcity J/K
 var ratedPressure: float = 0.0
 
@@ -34,6 +35,9 @@ func total_volume():
 
 func fill_fraction():
 	return total_volume() / volume
+
+func getLevel(): # m
+	return fill_fraction() * height
 
 func total_mass():
 	var total: float = 0.0

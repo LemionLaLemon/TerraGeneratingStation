@@ -59,6 +59,10 @@ var motoringT: float = 0.0
 var tripReason: String = ""
 
 var reversePowerRelay 
+const MOISTURE_LOSS = 1.5 # fractional power lost per unit moisture fraction (wet steam erodes and drags the blades)
+const WET_TRIP_MOISTURE = 0.15 # moisture fraction that shakes the turbine
+const WET_TRIP_TIME = 5.0 # s above that before it trips on vibration
+var wetTime: float = 0.0
 
 var _lastPidMode: int = 0
 
@@ -228,7 +232,8 @@ func step(dt):
 	# steam torque is greatest when the rotor is slow and falls off as blade speed rises, so a
 	# stopped rotor still gets pushed and power (torque * speed) goes to zero at standstill
 	var wBlade = clamp(rpm / RATED_RPM, 0.0, 1.0)
-	var pSteam = steamLink.flow_kgs * DH_RATED * EFF * pFactor
+	var moisture = clampf(steam.moisture, 0.0, 1.0) if "moisture" in steam else 0.0
+	var pSteam = steamLink.flow_kgs * DH_RATED * EFF * pFactor * (1.0 - MOISTURE_LOSS * moisture)
 	pMech = pSteam * wBlade * (2.0 - wBlade)
 	var pLoss = _pLoss()
 	if synchronized:
@@ -245,6 +250,12 @@ func step(dt):
 		# no MW yet, so the controller scale reads speed as a fraction of rated MW
 		governorPv = rpm / RATED_RPM * ratedPower / 1.0e6
 		governorRef = speedRef / RATED_RPM * ratedPower / 1.0e6
+	if Common.FAILURES_ENABLED and not tripped and moisture > WET_TRIP_MOISTURE:
+		wetTime += dt
+		if wetTime > WET_TRIP_TIME:
+			trip("HIGH VIBRATION (WET STEAM)")
+	else:
+		wetTime = max(wetTime - dt, 0.0)
 	_supervise(dt)
 
 	# generator terminal: AVR flashes the field near rated speed

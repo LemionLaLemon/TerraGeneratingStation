@@ -1,6 +1,8 @@
 class_name Common
 extends RefCounted
 
+static var FAILURES_ENABLED: bool = true
+
 # enums for every material usable
 enum Materials {
 	Banana,

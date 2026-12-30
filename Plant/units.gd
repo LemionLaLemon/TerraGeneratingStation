@@ -2,10 +2,10 @@ class_name Units
 extends RefCounted
 
 static func KtoC(K):
-	return K - 273.15.0
+	return K - 273.15
 
 static func CtoK(C):
-	return C + 273.15.0
+	return C + 273.15
 
 static func PatoPsi(Pa):
 	return Pa / 6895.0

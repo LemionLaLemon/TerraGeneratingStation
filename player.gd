@@ -1,9 +1,10 @@
 extends CharacterBody3D
 
 @export var speed = 4.0
+@export var jumpHeight = 2.5
 @export var mouse_sens = 0.003
 var gravity = 9.8
-
+var isOnGround = false
 @onready var cam = $Camera3D
 @onready var cameraFOVNormal: float = cam.fov
 @onready var Arm = get_parent().get_node("CanvasLayer/Control/Arm")
@@ -108,6 +109,11 @@ func _process(dt):
 		cameraFOVZoomed = zoomDefault # hold mode: back to default level on release
 
 	cam.fov = lerp(cam.fov, target, 1.0 - exp(-10.0 * dt))
+func Jump(): 
+	if isOnGround:
+		velocity.y += jumpHeight; #shouldn't this be multiplied by deltaTime?
+	#jumps are instant, and so aren't multiplied by deltaTime
+	#print("I've jumped!")
 
 func _physics_process(dt):
 	if %SettingsMenu.menu_open:
@@ -118,11 +124,16 @@ func _physics_process(dt):
 		if Input.is_physical_key_pressed(KEY_S): dir += transform.basis.z
 		if Input.is_physical_key_pressed(KEY_A): dir -= transform.basis.x
 		if Input.is_physical_key_pressed(KEY_D): dir += transform.basis.x
+		if Input.is_physical_key_pressed(KEY_SPACE):
+			Jump()
 	dir = dir.normalized()
 	velocity.x = dir.x * speed
 	velocity.z = dir.z * speed
 	if not is_on_floor():
+		isOnGround = false
 		velocity.y -= gravity * dt
+	else:
+		isOnGround = true
 	move_and_slide()
 	
 	var obj = null
